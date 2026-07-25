@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>player_leaderboard_ar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#444933",
+                        "surface-container-high": "#282a2e",
+                        "on-secondary-fixed-variant": "#454749",
+                        "on-background": "#e2e2e7",
+                        "primary-fixed": "#c3f400",
+                        "on-error": "#690005",
+                        "tertiary-container": "#e1e2e7",
+                        "on-secondary": "#2f3133",
+                        "error-container": "#93000a",
+                        "surface-bright": "#37393d",
+                        "tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "secondary-container": "#454749",
+                        "background": "#111317",
+                        "on-primary": "#283500",
+                        "on-tertiary-fixed": "#191c20",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "tertiary-fixed-dim": "#c4c6cb",
+                        "on-tertiary-container": "#626469",
+                        "primary-fixed-dim": "#abd600",
+                        "on-surface": "#e2e2e7",
+                        "surface-container-highest": "#333539",
+                        "tertiary-fixed": "#e1e2e7",
+                        "surface-container": "#1e2023",
+                        "on-tertiary": "#2e3135",
+                        "secondary-fixed": "#e2e2e5",
+                        "inverse-primary": "#506600",
+                        "surface-container-low": "#1a1c1f",
+                        "on-surface-variant": "#c4c9ac",
+                        "inverse-on-surface": "#2e3034",
+                        "on-primary-fixed": "#161e00",
+                        "on-tertiary-fixed-variant": "#44474b",
+                        "primary": "#ffffff",
+                        "on-primary-container": "#556d00",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "outline": "#8e9379",
+                        "secondary": "#c6c6c9",
+                        "surface-container-lowest": "#0c0e12",
+                        "primary-container": "#c3f400",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#333539",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#abd600",
+                        "inverse-surface": "#e2e2e7",
+                        "surface": "#111317",
+                        "on-secondary-container": "#b4b5b7",
+                        "surface-dim": "#111317"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "lg": "48px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "md": "24px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"],
+                        "stats-num": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Noto Sans', sans-serif; background-color: #111317; color: #e2e2e7; }
+        .hanken { font-family: 'Hanken Grotesk', sans-serif; }
+        .geometric-bg {
+            background-image: radial-gradient(#444933 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .text-glow { text-shadow: 0 0 10px rgba(195, 244, 0, 0.5); }
+        .box-glow { box-shadow: 0 0 15px rgba(195, 244, 0, 0.15); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="player_leaderboard_ar" name="approved-screen"/><meta content="leaderboard_arabic_rtl" name="stitch-source-screen"/></head>
+<body class="bg-background dark:bg-background text-on-surface antialiased overflow-x-hidden min-h-screen pt-xl pb-xl md:pb-0 md:pl-80 geometric-bg">
+<!-- TopAppBar (Mobile) -->
+<header class="fixed top-0 w-full z-50 bg-background dark:bg-background flex items-center justify-between px-gutter py-base md:hidden">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full border-2 border-primary-fixed object-cover" data-alt="A striking portrait of a young professional football player, looking determined. High-key lighting highlights his features against a deep charcoal background with subtle geometric athletic patterns. Modern athletic edge style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBjP3F528hn6rqQalNqX-LCxC5g5QKO37c-ZS8h6wuPqbx_FBApLrjM1sPHrfLplt12pC9BmY-DAeOOD5Fn005eN7u35pJpfO4LwmNUnIl8jlv1rCc5lpIHQENMk1QhY0MFAEX5z4iSsYvdYtQb9cicNxFG1JfJKJSH7FXtC34xr6Oo1L0sYg8lwmqp7828yjgvOosoexmrBqOVTBHxZbdMImHTvh0tQSEGptKIvSElyG3fc_Tc5bdl5zPvhm_2glQE9lD4eyVjkI"/>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed tracking-tight">اسم المشروع</h1>
+<button class="w-10 h-10 flex items-center justify-center text-primary dark:text-primary hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</header>
+<!-- NavigationDrawer (Desktop) -->
+<aside class="hidden md:flex fixed inset-y-0 left-0 w-80 z-[60] bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant flex-col h-full py-lg shadow-xl">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-md">
+<img alt="Player Profile" class="w-12 h-12 rounded-full border-2 border-primary-fixed object-cover" data-alt="A striking portrait of a young professional football player, Marcus Rashford, looking determined. High-key lighting highlights his features against a deep charcoal background with subtle geometric athletic patterns. Modern athletic edge style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9NagfVRGQXZ_-3kn6nrHZbyzUDlGhMtjyek7lcfx5C9aFur38rZBN6XSDBU6SV1UPuTMar1Bwe52TlHAmsKp59EQBYfI0bamg_hZE4jRv-E2zY-syc6esYwOR4YMtJjN5tHdUQo8Co0bUTvyNNCfthNg4lxas93JWyJZQjQR22rRoLccNRdEouL41iCCeE_Pe6Ts8QFj6FaYvDtxe5_D2U6xVTF4ozAD3hklH77ETpF7fCZJYegG-iUgCdjK8BZJidEYZAK-beDA"/>
+<div><h2 class="font-display-lg text-display-lg text-primary-fixed" style="font-size: 1.25rem; line-height: 1.5rem;">ماركوس راشفورد</h2><p class="font-body-md text-body-md text-on-surface-variant text-sm">المستوى 14 • موهبة نخبة</p><p class="font-body-md text-body-md text-on-surface-variant text-xs mt-1">نقاط الخبرة: 2,450 / 3,000</p></div>
+</div>
+</div>
+<nav class="flex-1 space-y-2"><a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150 font-body-md text-body-md" href="#"><span class="material-symbols-outlined">person</span>الملف الشخصي</a><a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150 font-body-md text-body-md" href="#"><span class="material-symbols-outlined">chat</span>دردشة الفريق</a><a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150 font-body-md text-body-md" href="#"><span class="material-symbols-outlined">analytics</span>تقارير الكشافة</a><a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150 font-body-md text-body-md" href="#"><span class="material-symbols-outlined">event_note</span>خطة التدريب</a><a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150 font-body-md text-body-md" href="#"><span class="material-symbols-outlined">settings</span>الإعدادات</a><a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150 font-body-md text-body-md" href="#"><span class="material-symbols-outlined">help</span>الدعم</a></nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="max-w-container-max mx-auto px-gutter md:px-lg py-md space-y-md">
+<!-- Prize Announcement Banner -->
+<section class="bg-surface-container-high rounded-xl p-md border border-primary-fixed box-glow relative overflow-hidden flex items-center justify-between">
+<div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTIgMmgydjJINnoiIGZpbGw9IiNjM2Y0MDAiLz48L3N2Zz4=')]"></div>
+<div class="relative z-10"><span class="font-label-caps text-label-caps text-primary-fixed tracking-widest uppercase">التحدي الأسبوعي</span><h2 class="font-headline-md text-headline-md mt-1 text-white">أفضل 3 يفوزون بحذاء النخبة</h2><p class="font-body-md text-body-md text-on-surface-variant mt-1">قسم أكاديمية تحت 16 سنة • ينتهي خلال يومين و14 ساعة</p></div>
+<div class="relative z-10 hidden md:block">
+<span class="material-symbols-outlined text-display-lg text-primary-fixed opacity-80" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</section>
+<!-- Filters & Context -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-sm"><div class="flex bg-surface-container rounded-lg p-1 border border-outline-variant w-full md:w-auto"><button class="flex-1 md:flex-none px-md py-sm rounded-md bg-secondary-container text-primary-fixed font-label-caps text-label-caps transition-colors">الفريق</button><button class="flex-1 md:flex-none px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps transition-colors">الأكاديمية</button><button class="flex-1 md:flex-none px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps transition-colors">الفئة العمرية</button></div><div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-1"><button class="flex-1 md:flex-none px-md py-sm rounded-full border border-primary-fixed text-primary-fixed font-label-caps text-label-caps text-center whitespace-nowrap">أسبوعي</button><button class="flex-1 md:flex-none px-md py-sm rounded-full border border-outline-variant text-on-surface-variant font-label-caps text-label-caps text-center hover:border-on-surface-variant transition-colors whitespace-nowrap">شهري</button><button class="flex-1 md:flex-none px-md py-sm rounded-full border border-outline-variant text-on-surface-variant font-label-caps text-label-caps text-center hover:border-on-surface-variant transition-colors whitespace-nowrap">سنوي</button></div></section>
+<!-- Top 3 Podium (Desktop layout: grid, Mobile: stack or horizontal scroll) -->
+<section class="grid grid-cols-3 gap-sm md:gap-md items-end pt-8 pb-4"><!-- Rank 2 --><div class="flex flex-col items-center relative h-[80%]"><div class="w-12 h-12 md:w-16 md:h-16 rounded-full border-2 border-secondary-fixed mb-2 relative z-10 bg-surface-container-high overflow-hidden"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCrzGFbfhhanp0fwNB4Z1igWRcvKkJZZ7cFXaV13X2vdY_usZ-eBrwfqtq7OkfH746mHGkhBqRDfTHETjk1_ctECIpBWQJf5ZRAUAE3sOOvq0TKpMhL0ES3yuroxe9m6YjU1Rtoay_mb17ZOYjh2LinoYjtSjiwhbZUd_-x1sn7jolIlmmdhOpiwMoFXNKV9JmiZQg5krD8bXWTriEIuUOqtgxtJCrYSfnoi1kCHo-BGDflOQ-wHBwtB3fF9Igi9OpuLDtohSqpVM"/><div class="absolute bottom-0 left-0 bg-secondary-fixed text-on-secondary-fixed text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center -ml-1 -mb-1">2</div></div><div class="bg-surface-container border border-outline-variant rounded-t-lg w-full flex flex-col items-center justify-start pt-md pb-sm px-2 flex-1 relative z-0 -mt-8"><span class="font-label-caps text-label-caps text-on-surface text-center block mt-4 truncate w-full">د. سيلفا</span><span class="font-stats-num text-stats-num text-primary-fixed mt-1">4.2k</span></div></div><!-- Rank 1 --><div class="flex flex-col items-center relative h-full"><div class="absolute -top-6 text-primary-fixed animate-pulse"><span class="material-symbols-outlined text-display-lg" style="font-variation-settings: 'FILL' 1;">crown</span></div><div class="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-primary-fixed mb-2 relative z-10 bg-surface-container-high overflow-hidden box-glow"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP934qijufLL276mdIH4GUWJCmCkJBkXHGYFR8HgvRPeeMehF_Osgjlx96fu9-qY5NXA8z0MlL5GY0QRfat-Tv7JAkzQurs3vQ89Qp1L4D_ZwBUvwqLLzDsxKPv6oL8-P9-iLmfni4lDD-B1lgY7HXmlmB13SNpSxyFaqUS4pGJM4Qoz5YmVsfpVDb1kNYeMyAmw-EbVOP4Jz3QrBOnPPaKRpV3nflJr94-BHrETo4LhFSIVsF_Iw2De9Yc_6kH3fHr_Hm9xx_ipo"/><div class="absolute bottom-0 left-0 bg-primary-fixed text-on-primary-fixed text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-background">1</div></div><div class="bg-surface-container-high border-2 border-primary-fixed rounded-t-lg w-full flex flex-col items-center justify-start pt-md pb-sm px-2 flex-1 relative z-0 -mt-10 box-glow"><span class="font-label-caps text-label-caps text-white text-center block mt-6 truncate w-full">ج. بيلينجهام</span><span class="font-stats-num text-stats-num text-primary-fixed text-glow mt-1">5.1k</span></div></div><!-- Rank 3 --><div class="flex flex-col items-center relative h-[70%]"><div class="w-12 h-12 md:w-16 md:h-16 rounded-full border-2 border-[#CD7F32] mb-2 relative z-10 bg-surface-container-high overflow-hidden"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATvGoOlz9SzWlGPos2sg1LMsKSDvtMsEabhyWuSWXo-M5Vj9838xcOfPsw2hHFJIYpM9K6UvKW8tw-guVfk6cC0zclPB1uM7Np-MSz4yTxMb_KT3yaqtlNxxCmHSKXdE7muU7NOKF2IyjBvLb7XYaT6qc1Q-Nl5TTNjfmmwPG14qxo5Db0_9vTzBgkHpNelj0_8e7Oq22WKgWVZA9WSeTyfqsDbGKJ20yjtBe8cWk2jbqhv_0KO4bew5Kye9P0d-MWsHO5QHHhcoU"/><div class="absolute bottom-0 left-0 bg-[#CD7F32] text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center -ml-1 -mb-1">3</div></div><div class="bg-surface-container border border-outline-variant rounded-t-lg w-full flex flex-col items-center justify-start pt-md pb-sm px-2 flex-1 relative z-0 -mt-8"><span class="font-label-caps text-label-caps text-on-surface text-center block mt-4 truncate w-full">ت. ديفيز</span><span class="font-stats-num text-stats-num text-primary-fixed mt-1">3.8k</span></div></div></section>
+<!-- List Leaderboard -->
+<section class="space-y-xs pb-xl md:pb-0"><!-- Rank 4 (Full Profile) --><div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg p-sm"><span class="font-stats-num text-stats-num text-on-surface-variant w-8 text-center">4</span><img class="w-10 h-10 rounded-full bg-surface-container mx-sm object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBx36Tdukad6gYRKw2WybL7YUlXVFZEQU8XLZXZI0AfkfCHEIM332lXiQlWQKl4zsI3akkNQ6VotTupfZd3Vng0AgO_ZQslDpG64atsYodXhGhOzmxCgpKufteJCF9culBV1JogYhLBnWajqhV5hoYYWLSrMgKHBAKwDjV65P6GQLZItwZrku6ba6JiOhF6gEn_IX6F2QFz3C0XlZmUYlif-_GRvPsaUR4ipHe1W6yeW8Z2vRMMCIuE8VMl-R_WJEaRuzTDTUZAPs"/><div class="flex-1"><p class="font-body-md text-body-md text-on-surface font-bold">ل. مارتينيز</p><p class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">مهاجم</p></div><span class="font-stats-num text-stats-num text-white">3,240</span></div><!-- Rank 5 (Current User - Full) --><div class="flex items-center bg-secondary-container border-r-4 border-primary-fixed rounded-lg p-sm shadow-lg relative overflow-hidden"><div class="absolute top-0 left-0 w-32 h-32 bg-primary-fixed opacity-5 blur-2xl rounded-full"></div><span class="font-stats-num text-stats-num text-primary-fixed w-8 text-center relative z-10">5</span><img class="w-10 h-10 rounded-full bg-surface-container mx-sm border border-primary-fixed object-cover relative z-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGy7vFdAMD7yE3WLCyxP33CLfCmpMRvMfmcD5T9Bi3r9BynyRglgjDKL5JICpJwquVWV2BTpVkmqLXUkxUE0f7WZWu16K4_XP2R0vTrjn_pa6T_H6P-w-BqRW62JDIUelb1fec9LJieAcoeF-8Kmul2txqVoroqWWYPxeVYDxGlfri_RNuiaITdFun_wXyCZvEuu-n7sERDoDI04TnKqvD_NLsOPDyKtDhlJGur1XtltJ9sjPmJtS-SqRyOhB_LWoZhD-bnc6rM0o"/><div class="flex-1 relative z-10"><p class="font-body-md text-body-md text-primary-fixed font-bold">ماركوس راشفورد (أنت)</p><p class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">جناح</p></div><span class="font-stats-num text-stats-num text-primary-fixed text-glow relative z-10">2,450</span></div><!-- Rank 6 (Name Only Privacy) --><div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg p-sm"><span class="font-stats-num text-stats-num text-on-surface-variant w-8 text-center">6</span><div class="w-10 h-10 rounded-full bg-surface-container-high mx-sm flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">person</span></div><div class="flex-1"><p class="font-body-md text-body-md text-on-surface font-bold">أ. جارناتشو</p><p class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">جناح</p></div><span class="font-stats-num text-stats-num text-white">2,100</span></div><!-- Rank 7 (Anonymous Privacy) --><div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg p-sm"><span class="font-stats-num text-stats-num text-on-surface-variant w-8 text-center">7</span><div class="w-10 h-10 rounded-full bg-surface-container-high mx-sm flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">lock</span></div><div class="flex-1"><p class="font-body-md text-body-md text-on-surface-variant italic">مستخدم مجهول</p></div><span class="font-stats-num text-stats-num text-white">1,950</span></div><button class="w-full py-sm mt-md border border-outline-variant rounded-full text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">عرض الترتيب الكامل</button></section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container dark:bg-surface-container border-t border-outline-variant shadow-lg flex justify-around items-center h-xl px-base rtl:flex-row-reverse pb-safe"><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200" href="#"><span class="material-symbols-outlined">dashboard</span><span class="font-label-caps text-[10px] mt-1">الرئيسية</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200" href="#"><span class="material-symbols-outlined">sports_soccer</span><span class="font-label-caps text-[10px] mt-1">تمارين</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200" href="#"><span class="material-symbols-outlined">videocam</span><span class="font-label-caps text-[10px] mt-1">بث مباشر</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200" href="#"><span class="material-symbols-outlined">trending_up</span><span class="font-label-caps text-[10px] mt-1">تقدمي</span></a><a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span><span class="font-label-caps text-[10px] mt-1">الترتيب</span></a></nav>
+</body></html>

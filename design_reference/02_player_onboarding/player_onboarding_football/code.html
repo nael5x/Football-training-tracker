@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>player_onboarding_football</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0c0e12",
+                        "on-secondary-container": "#b4b5b7",
+                        "on-tertiary-container": "#626469",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-tertiary-fixed-variant": "#44474b",
+                        "on-secondary": "#2f3133",
+                        "surface-tint": "#abd600",
+                        "primary": "#ffffff",
+                        "primary-container": "#c3f400",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "primary-fixed-dim": "#abd600",
+                        "secondary": "#c6c6c9",
+                        "outline-variant": "#444933",
+                        "surface-variant": "#333539",
+                        "on-background": "#e2e2e7",
+                        "surface-dim": "#111317",
+                        "surface-container-high": "#282a2e",
+                        "on-primary-fixed": "#161e00",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#454749",
+                        "surface-container": "#1e2023",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1a1c1f",
+                        "on-tertiary-fixed": "#191c20",
+                        "background": "#111317",
+                        "tertiary-fixed-dim": "#c4c6cb",
+                        "tertiary-container": "#e1e2e7",
+                        "outline": "#8e9379",
+                        "on-secondary-fixed-variant": "#454749",
+                        "surface": "#111317",
+                        "on-surface": "#e2e2e7",
+                        "on-primary": "#283500",
+                        "on-primary-container": "#556d00",
+                        "surface-container-highest": "#333539",
+                        "inverse-primary": "#506600",
+                        "tertiary": "#ffffff",
+                        "surface-bright": "#37393d",
+                        "primary-fixed": "#c3f400",
+                        "on-tertiary": "#2e3135",
+                        "inverse-on-surface": "#2e3034",
+                        "tertiary-fixed": "#e1e2e7",
+                        "inverse-surface": "#e2e2e7",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "stats-num": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom styles for onboarding step */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            background-image: 
+                linear-gradient(to right, rgba(171, 214, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(171, 214, 0, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .form-input-focus:focus-within {
+            border-bottom-color: theme('colors.primary-fixed');
+            box-shadow: 0 1px 0 theme('colors.primary-fixed');
+        }
+        
+        /* Slider styling */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: theme('colors.primary-fixed');
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px rgba(195, 244, 0, 0.5);
+        }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: theme('colors.surface-container-high');
+            border-radius: 2px;
+        }
+    </style>
+<meta content="player_onboarding_football" name="approved-screen"/><meta content="player_onboarding_step_2_en" name="stitch-source-screen"/></head>
+<body class="min-h-screen flex flex-col items-center justify-center p-md md:p-lg antialiased">
+<!-- Brand Header -->
+<header class="w-full max-w-2xl mx-auto flex justify-between items-center mb-xl">
+<div class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary-fixed tracking-tight">
+            PROJECT NAME
+        </div>
+<button class="text-on-surface-variant hover:text-primary-fixed transition-colors flex items-center gap-xs">
+<span class="font-label-caps text-label-caps uppercase">Cancel</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+</header>
+<!-- Main Onboarding Card -->
+<main class="w-full max-w-2xl bg-surface-container rounded-xl shadow-2xl border border-surface-container-high overflow-hidden relative">
+<!-- Progress Bar -->
+<div class="h-2 w-full bg-surface-container-high flex">
+<div class="h-full bg-primary-fixed w-2/5 shadow-[0_0_10px_rgba(195,244,0,0.5)] transition-all duration-500 ease-in-out"></div>
+</div>
+<div class="p-lg">
+<!-- Step Header -->
+<div class="mb-lg">
+<span class="font-label-caps text-label-caps text-primary-fixed uppercase tracking-widest mb-xs block">Step 2 of 5</span>
+<h1 class="font-headline-md text-headline-md md:text-3xl text-primary mb-sm">Football Profile</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Define your position and physical attributes on the pitch.</p>
+</div>
+<form class="space-y-lg">
+<!-- Position Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Primary Position -->
+<div class="space-y-xs group">
+<label class="font-label-caps text-label-caps text-on-surface uppercase group-hover:text-primary-fixed transition-colors">Primary Position</label>
+<div class="relative bg-surface-dim border-b border-outline-variant rounded-t-DEFAULT form-input-focus transition-all border-surface-container-highest">
+<select class="w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 appearance-none py-sm px-md pr-xl cursor-pointer">
+<option class="bg-surface-container" disabled="" selected="" value="">Select Position</option>
+<option class="bg-surface-container" value="gk">Goalkeeper (GK)</option>
+<option class="bg-surface-container" value="cb">Center Back (CB)</option>
+<option class="bg-surface-container" value="lb">Left Back (LB)</option>
+<option class="bg-surface-container" value="rb">Right Back (RB)</option>
+<option class="bg-surface-container" value="cdm">Defensive Midfielder (CDM)</option>
+<option class="bg-surface-container" value="cm">Central Midfielder (CM)</option>
+<option class="bg-surface-container" value="cam">Attacking Midfielder (CAM)</option>
+<option class="bg-surface-container" value="lw">Left Winger (LW)</option>
+<option class="bg-surface-container" value="rw">Right Winger (RW)</option>
+<option class="bg-surface-container" value="st">Striker (ST)</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Secondary Positions (Simulated Multiselect) -->
+<div class="space-y-xs group">
+<label class="font-label-caps text-label-caps text-on-surface uppercase group-hover:text-primary-fixed transition-colors">Secondary Positions</label>
+<div class="relative bg-surface-dim border-b border-outline-variant rounded-t-DEFAULT form-input-focus transition-all p-sm min-h-[48px] flex flex-wrap gap-xs items-center cursor-pointer">
+<!-- Selected Pills -->
+<span class="bg-surface-container-high text-on-surface font-label-caps text-[10px] px-2 py-1 rounded-full flex items-center gap-1 border border-outline-variant">
+                                LW
+                                <button class="material-symbols-outlined text-[14px] hover:text-primary-fixed" type="button">close</button>
+</span>
+<span class="text-on-surface-variant font-body-md text-sm opacity-50">+ Add</span>
+</div>
+</div>
+</div>
+<!-- Foot Preferences -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg p-md bg-surface-container-low rounded-lg border border-surface-container-high relative overflow-hidden">
+<!-- Decorative subtle icon -->
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-[120px] text-surface-container-highest opacity-20 pointer-events-none rotate-12" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+<!-- Preferred Foot -->
+<div class="space-y-sm relative z-10">
+<label class="font-label-caps text-label-caps text-on-surface uppercase block">Preferred Foot</label>
+<div class="flex gap-sm">
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="pref_foot" type="radio" value="left"/>
+<div class="py-sm px-md text-center rounded-DEFAULT border border-outline-variant text-on-surface-variant font-body-md peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-fixed peer-checked:font-bold transition-all">
+                                    Left
+                                </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="pref_foot" type="radio" value="right"/>
+<div class="py-sm px-md text-center rounded-DEFAULT border border-outline-variant text-on-surface-variant font-body-md peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-fixed peer-checked:font-bold transition-all">
+                                    Right
+                                </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="pref_foot" type="radio" value="both"/>
+<div class="py-sm px-md text-center rounded-DEFAULT border border-outline-variant text-on-surface-variant font-body-md peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-fixed peer-checked:font-bold transition-all">
+                                    Both
+                                </div>
+</label>
+</div>
+</div>
+<!-- Weak Foot Slider -->
+<div class="space-y-sm relative z-10">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface uppercase">Weak Foot Ability</label>
+<span class="font-stats-num text-stats-num text-primary-fixed bg-surface-container px-2 rounded">3<span class="text-on-surface-variant text-sm">/5</span></span>
+</div>
+<div class="pt-2">
+<input class="w-full appearance-none bg-transparent bg-surface-container-highest" id="weakFootSlider" max="5" min="1" type="range" value="3"/>
+<div class="flex justify-between text-[10px] font-label-caps mt-2 px-1 text-on-surface">
+<span class="">Poor</span>
+<span class="">Avg</span>
+<span class="">Pro</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Number & Experience -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Shirt Number -->
+<div class="space-y-xs group">
+<label class="font-label-caps text-label-caps text-on-surface uppercase group-hover:text-primary-fixed transition-colors">Preferred Shirt No.</label>
+<div class="relative bg-surface-dim border-b border-outline-variant rounded-t-DEFAULT form-input-focus transition-all border-surface-container-highest">
+<input class="w-full bg-transparent border-none text-on-surface font-stats-num text-lg focus:ring-0 py-sm px-md placeholder:text-on-surface-variant placeholder:font-body-md" max="99" min="1" placeholder="e.g. 10" type="number"/>
+</div>
+</div>
+<!-- Experience Level -->
+<div class="space-y-xs group">
+<label class="font-label-caps text-label-caps text-on-surface uppercase group-hover:text-primary-fixed transition-colors">Current Level</label>
+<div class="relative bg-surface-dim border-b border-outline-variant rounded-t-DEFAULT form-input-focus transition-all border-surface-container-highest">
+<select class="w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 appearance-none py-sm px-md pr-xl cursor-pointer">
+<option class="bg-surface-container" disabled="" selected="" value="">Select Level</option>
+<option class="bg-surface-container" value="amateur">Amateur / Sunday League</option>
+<option class="bg-surface-container" value="semi_pro">Semi-Professional</option>
+<option class="bg-surface-container" value="academy">Pro Academy (U18/U21)</option>
+<option class="bg-surface-container" value="pro">Professional</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-between pt-lg mt-lg border-t border-surface-container-highest">
+<button class="flex items-center gap-xs font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors px-md py-sm rounded-full hover:bg-surface-container-high" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                        Back
+                    </button>
+<button class="bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps uppercase px-xl py-sm rounded-full flex items-center gap-sm hover:bg-primary transition-colors active:scale-95" type="button">
+                        Continue
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<script>
+        // Simple script to update weak foot slider display
+        const slider = document.getElementById('weakFootSlider');
+        const display = slider.parentElement.previousElementSibling.querySelector('.font-stats-num');
+        
+        slider.addEventListener('input', function() {
+            display.innerHTML = `${this.value}<span class="text-on-surface-variant text-sm">/5</span>`;
+        });
+    </script>
+</body></html>

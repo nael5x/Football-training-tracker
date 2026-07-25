@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>daily_health_check</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#690005",
+                    "surface-container-lowest": "#0c0e12",
+                    "on-secondary-container": "#b4b5b7",
+                    "on-tertiary-container": "#626469",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-tertiary-fixed-variant": "#44474b",
+                    "on-secondary": "#2f3133",
+                    "surface-tint": "#abd600",
+                    "primary": "#ffffff",
+                    "primary-container": "#c3f400",
+                    "on-surface-variant": "#c4c9ac",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "primary-fixed-dim": "#abd600",
+                    "secondary": "#c6c6c9",
+                    "outline-variant": "#444933",
+                    "surface-variant": "#333539",
+                    "on-background": "#e2e2e7",
+                    "surface-dim": "#111317",
+                    "surface-container-high": "#282a2e",
+                    "on-primary-fixed": "#161e00",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-error-container": "#ffdad6",
+                    "secondary-container": "#454749",
+                    "surface-container": "#1e2023",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1a1c1f",
+                    "on-tertiary-fixed": "#191c20",
+                    "background": "#111317",
+                    "tertiary-fixed-dim": "#c4c6cb",
+                    "tertiary-container": "#e1e2e7",
+                    "outline": "#8e9379",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface": "#111317",
+                    "on-surface": "#e2e2e7",
+                    "on-primary": "#283500",
+                    "on-primary-container": "#556d00",
+                    "surface-container-highest": "#333539",
+                    "inverse-primary": "#506600",
+                    "tertiary": "#ffffff",
+                    "surface-bright": "#37393d",
+                    "primary-fixed": "#c3f400",
+                    "on-tertiary": "#2e3135",
+                    "inverse-on-surface": "#2e3034",
+                    "tertiary-fixed": "#e1e2e7",
+                    "inverse-surface": "#e2e2e7",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "container-max": "1280px",
+                    "xs": "4px",
+                    "lg": "48px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-lg": ["Noto Sans"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "stats-num": ["Hanken Grotesk"],
+                    "body-md": ["Noto Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                    "stats-num": ["20px", {"lineHeight": "24px", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .mesh-bg {
+            background-image: radial-gradient(circle at 50% 0%, rgba(195, 244, 0, 0.05) 0%, transparent 70%);
+        }
+        /* Custom Range Sliders */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: theme('colors.primary-fixed');
+            cursor: pointer;
+            margin-top: -8px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: theme('colors.surface-container-high');
+            border-radius: 2px;
+        }
+    </style>
+<meta content="daily_health_check" name="approved-screen"/><meta content="daily_health_check_en" name="stitch-source-screen"/></head>
+<body class="antialiased min-h-screen flex flex-col mesh-bg">
+<!-- Header (Suppressed active states due to transactional form intent) -->
+<header class="fixed top-0 w-full z-50 bg-background dark:bg-background flex items-center justify-between px-gutter py-base max-w-container-max mx-auto border-b border-surface-container-high">
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary-fixed tracking-tight">PROJECT NAME</h1>
+</div>
+<div class="text-primary dark:text-primary font-headline-md text-headline-md-mobile flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface-variant hidden md:block">Daily Readiness</span>
+<span class="material-symbols-outlined text-primary-fixed">monitor_heart</span>
+</div>
+</header>
+<!-- Main Form Canvas -->
+<main class="flex-grow pt-24 pb-32 px-gutter max-w-4xl mx-auto w-full">
+<div class="mb-8">
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface mb-2">Morning Health Check</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Log your metrics to calibrate today's training load.</p>
+</div>
+<form class="space-y-6" id="healthForm">
+<!-- Recovery Metrics Bento -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Sleep -->
+<div class="bg-surface-container rounded-xl p-md border border-surface-container-high relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary-fixed opacity-0 group-hover:opacity-5 transition-opacity duration-300 pointer-events-none"></div>
+<label class="flex items-center justify-between mb-4">
+<span class="font-headline-md text-headline-md-mobile text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">bedtime</span> Sleep
+                        </span>
+<span class="font-stats-num text-stats-num text-primary-fixed" id="sleepVal">7.5 hrs</span>
+</label>
+<input class="w-full appearance-none bg-transparent" id="sleepSlider" max="12" min="0" step="0.5" type="range" value="7.5"/>
+<div class="flex justify-between mt-2 font-label-caps text-label-caps text-on-surface-variant">
+<span class="">0h</span>
+<span class="">12h+</span>
+</div>
+</div>
+<!-- Fatigue -->
+<div class="bg-surface-container rounded-xl p-md border border-surface-container-high relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary-fixed opacity-0 group-hover:opacity-5 transition-opacity duration-300 pointer-events-none"></div>
+<label class="flex items-center justify-between mb-4">
+<span class="font-headline-md text-headline-md-mobile text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">battery_low</span> Fatigue
+                        </span>
+<span class="font-stats-num text-stats-num text-primary-fixed" id="fatigueVal">4/10</span>
+</label>
+<input class="w-full appearance-none bg-transparent" id="fatigueSlider" max="10" min="1" step="1" type="range" value="4"/>
+<div class="flex justify-between mt-2 font-label-caps text-label-caps text-on-surface-variant">
+<span class="">Fresh (1)</span>
+<span class="">Exhausted (10)</span>
+</div>
+</div>
+</div>
+<!-- Hydration & Mood -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Water -->
+<div class="bg-surface-container rounded-xl p-md border border-surface-container-high">
+<label class="flex items-center justify-between mb-4">
+<span class="font-headline-md text-headline-md-mobile text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">water_drop</span> Hydration
+                        </span>
+<span class="font-stats-num text-stats-num text-primary-fixed">Yesterday</span>
+</label>
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-primary-fixed hover:border-primary-fixed transition-colors" onclick="updateWater(-0.5)" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="flex-grow text-center">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface" id="waterVal">2.5</span>
+<span class="font-body-md text-body-md text-on-surface-variant ml-1">Liters</span>
+</div>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-primary-fixed hover:border-primary-fixed transition-colors" onclick="updateWater(0.5)" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Mood -->
+<div class="bg-surface-container rounded-xl p-md border border-surface-container-high">
+<label class="flex items-center justify-between mb-4">
+<span class="font-headline-md text-headline-md-mobile text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">mood</span> Mood
+                        </span>
+</label>
+<div class="flex justify-between items-center h-12">
+<button class="mood-btn text-3xl opacity-50 hover:opacity-100 hover:scale-110 transition-all focus:outline-none" data-val="terrible" type="button">😫</button>
+<button class="mood-btn text-3xl opacity-50 hover:opacity-100 hover:scale-110 transition-all focus:outline-none" data-val="bad" type="button">🙁</button>
+<button class="mood-btn text-3xl opacity-100 scale-110 transition-all focus:outline-none ring-2 ring-primary-fixed rounded-full" data-val="neutral" type="button">😐</button>
+<button class="mood-btn text-3xl opacity-50 hover:opacity-100 hover:scale-110 transition-all focus:outline-none" data-val="good" type="button">🙂</button>
+<button class="mood-btn text-3xl opacity-50 hover:opacity-100 hover:scale-110 transition-all focus:outline-none" data-val="great" type="button">😎</button>
+</div>
+</div>
+</div>
+<!-- Pain Management Module -->
+<div class="bg-surface-container rounded-xl p-md border border-surface-container-high">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">personal_injury</span>
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface">Physical Discomfort</h3>
+</div>
+<!-- Toggle -->
+<label class="flex items-center cursor-pointer">
+<div class="relative">
+<input class="sr-only" id="painToggle" type="checkbox"/>
+<div class="block bg-surface-container-high w-14 h-8 rounded-full border border-outline-variant transition-colors" id="toggleBg"></div>
+<div class="dot absolute left-1 top-1 bg-on-surface-variant w-6 h-6 rounded-full transition-transform" id="toggleDot"></div>
+</div>
+</label>
+</div>
+<!-- Hidden Pain Details (Revealed if Toggle is Yes) -->
+<div class="hidden space-y-6 mt-6 border-t border-surface-container-high pt-6" id="painDetails">
+<div>
+<label class="flex items-center justify-between mb-4">
+<span class="font-body-md text-body-md text-on-surface">Severity</span>
+<span class="font-stats-num text-stats-num text-error" id="painVal">5/10</span>
+</label>
+<input class="w-full appearance-none bg-transparent" id="painSlider" max="10" min="1" step="1" type="range" value="5"/>
+<div class="flex justify-between mt-2 font-label-caps text-label-caps text-on-surface-variant">
+<span class="">Mild</span>
+<span class="text-error">Severe</span>
+</div>
+</div>
+<div class="hidden bg-error-container text-on-error-container p-4 rounded-lg flex items-start gap-3 border border-error/20" id="highPainWarning">
+<span class="material-symbols-outlined mt-0.5">warning</span>
+<div>
+<p class="font-body-md text-body-md font-bold">High Pain Level Detected</p>
+<p class="text-sm mt-1">Scores above 7 indicate significant discomfort. Medical team will be notified upon submission.</p>
+</div>
+</div>
+<div>
+<label class="font-body-md text-body-md text-on-surface block mb-3">Primary Location</label>
+<select class="w-full bg-surface-container-low border-b border-surface-container-high text-on-surface p-3 focus:outline-none focus:border-primary-fixed rounded-t-md font-body-md text-body-md">
+<option value="">Select Area...</option>
+<option value="head">Head / Neck</option>
+<option value="shoulder">Shoulder</option>
+<option value="back">Back</option>
+<option value="hip">Hip / Groin</option>
+<option value="knee">Knee</option>
+<option value="ankle">Ankle / Foot</option>
+<option value="muscle">General Muscle Soreness</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Readiness & Submit -->
+<div class="bg-surface-container-low rounded-xl p-md border border-outline-variant flex flex-col md:flex-row items-center justify-between gap-6">
+<div>
+<h4 class="font-headline-md text-headline-md-mobile text-on-surface mb-1">Readiness to Train</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Based on subjective feeling.</p>
+</div>
+<div class="flex gap-2 w-full md:w-auto">
+<button class="readiness-btn flex-1 md:flex-none px-6 py-3 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-caps text-label-caps transition-colors" data-val="low" type="button">Modify</button>
+<button class="readiness-btn flex-1 md:flex-none px-6 py-3 rounded-lg bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps transition-transform active:scale-95" data-val="high" type="button">Full Load</button>
+</div>
+</div>
+<!-- Medical Disclaimer -->
+<div class="text-center pb-8">
+<p class="text-xs text-on-surface-variant/70 font-body-md text-on-surface">
+                    This data is used to optimize training load. It does not replace professional medical advice. If experiencing acute injury, contact medical staff immediately.
+                </p>
+<button class="mt-6 w-full md:w-auto md:px-12 py-4 bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps rounded-full hover:bg-primary-container transition-colors active:scale-95 shadow-[0_0_15px_rgba(195,244,0,0.2)]" type="submit">
+                    SUBMIT METRICS
+                </button>
+</div>
+</form>
+</main>
+<script>
+        // Simple interactions
+        const qs = (s) => document.querySelector(s);
+        const qsa = (s) => document.querySelectorAll(s);
+
+        // Sliders
+        const bindSlider = (id, valId, suffix = '') => {
+            const slider = qs(id);
+            const val = qs(valId);
+            if(slider && val) {
+                slider.addEventListener('input', (e) => {
+                    val.textContent = e.target.value + suffix;
+                });
+            }
+        };
+
+        bindSlider('#sleepSlider', '#sleepVal', ' hrs');
+        bindSlider('#fatigueSlider', '#fatigueVal', '/10');
+        
+        // Pain Logic
+        const painSlider = qs('#painSlider');
+        const painVal = qs('#painVal');
+        const warning = qs('#highPainWarning');
+
+        if(painSlider) {
+            painSlider.addEventListener('input', (e) => {
+                const v = parseInt(e.target.value);
+                painVal.textContent = v + '/10';
+                if(v >= 7) {
+                    warning.classList.remove('hidden');
+                    painVal.classList.add('text-error');
+                    painVal.classList.remove('text-primary-fixed');
+                } else {
+                    warning.classList.add('hidden');
+                    painVal.classList.remove('text-error');
+                    painVal.classList.add('text-primary-fixed');
+                }
+            });
+        }
+
+        // Water
+        let water = 2.5;
+        window.updateWater = (amt) => {
+            water = Math.max(0, water + amt);
+            qs('#waterVal').textContent = water.toFixed(1);
+        };
+
+        // Pain Toggle
+        const toggle = qs('#painToggle');
+        const toggleBg = qs('#toggleBg');
+        const toggleDot = qs('#toggleDot');
+        const painDetails = qs('#painDetails');
+
+        toggle.addEventListener('change', (e) => {
+            if(e.target.checked) {
+                toggleBg.classList.replace('bg-surface-container-high', 'bg-primary-fixed');
+                toggleBg.classList.replace('border-outline-variant', 'border-primary-fixed');
+                toggleDot.classList.replace('bg-on-surface-variant', 'bg-on-primary-fixed');
+                toggleDot.style.transform = 'translateX(1.5rem)'; // 24px
+                painDetails.classList.remove('hidden');
+            } else {
+                toggleBg.classList.replace('bg-primary-fixed', 'bg-surface-container-high');
+                toggleBg.classList.replace('border-primary-fixed', 'border-outline-variant');
+                toggleDot.classList.replace('bg-on-primary-fixed', 'bg-on-surface-variant');
+                toggleDot.style.transform = 'translateX(0)';
+                painDetails.classList.add('hidden');
+            }
+        });
+
+        // Mood Buttons
+        qsa('.mood-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                qsa('.mood-btn').forEach(b => {
+                    b.classList.remove('opacity-100', 'ring-2', 'ring-primary-fixed', 'rounded-full');
+                    b.classList.add('opacity-50');
+                });
+                btn.classList.remove('opacity-50');
+                btn.classList.add('opacity-100', 'ring-2', 'ring-primary-fixed', 'rounded-full');
+            });
+        });
+
+        // Readiness Buttons
+        qsa('.readiness-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                qsa('.readiness-btn').forEach(b => {
+                    b.classList.remove('bg-primary-fixed', 'text-on-primary-fixed');
+                    b.classList.add('bg-transparent', 'border', 'border-outline-variant', 'text-on-surface-variant');
+                });
+                e.target.classList.remove('bg-transparent', 'border', 'border-outline-variant', 'text-on-surface-variant');
+                e.target.classList.add('bg-primary-fixed', 'text-on-primary-fixed');
+            });
+        });
+
+        qs('#healthForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // form submission logic
+        });
+    </script>
+<nav class="fixed bottom-0 w-full bg-surface-container border-t border-surface-container-high px-gutter py-3 flex justify-around items-center z-50 md:hidden"><button class="flex flex-col items-center gap-1 text-primary-fixed"><span class="material-symbols-outlined">home</span><span class="text-xs font-label-caps">Home</span></button><button class="flex flex-col items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined">analytics</span><span class="text-xs font-label-caps">Stats</span></button><button class="flex flex-col items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined">person</span><span class="text-xs font-label-caps">Profile</span></button></nav></body></html>

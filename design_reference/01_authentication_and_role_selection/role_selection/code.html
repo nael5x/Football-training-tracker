@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>role_selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#444933",
+                        "surface-container-high": "#282a2e",
+                        "on-secondary-fixed-variant": "#454749",
+                        "on-background": "#e2e2e7",
+                        "primary-fixed": "#c3f400",
+                        "on-error": "#690005",
+                        "tertiary-container": "#e1e2e7",
+                        "on-secondary": "#2f3133",
+                        "error-container": "#93000a",
+                        "surface-bright": "#37393d",
+                        "tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "secondary-container": "#454749",
+                        "background": "#111317",
+                        "on-primary": "#283500",
+                        "on-tertiary-fixed": "#191c20",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "tertiary-fixed-dim": "#c4c6cb",
+                        "on-tertiary-container": "#626469",
+                        "primary-fixed-dim": "#abd600",
+                        "on-surface": "#e2e2e7",
+                        "surface-container-highest": "#333539",
+                        "tertiary-fixed": "#e1e2e7",
+                        "surface-container": "#1e2023",
+                        "on-tertiary": "#2e3135",
+                        "secondary-fixed": "#e2e2e5",
+                        "inverse-primary": "#506600",
+                        "surface-container-low": "#1a1c1f",
+                        "on-surface-variant": "#c4c9ac",
+                        "inverse-on-surface": "#2e3034",
+                        "on-primary-fixed": "#161e00",
+                        "on-tertiary-fixed-variant": "#44474b",
+                        "primary": "#ffffff",
+                        "on-primary-container": "#556d00",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "outline": "#8e9379",
+                        "secondary": "#c6c6c9",
+                        "surface-container-lowest": "#0c0e12",
+                        "primary-container": "#c3f400",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#333539",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#abd600",
+                        "inverse-surface": "#e2e2e7",
+                        "surface": "#111317",
+                        "on-secondary-container": "#b4b5b7",
+                        "surface-dim": "#111317"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "lg": "48px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "md": "24px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"],
+                        "stats-num": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .role-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .role-card:hover, .role-card.selected {
+            border-color: theme('colors.primary-fixed');
+            background-color: theme('colors.surface-container-high');
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(195, 244, 0, 0.1);
+        }
+        .role-card.selected .icon-container {
+            background-color: theme('colors.primary-fixed');
+            color: theme('colors.on-primary-fixed');
+        }
+        .role-card:hover .icon-container:not(.selected .icon-container) {
+            border-color: theme('colors.primary-fixed');
+            color: theme('colors.primary-fixed');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="role_selection" name="approved-screen"/><meta content="account_type_selection_step_1" name="stitch-source-screen"/></head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background dark:bg-background">
+<div class="flex items-center justify-between px-gutter py-base w-full max-w-container-max mx-auto h-[64px]">
+<!-- Intentional blank space or back button for onboarding flow -->
+<button class="text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-150 p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="arrow_back" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed tracking-tight">PROJECT NAME</div>
+<!-- Blank right side for symmetry if no trailing action needed in this step -->
+<div class="w-10"></div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow pt-24 pb-lg px-gutter max-w-container-max mx-auto w-full flex flex-col items-center justify-center min-h-[calc(100vh-80px)]">
+<div class="w-full max-w-4xl">
+<!-- Header Section -->
+<div class="text-center mb-12">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">What is your role?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Select the account type that best describes you to begin your journey.</p>
+</div>
+<!-- Bento Grid for Roles -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8"><!-- Sports Organization -->
+<div class="role-card bg-surface-container rounded-xl border border-outline-variant p-6 cursor-pointer flex flex-col relative overflow-hidden group min-h-[200px]" onclick="selectCard(this)">
+<div class="icon-container w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant text-on-surface flex items-center justify-center mb-6 transition-colors duration-300 relative z-10">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">corporate_fare</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2 relative z-10">Sports Organization</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow relative z-10">For academies, clubs, and professional teams managing multiple squads.</p>
+</div>
+<!-- Coach -->
+<div class="role-card bg-surface-container rounded-xl border border-outline-variant p-6 cursor-pointer flex flex-col relative overflow-hidden group min-h-[200px]" onclick="selectCard(this)">
+<div class="icon-container w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant text-on-surface flex items-center justify-center mb-6 transition-colors duration-300 relative z-10">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">sports</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2 relative z-10">Coach</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow relative z-10">For individual or team coaches focusing on player development and tactics.</p>
+</div>
+<!-- Player -->
+<div class="role-card bg-surface-container rounded-xl border border-outline-variant p-6 cursor-pointer flex flex-col relative overflow-hidden group min-h-[200px]" onclick="selectCard(this)">
+<div class="icon-container w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant text-on-surface flex items-center justify-center mb-6 transition-colors duration-300 relative z-10">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2 relative z-10">Player</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow relative z-10">For athletes tracking performance, stats, and development plans.</p>
+</div>
+<!-- Parent -->
+<div class="role-card bg-surface-container rounded-xl border border-outline-variant p-6 cursor-pointer flex flex-col relative overflow-hidden group min-h-[200px]" onclick="selectCard(this)">
+<div class="icon-container w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant text-on-surface flex items-center justify-center mb-6 transition-colors duration-300 relative z-10">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">family_restroom</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2 relative z-10">Parent</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow relative z-10">For guardians monitoring progress and managing schedules.</p>
+</div></div>
+<!-- Action Area -->
+<div class="mt-12 flex justify-center w-full">
+<button class="bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps px-8 py-4 rounded-full hover:bg-primary-fixed-dim transition-colors active:scale-95 duration-150 flex items-center gap-2 shadow-[0_0_15px_rgba(195,244,0,0.3)] text-body-md">
+                    CONTINUE
+                    <span class="material-symbols-outlined" data-icon="arrow_forward" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<script>
+        function selectCard(clickedCard) {
+            // Remove selected class and reset borders/icons from all cards
+            document.querySelectorAll('.role-card').forEach(card => {
+                card.classList.remove('selected');
+                card.classList.remove('border-primary-fixed');
+                card.classList.add('border-outline-variant');
+                card.classList.remove('border-2');
+                card.classList.add('border');
+                
+                const iconContainer = card.querySelector('.icon-container');
+                iconContainer.classList.remove('bg-primary-fixed', 'text-on-primary-fixed');
+                iconContainer.classList.add('bg-surface-container-high', 'border', 'border-outline-variant', 'text-on-surface');
+            });
+
+            // Add selected class and update styles for clicked card
+            clickedCard.classList.add('selected');
+            clickedCard.classList.remove('border-outline-variant', 'border');
+            clickedCard.classList.add('border-primary-fixed', 'border-2');
+            
+            const selectedIconContainer = clickedCard.querySelector('.icon-container');
+            selectedIconContainer.classList.remove('bg-surface-container-high', 'border', 'border-outline-variant', 'text-on-surface');
+            selectedIconContainer.classList.add('bg-primary-fixed', 'text-on-primary-fixed');
+        }
+    </script>
+</body></html>

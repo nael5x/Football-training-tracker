@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>exercise_details_ar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#444933",
+                        "surface-container-high": "#282a2e",
+                        "on-secondary-fixed-variant": "#454749",
+                        "on-background": "#e2e2e7",
+                        "primary-fixed": "#c3f400",
+                        "on-error": "#690005",
+                        "tertiary-container": "#e1e2e7",
+                        "on-secondary": "#2f3133",
+                        "error-container": "#93000a",
+                        "surface-bright": "#37393d",
+                        "tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "secondary-container": "#454749",
+                        "background": "#111317",
+                        "on-primary": "#283500",
+                        "on-tertiary-fixed": "#191c20",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "tertiary-fixed-dim": "#c4c6cb",
+                        "on-tertiary-container": "#626469",
+                        "primary-fixed-dim": "#abd600",
+                        "on-surface": "#e2e2e7",
+                        "surface-container-highest": "#333539",
+                        "tertiary-fixed": "#e1e2e7",
+                        "surface-container": "#1e2023",
+                        "on-tertiary": "#2e3135",
+                        "secondary-fixed": "#e2e2e5",
+                        "inverse-primary": "#506600",
+                        "surface-container-low": "#1a1c1f",
+                        "on-surface-variant": "#c4c9ac",
+                        "inverse-on-surface": "#2e3034",
+                        "on-primary-fixed": "#161e00",
+                        "on-tertiary-fixed-variant": "#44474b",
+                        "primary": "#ffffff",
+                        "on-primary-container": "#556d00",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "outline": "#8e9379",
+                        "secondary": "#c6c6c9",
+                        "surface-container-lowest": "#0c0e12",
+                        "primary-container": "#c3f400",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#333539",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#abd600",
+                        "inverse-surface": "#e2e2e7",
+                        "surface": "#111317",
+                        "on-secondary-container": "#b4b5b7",
+                        "surface-dim": "#111317"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "lg": "48px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "md": "24px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"],
+                        "stats-num": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #111317; color: #e2e2e7; }
+        .mesh-bg {
+            background-image: radial-gradient(circle at 50% 50%, rgba(195, 244, 0, 0.05) 0%, transparent 50%),
+                              linear-gradient(rgba(17, 19, 23, 0.9), rgba(17, 19, 23, 0.9)),
+                              repeating-linear-gradient(45deg, rgba(68, 73, 51, 0.1) 0px, rgba(68, 73, 51, 0.1) 1px, transparent 1px, transparent 10px);
+        }
+        /* Hiding BottomNavBar and TopAppBar as this is a task-focused sub-page (Destination Rule) */
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="exercise_details_ar" name="approved-screen"/><meta content="exercise_details_arabic_rtl" name="stitch-source-screen"/></head>
+<body class="antialiased min-h-screen flex flex-col mesh-bg selection:bg-primary-fixed selection:text-on-primary-fixed text-[18px]">
+<!-- Secondary Top Bar (Task Focused) -->
+<header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-surface-container-high px-gutter py-md flex items-center justify-between">
+<button aria-label="Go back" class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary-fixed">التمارين</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-gutter md:px-lg max-w-container-max mx-auto w-full flex flex-col gap-md md:gap-lg">
+<!-- Video Player Section -->
+<section class="w-full relative aspect-video bg-surface-container-lowest rounded-xl overflow-hidden shadow-xl border border-surface-container-high group">
+<img class="w-full h-full object-cover opacity-60 mix-blend-luminosity group-hover:opacity-80 transition-opacity duration-300" data-alt="A cinematic, high-contrast medium shot of a professional soccer player demonstrating sole-of-the-foot ball control drills on an indoor turf pitch. The lighting is dramatic stadium-style with bright spotlights cutting through a dark, atmospheric environment. The color palette is dominated by deep charcoal and electric volt green accents on the player's boots and training gear. The image captures the dynamic motion and intense focus of elite athletic training." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNqcFk8tANwnhO8Nz6pUD6-0QyJ7SAojYmF3hDT0Enpo-aJjUHBU4MXnaA3FdI8GVihtGushKkKwHBS9j5RBZJXgm-iydPPqn96z8rM-1b5fV1Zc2NjdOoukstQcbMicu8WFhPpH72ddxVU34guxroOTY1db9P7dlzrTn3AnWpQR3tt0kCkoGyxuLbsW1HiKMlxW0ohzBjBurw_APifAs2AaVRmaU5p5L2qxExeJt9wajMGjDFiOMr54k0VlOy_wyuzp6QGCBBURQ"/>
+<!-- Video Overlay Controls -->
+<div class="absolute inset-0 flex flex-col justify-between p-md bg-gradient-to-t from-background/90 via-transparent to-transparent">
+<div class="flex justify-end">
+<span class="bg-surface-container-high/80 text-on-surface-variant font-label-caps text-label-caps px-3 py-1 rounded-full backdrop-blur-sm border border-outline-variant/30 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span>
+                        HQ DEMO
+                    </span>
+</div>
+<div class="flex items-center justify-center absolute inset-0">
+<button class="w-16 h-16 md:w-20 md:h-20 bg-primary-fixed/20 hover:bg-primary-fixed/40 border-2 border-primary-fixed rounded-full flex items-center justify-center backdrop-blur-md transition-transform hover:scale-110 duration-200">
+<span class="material-symbols-outlined text-primary-fixed text-4xl ml-2" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="flex items-center gap-4 text-on-surface">
+<span class="font-stats-num text-stats-num text-sm">00:00</span>
+<div class="flex-grow h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-1/3 h-full bg-primary-fixed"></div>
+</div>
+<span class="font-stats-num text-stats-num text-sm">01:45</span>
+<button><span class="material-symbols-outlined text-on-surface-variant" data-icon="fullscreen">fullscreen</span></button>
+</div>
+</div>
+</section>
+<!-- Exercise Info Header -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="bg-surface-container-high text-primary-fixed font-label-caps text-sm px-3 py-1 rounded border border-outline-variant/50">فني</span>
+<span class="bg-surface-container-high text-primary-fixed font-label-caps text-sm px-3 py-1 rounded border border-outline-variant/50">المستوى ٤</span>
+</div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-tertiary">دحرجة وخطف بباطن القدم</h2>
+</section>
+<!-- Bento Grid for Details -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Coach Instructions -->
+<div class="md:col-span-2 bg-surface-container-low border border-surface-container-high rounded-xl p-md flex flex-col gap-sm relative overflow-hidden">
+<!-- Subtle inner glow for depth -->
+<div class="absolute inset-0 border border-primary-fixed/5 rounded-xl pointer-events-none"></div>
+<h3 class="font-headline-md text-headline-md text-primary-fixed flex items-center gap-2"><span class="material-symbols-outlined" data-icon="record_voice_over">record_voice_over</span> ملاحظات المدرب</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">حافظ على انخفاض مركز ثقلك. السر يكمن في سرعة الانتقال - دحرج الكرة عبر الجسم بباطن القدم اليمنى، ثم اخطفها فوراً للأمام بباطن القدم اليسرى. حافظ على التواصل البصري مع الأفق، وليس الكرة.</p>
+</div>
+<!-- Goals -->
+<div class="bg-surface-container-low border border-surface-container-high rounded-xl p-md flex flex-col gap-sm">
+<h3 class="font-headline-md text-headline-md text-primary-fixed flex items-center gap-2"><span class="material-symbols-outlined" data-icon="track_changes">track_changes</span> الهدف التركيزي</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">تحسين التحكم السريع بالكرة والسيطرة في المساحات الضيقة باستخدام باطن القدم.</p>
+</div>
+<!-- Sets & Reps -->
+<div class="bg-surface-container-low border border-surface-container-high rounded-xl p-md flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">الحجم</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-tertiary">3<span class="text-primary-fixed">x</span>15</span>
+</div>
+<div class="w-12 h-12 rounded-full border-2 border-primary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="timer">timer</span>
+</div>
+</div>
+<!-- Equipment -->
+<div class="md:col-span-2 bg-surface-container-low border border-surface-container-high rounded-xl p-md flex flex-col gap-sm">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant">المعدات المطلوبة</h3>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-2 bg-surface-container px-4 py-2 rounded-lg border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="sports_soccer">sports_soccer</span>
+<span class="font-body-md text-body-md text-tertiary">١ كرة</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container px-4 py-2 rounded-lg border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="warning">warning</span>
+<span class="font-body-md text-body-md text-tertiary">٢ أقماع</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Buttons Container (Contextual for Details screen) -->
+<div class="fixed bottom-0 left-0 w-full p-gutter bg-gradient-to-t from-background via-background/95 to-transparent z-40 flex flex-col md:flex-row gap-4 justify-center items-center max-w-container-max mx-auto md:left-1/2 md:-translate-x-1/2">
+<button class="w-full md:w-auto flex-1 bg-surface-container-low border border-primary-fixed/50 hover:bg-surface-container-high text-primary-fixed font-headline-md text-[18px] py-4 px-6 rounded-full flex items-center justify-center gap-2 transition-all active:scale-95 duration-150"><span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span> اسأل الذكاء الاصطناعي</button>
+<button class="w-full md:w-auto flex-[2] bg-primary-fixed text-on-primary-fixed font-headline-md text-[18px] py-4 px-8 rounded-full flex items-center justify-center gap-2 transition-all hover:bg-primary-fixed-dim active:scale-95 duration-150 shadow-[0_0_20px_rgba(195,244,0,0.2)]"><span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span> ابدأ التمرين</button>
+</div>
+</body></html>

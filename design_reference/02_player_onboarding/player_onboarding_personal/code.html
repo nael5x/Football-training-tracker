@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>player_onboarding_personal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#444933",
+                    "surface-container-high": "#282a2e",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-background": "#e2e2e7",
+                    "primary-fixed": "#c3f400",
+                    "on-error": "#690005",
+                    "tertiary-container": "#e1e2e7",
+                    "on-secondary": "#2f3133",
+                    "error-container": "#93000a",
+                    "surface-bright": "#37393d",
+                    "tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "secondary-container": "#454749",
+                    "background": "#111317",
+                    "on-primary": "#283500",
+                    "on-tertiary-fixed": "#191c20",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "tertiary-fixed-dim": "#c4c6cb",
+                    "on-tertiary-container": "#626469",
+                    "primary-fixed-dim": "#abd600",
+                    "on-surface": "#e2e2e7",
+                    "surface-container-highest": "#333539",
+                    "tertiary-fixed": "#e1e2e7",
+                    "surface-container": "#1e2023",
+                    "on-tertiary": "#2e3135",
+                    "secondary-fixed": "#e2e2e5",
+                    "inverse-primary": "#506600",
+                    "surface-container-low": "#1a1c1f",
+                    "on-surface-variant": "#c4c9ac",
+                    "inverse-on-surface": "#2e3034",
+                    "on-primary-fixed": "#161e00",
+                    "on-tertiary-fixed-variant": "#44474b",
+                    "primary": "#ffffff",
+                    "on-primary-container": "#556d00",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "outline": "#8e9379",
+                    "secondary": "#c6c6c9",
+                    "surface-container-lowest": "#0c0e12",
+                    "primary-container": "#c3f400",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#333539",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#abd600",
+                    "inverse-surface": "#e2e2e7",
+                    "surface": "#111317",
+                    "on-secondary-container": "#b4b5b7",
+                    "surface-dim": "#111317"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "lg": "48px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "container-max": "1280px",
+                    "md": "24px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Hanken Grotesk"
+                    ],
+                    "label-caps": [
+                            "Hanken Grotesk"
+                    ],
+                    "headline-md": [
+                            "Hanken Grotesk"
+                    ],
+                    "display-lg-mobile": [
+                            "Hanken Grotesk"
+                    ],
+                    "body-lg": [
+                            "Noto Sans"
+                    ],
+                    "stats-num": [
+                            "Hanken Grotesk"
+                    ],
+                    "body-md": [
+                            "Noto Sans"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.08em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "stats-num": [
+                            "20px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .input-glow:focus-within {
+            box-shadow: 0 1px 0 0 theme('colors.primary-fixed');
+            border-color: theme('colors.primary-fixed');
+        }
+
+        .bg-mesh-pattern {
+            background-image: radial-gradient(theme('colors.surface-container-high') 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="player_onboarding_personal" name="approved-screen"/><meta content="player_onboarding_step_1" name="stitch-source-screen"/></head>
+<body class="min-h-screen relative font-body-md text-body-md bg-background overflow-x-hidden">
+<!-- Background Texture -->
+<div class="absolute inset-0 z-0 bg-mesh-pattern opacity-30 pointer-events-none"></div>
+<!-- Top Navigation Placeholder (Hidden for linear flow, but header required) -->
+<header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-surface-container-low hidden md:block">
+<div class="flex items-center justify-center px-gutter py-md w-full max-w-container-max mx-auto">
+<h1 class="font-display-lg text-display-lg text-primary-fixed tracking-tight">PROJECT NAME</h1>
+</div>
+</header>
+<!-- Mobile Header -->
+<header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-surface-container-low md:hidden">
+<div class="flex items-center justify-center px-gutter py-base w-full">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed tracking-tight">PROJECT NAME</h1>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 pt-24 pb-32 md:pt-32 md:pb-lg px-gutter max-w-3xl mx-auto flex flex-col items-center">
+<!-- Progress Indicator -->
+<div class="w-full flex justify-center mb-12"><div class="flex items-center gap-2"><div class="w-8 h-1 bg-primary-fixed rounded-full shadow-[0_0_8px_rgba(195,244,0,0.5)]"></div><div class="w-8 h-1 bg-surface-container-high rounded-full"></div><div class="w-8 h-1 bg-surface-container-high rounded-full"></div><div class="w-8 h-1 bg-surface-container-high rounded-full"></div><div class="w-8 h-1 bg-surface-container-high rounded-full"></div></div></div>
+<div class="text-center mb-12"><h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-xs">Personal Information</h2><p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">Step 1 of 5: Let's start with your basic identity details.</p></div>
+<!-- Form Container -->
+<form class="w-full bg-surface-container-low border border-surface-container-high rounded-xl p-md md:p-lg shadow-xl relative overflow-hidden">
+<!-- Subtle accent glow -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed to-transparent opacity-50"></div>
+<!-- Profile Photo Upload -->
+<div class="flex flex-col items-center mb-12">
+<div aria-label="Upload profile photo" class="relative group cursor-pointer">
+<div class="w-32 h-32 rounded-full bg-surface-container-high border-2 border-dashed border-outline-variant flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:border-primary-fixed">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary-fixed transition-colors">add_a_photo</span>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary-fixed text-on-primary-fixed rounded-full p-2 shadow-lg transform translate-x-1/4 translate-y-1/4">
+<span class="material-symbols-outlined text-sm">edit</span>
+</div>
+</div>
+<p class="mt-4 font-label-caps text-label-caps text-on-surface-variant">Upload ID Photo</p>
+</div>
+<!-- Bento Grid Layout for Form Fields -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-12">
+<!-- Personal Info Section -->
+<div class="md:col-span-2 space-y-md">
+<h3 class="font-headline-md text-headline-md text-on-surface border-b border-surface-container pb-2 mb-4">Identity</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Date of Birth -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1" for="dob-input">Date of Birth (Optional)</label>
+<div class="relative bg-surface-container border-b-2 border-outline-variant rounded-t-lg input-glow transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">calendar_today</span>
+<input class="w-full bg-transparent border-none text-on-surface focus:ring-0 pl-12 py-3 rounded-t-lg font-body-md py-4" id="dob-input" placeholder="DD/MM/YYYY" type="date"/>
+</div>
+</div>
+<!-- Language -->
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Phone -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1" for="dob-input">Phone Number</label>
+<div class="relative bg-surface-container border-b-2 border-outline-variant rounded-t-lg input-glow transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">phone</span>
+<input class="w-full bg-transparent border-none text-on-surface focus:ring-0 pl-12 py-3 rounded-t-lg font-body-md py-4" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<!-- Email (Pre-filled usually, but here for completeness) -->
+</div>
+</div>
+<!-- Technical Specs Section -->
+<!-- Access Section -->
+</div>
+<!-- Privacy & Actions -->
+<div class="mt-8 pt-8 border-t border-surface-container-high">
+<label class="flex items-start gap-3 cursor-pointer mb-8 group">
+<div class="relative flex items-center justify-center mt-1">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-5 h-5 border-2 border-outline-variant rounded bg-surface-container peer-checked:bg-primary-fixed peer-checked:border-primary-fixed transition-colors"></div>
+<span class="material-symbols-outlined absolute text-on-primary-fixed text-sm opacity-0 peer-checked:opacity-100 pointer-events-none">check</span>
+</div>
+<span class="font-body-md text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">
+                        I agree to the <a class="text-primary-fixed underline hover:text-primary-fixed-dim" href="#">Terms of Service</a> and acknowledge the <a class="text-primary-fixed underline hover:text-primary-fixed-dim" href="#">Privacy Policy</a> regarding my athletic data.
+                    </span>
+</label>
+<div class="flex flex-col-reverse md:flex-row gap-4 justify-end">
+<button class="px-8 py-3 rounded-full font-label-caps text-label-caps text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors w-full md:w-auto" type="button">Back</button>
+<button class="px-8 py-3 rounded-full font-label-caps text-label-caps bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim shadow-[0_0_15px_rgba(195,244,0,0.3)] transition-all active:scale-95 flex items-center justify-center gap-2 w-full md:w-auto" type="button">Next Step <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+</div>
+</form>
+</main>
+</body></html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>coach_type_selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0c0e12",
+                        "on-secondary-container": "#b4b5b7",
+                        "on-tertiary-container": "#626469",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-tertiary-fixed-variant": "#44474b",
+                        "on-secondary": "#2f3133",
+                        "surface-tint": "#abd600",
+                        "primary": "#ffffff",
+                        "primary-container": "#c3f400",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "primary-fixed-dim": "#abd600",
+                        "secondary": "#c6c6c9",
+                        "outline-variant": "#444933",
+                        "surface-variant": "#333539",
+                        "on-background": "#e2e2e7",
+                        "surface-dim": "#111317",
+                        "surface-container-high": "#282a2e",
+                        "on-primary-fixed": "#161e00",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#454749",
+                        "surface-container": "#1e2023",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1a1c1f",
+                        "on-tertiary-fixed": "#191c20",
+                        "background": "#111317",
+                        "tertiary-fixed-dim": "#c4c6cb",
+                        "tertiary-container": "#e1e2e7",
+                        "outline": "#8e9379",
+                        "on-secondary-fixed-variant": "#454749",
+                        "surface": "#111317",
+                        "on-surface": "#e2e2e7",
+                        "on-primary": "#283500",
+                        "on-primary-container": "#556d00",
+                        "surface-container-highest": "#333539",
+                        "inverse-primary": "#506600",
+                        "tertiary": "#ffffff",
+                        "surface-bright": "#37393d",
+                        "primary-fixed": "#c3f400",
+                        "on-tertiary": "#2e3135",
+                        "inverse-on-surface": "#2e3034",
+                        "tertiary-fixed": "#e1e2e7",
+                        "inverse-surface": "#e2e2e7",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "stats-num": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .geometric-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(195, 244, 0, 0.05) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="coach_type_selection" name="approved-screen"/><meta content="account_type_coach_selection" name="stitch-source-screen"/></head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col geometric-bg">
+<!-- Header (Transactional, minimal nav) -->
+<header class="fixed top-0 w-full z-50 bg-background dark:bg-background flex flex-col items-center justify-between px-gutter py-base w-full max-w-container-max mx-auto h-xl border-b border-surface-container-highest">
+<div class="flex items-center justify-between w-full h-full">
+<button class="text-on-surface hover:text-primary-fixed transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed tracking-tight">PROJECT NAME</div>
+<div class="w-[24px]"></div> <!-- Spacer for balance -->
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center pt-xl px-gutter pb-xl mt-lg">
+<div class="max-w-3xl w-full flex flex-col gap-lg">
+<!-- Context Header -->
+<div class="text-center flex flex-col gap-sm">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">Coach Setup</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">Select how you operate. This tailors your dashboard to focus on organizational team management or individual athlete development.</p>
+</div>
+<!-- Bento Grid Options -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Option 1: Organization Coach -->
+<button class="group relative flex flex-col items-start text-left bg-surface-container-low hover:bg-surface-container border border-surface-container-highest hover:border-primary-fixed rounded-xl p-md transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-fixed">
+<div class="absolute inset-0 bg-primary-container/0 group-hover:bg-primary-container/5 rounded-xl transition-colors duration-300"></div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center mb-md group-hover:bg-primary-fixed/20 transition-colors">
+<span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-primary-fixed transition-colors">corporate_fare</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-sm">Club / Organization</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg flex-grow">
+                        You are affiliated with a specific club, academy, or agency. Manage multiple rosters, coordinate with other staff, and access organizational data silos.
+                    </p>
+<div class="flex items-center gap-base text-primary-fixed font-label-caps text-label-caps uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+<span>Join an Organization</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</button>
+<!-- Option 2: Independent Coach -->
+<button class="group relative flex flex-col items-start text-left bg-surface-container-low hover:bg-surface-container border border-surface-container-highest hover:border-primary-fixed rounded-xl p-md transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-fixed">
+<div class="absolute inset-0 bg-primary-container/0 group-hover:bg-primary-container/5 rounded-xl transition-colors duration-300"></div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center mb-md group-hover:bg-primary-fixed/20 transition-colors">
+<span class="material-symbols-outlined text-3xl text-on-surface group-hover:text-primary-fixed transition-colors">person_play</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-sm">Independent Coach</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg flex-grow">
+                        You operate independently, offering private training or consulting. Manage a personal portfolio of athletes across different affiliations and track their independent progress.
+                    </p>
+<div class="flex items-center gap-base text-primary-fixed font-label-caps text-label-caps uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+<span>Set Up Profile</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</button>
+</div>
+<!-- Progress Indicator -->
+<div class="flex items-center justify-center gap-sm mt-md">
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+<div class="w-8 h-2 rounded-full bg-primary-fixed"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+</div>
+</div>
+</main>
+</body></html>

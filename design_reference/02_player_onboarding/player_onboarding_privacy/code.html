@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>player_onboarding_privacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0c0e12",
+                        "on-secondary-container": "#b4b5b7",
+                        "on-tertiary-container": "#626469",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-tertiary-fixed-variant": "#44474b",
+                        "on-secondary": "#2f3133",
+                        "surface-tint": "#abd600",
+                        "primary": "#ffffff",
+                        "primary-container": "#c3f400",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "primary-fixed-dim": "#abd600",
+                        "secondary": "#c6c6c9",
+                        "outline-variant": "#444933",
+                        "surface-variant": "#333539",
+                        "on-background": "#e2e2e7",
+                        "surface-dim": "#111317",
+                        "surface-container-high": "#282a2e",
+                        "on-primary-fixed": "#161e00",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#454749",
+                        "surface-container": "#1e2023",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1a1c1f",
+                        "on-tertiary-fixed": "#191c20",
+                        "background": "#111317",
+                        "tertiary-fixed-dim": "#c4c6cb",
+                        "tertiary-container": "#e1e2e7",
+                        "outline": "#8e9379",
+                        "on-secondary-fixed-variant": "#454749",
+                        "surface": "#111317",
+                        "on-surface": "#e2e2e7",
+                        "on-primary": "#283500",
+                        "on-primary-container": "#556d00",
+                        "surface-container-highest": "#333539",
+                        "inverse-primary": "#506600",
+                        "tertiary": "#ffffff",
+                        "surface-bright": "#37393d",
+                        "primary-fixed": "#c3f400",
+                        "on-tertiary": "#2e3135",
+                        "inverse-on-surface": "#2e3034",
+                        "tertiary-fixed": "#e1e2e7",
+                        "inverse-surface": "#e2e2e7",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "stats-num": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+        }
+        .mesh-bg {
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(195, 244, 0, 0.05) 0%, transparent 50%),
+                linear-gradient(rgba(17, 19, 23, 0.9), rgba(17, 19, 23, 1)),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 10px);
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: theme('colors.primary-container');
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: theme('colors.primary-container');
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            background-color: theme('colors.on-primary-container');
+        }
+    </style>
+<meta content="player_onboarding_privacy" name="approved-screen"/><meta content="player_onboarding_step_5_en" name="stitch-source-screen"/></head>
+<body class="min-h-screen flex flex-col mesh-bg relative overflow-x-hidden">
+<!-- Top Navigation (Transactional, no bottom nav or side nav) -->
+<header class="w-full px-gutter h-16 flex items-center justify-between sticky top-0 z-50 bg-surface/80 backdrop-blur-md">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">PROJECT NAME</span>
+<div class="flex gap-1 mt-1">
+<div class="h-1 w-6 rounded-full bg-surface-container-high"></div>
+<div class="h-1 w-6 rounded-full bg-surface-container-high"></div>
+<div class="h-1 w-6 rounded-full bg-surface-container-high"></div>
+<div class="h-1 w-6 rounded-full bg-surface-container-high"></div>
+<div class="h-1 w-6 rounded-full bg-primary-container shadow-[0_0_8px_rgba(195,244,0,0.5)]"></div>
+</div>
+</div>
+<div class="w-10 h-10"></div> <!-- Placeholder for balance -->
+</header>
+<main class="flex-1 w-full max-w-container-max mx-auto px-md md:px-lg py-8 md:py-12 flex flex-col items-center">
+<div class="w-full max-w-2xl text-center mb-10">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-4">Privacy &amp; Consent</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Customize how your data is used and shared within the platform. You can update these settings later in your profile.</p>
+</div>
+<div class="w-full max-w-2xl grid gap-6">
+<!-- Visiblity Settings Group -->
+<div class="bg-surface-container rounded-xl p-6 border border-surface-container-high shadow-lg">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[28px]">visibility</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Profile Visibility</h2>
+</div>
+<div class="space-y-6">
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<div class="pr-4">
+<h3 class="font-body-lg text-body-lg text-on-surface mb-1">Public Profile</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Allow scouts and other players to find your profile and view your stats.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="public_profile" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-200" for="public_profile"></label>
+</div>
+</div>
+<hr class="border-surface-container-high"/>
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<div class="pr-4">
+<h3 class="font-body-lg text-body-lg text-on-surface mb-1">Leaderboard Participation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Show your rank and stats on global and regional leaderboards.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="leaderboard" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-200" for="leaderboard"></label>
+</div>
+</div>
+<hr class="border-surface-container-high"/>
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<div class="pr-4">
+<h3 class="font-body-lg text-body-lg text-on-surface mb-1">Display Badges</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Showcase earned achievements and skill badges on your public profile.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="badges" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-200" for="badges"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Processing Notices Group -->
+<div class="bg-surface-container rounded-xl p-6 border border-surface-container-high shadow-lg">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[28px]">shield_locked</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Data Processing</h2>
+</div>
+<div class="space-y-4">
+<!-- Notice 1 -->
+<div class="bg-surface-container-low rounded-lg p-4 border-l-4 border-primary-container flex gap-4 items-start">
+<span class="material-symbols-outlined text-on-surface-variant mt-1">monitor_heart</span>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-bold mb-1">Health &amp; Performance Data</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">By continuing, you consent to the processing of your biometric and performance data collected during drills to provide personalized AI insights.</p>
+</div>
+</div>
+<!-- Notice 2 -->
+<div class="bg-surface-container-low rounded-lg p-4 border-l-4 border-primary-container flex gap-4 items-start">
+<span class="material-symbols-outlined text-on-surface-variant mt-1">video_camera_front</span>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-bold mb-1">Camera &amp; Movement Tracking</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Our AI requires camera access during live drills to analyze your mechanics. Video data is processed locally where possible and anonymized.</p>
+</div>
+</div>
+<div class="mt-4 flex items-start gap-3">
+<div class="relative flex items-center pt-1">
+<input class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border border-outline-variant bg-surface-container checked:border-primary-container checked:bg-primary-container transition-all" id="terms" type="checkbox"/>
+<span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-on-primary-container opacity-0 peer-checked:opacity-100 pointer-events-none material-symbols-outlined text-[16px]">check</span>
+</div>
+<label class="font-body-md text-body-md text-on-surface-variant cursor-pointer" for="terms">I acknowledge the data processing notices and agree to the <a class="text-primary-container hover:underline" href="#">Terms of Service</a> and <a class="text-primary-container hover:underline" href="#">Privacy Policy</a>.</label>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full max-w-2xl mt-12 mb-8 flex justify-end">
+<button class="bg-primary-container text-on-primary-container font-headline-md text-headline-md py-4 px-12 rounded-full hover:bg-surface-tint active:scale-95 transition-all shadow-[0_0_20px_rgba(195,244,0,0.3)] flex items-center gap-2 font-bold w-full md:w-auto justify-center">
+                Complete Profile
+                <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</div>
+</main>
+<script>
+        // Simple logic to style the custom toggles slightly better on click
+        document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const label = e.target.nextElementSibling;
+                if(e.target.checked) {
+                    label.classList.add('bg-primary-container');
+                    label.classList.remove('bg-surface-container-high');
+                } else {
+                    label.classList.remove('bg-primary-container');
+                    label.classList.add('bg-surface-container-high');
+                }
+            });
+        });
+    </script>
+<nav class="w-full h-16 bg-surface-container border-t border-surface-container-high flex items-center justify-around sticky bottom-0 z-50 md:hidden"><a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#"><span class="material-symbols-outlined">home</span><span class="text-label-caps font-label-caps">Home</span></a><a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#"><span class="material-symbols-outlined">explore</span><span class="text-label-caps font-label-caps">Explore</span></a><a class="flex flex-col items-center gap-1 text-primary-container" href="#"><span class="material-symbols-outlined">person</span><span class="text-label-caps font-label-caps">Profile</span></a><a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#"><span class="material-symbols-outlined">settings</span><span class="text-label-caps font-label-caps">Settings</span></a></nav></body></html>

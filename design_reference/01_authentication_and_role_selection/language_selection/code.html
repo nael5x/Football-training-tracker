@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>language_selection</title>
+<!-- Google Fonts: Hanken Grotesk & Noto Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration (Brand Anchors) -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#444933",
+                    "surface-container-high": "#282a2e",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-background": "#e2e2e7",
+                    "primary-fixed": "#c3f400",
+                    "on-error": "#690005",
+                    "tertiary-container": "#e1e2e7",
+                    "on-secondary": "#2f3133",
+                    "error-container": "#93000a",
+                    "surface-bright": "#37393d",
+                    "tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "secondary-container": "#454749",
+                    "background": "#111317",
+                    "on-primary": "#283500",
+                    "on-tertiary-fixed": "#191c20",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "tertiary-fixed-dim": "#c4c6cb",
+                    "on-tertiary-container": "#626469",
+                    "primary-fixed-dim": "#abd600",
+                    "on-surface": "#e2e2e7",
+                    "surface-container-highest": "#333539",
+                    "tertiary-fixed": "#e1e2e7",
+                    "surface-container": "#1e2023",
+                    "on-tertiary": "#2e3135",
+                    "secondary-fixed": "#e2e2e5",
+                    "inverse-primary": "#506600",
+                    "surface-container-low": "#1a1c1f",
+                    "on-surface-variant": "#c4c9ac",
+                    "inverse-on-surface": "#2e3034",
+                    "on-primary-fixed": "#161e00",
+                    "on-tertiary-fixed-variant": "#44474b",
+                    "primary": "#ffffff",
+                    "on-primary-container": "#556d00",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "outline": "#8e9379",
+                    "secondary": "#c6c6c9",
+                    "surface-container-lowest": "#0c0e12",
+                    "primary-container": "#c3f400",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#333539",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#abd600",
+                    "inverse-surface": "#e2e2e7",
+                    "surface": "#111317",
+                    "on-secondary-container": "#b4b5b7",
+                    "surface-dim": "#111317"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "lg": "48px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "container-max": "1280px",
+                    "md": "24px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Noto Sans"],
+                    "stats-num": ["Hanken Grotesk"],
+                    "body-md": ["Noto Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                    "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                    "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                    "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                    "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                    "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                    "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Football-inspired geometric pitch pattern */
+        .bg-pitch-pattern {
+            background-color: #111317;
+            background-image: 
+                linear-gradient(rgba(195, 244, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(195, 244, 0, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: center center;
+        }
+        
+        /* Subtle glowing orb effect for deep atmosphere */
+        .glow-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(195, 244, 0, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Hide scrollbar for clean aesthetic */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<meta content="language_selection" name="approved-screen"/><meta content="language_selection" name="stitch-source-screen"/></head>
+<body class="bg-background text-on-background antialiased flex flex-col min-h-screen relative overflow-hidden bg-pitch-pattern">
+<!-- Ambient Background Glows -->
+<div class="glow-orb top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+<div class="glow-orb bottom-0 right-0 translate-x-1/3 translate-y-1/3"></div>
+<!-- NOTE: Semantic Shell Mandate - Suppressing BottomNavBar and NavigationDrawer as this is a linear/transactional onboarding screen -->
+<!-- Minimalist Brand Header -->
+<header class="relative z-10 w-full px-gutter py-lg flex justify-center items-center max-w-container-max mx-auto">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed tracking-tight uppercase">PROJECT NAME</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex-1 flex flex-col justify-center px-gutter w-full max-w-md mx-auto">
+<div class="mb-lg text-center">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-base">Select Region &amp; Language</h2>
+<p class="font-body-lg text-body-lg text-on-surface">Choose your primary language to configure your performance dashboard.</p>
+</div>
+<!-- Language Selection Bento Grid -->
+<div class="flex flex-col gap-sm w-full" id="language-selector">
+<!-- Option: English -->
+<button class="lang-option group relative w-full flex items-center justify-between p-md rounded-xl bg-surface-container-low border-2 border-outline-variant hover:border-primary-fixed/50 transition-all duration-200 text-left active:scale-[0.98] py-lg" data-lang="en" type="button">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant group-hover:text-primary-fixed transition-colors">
+<span class="font-label-caps text-label-caps">EN</span>
+</div>
+<div>
+<div class="font-body-lg text-body-lg text-on-surface text-primary-fixed">English</div>
+<div class="font-body-md text-body-md text-on-surface">Global</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant check-icon opacity-0 transition-opacity">check_circle</span>
+</button>
+<!-- Option: Turkish -->
+<button class="lang-option group relative w-full flex items-center justify-between p-md rounded-xl bg-surface-container-low border-2 border-outline-variant hover:border-primary-fixed/50 transition-all duration-200 text-left active:scale-[0.98] py-lg" data-lang="tr" type="button">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant group-hover:text-primary-fixed transition-colors">
+<span class="font-label-caps text-label-caps">TR</span>
+</div>
+<div>
+<div class="font-body-lg text-body-lg text-on-surface text-primary-fixed">Türkçe</div>
+<div class="font-body-md text-body-md text-on-surface">TR</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant check-icon opacity-0 transition-opacity">check_circle</span>
+</button>
+<!-- Option: Arabic (RTL Indicator) -->
+<button class="lang-option group relative w-full flex items-center justify-between p-md rounded-xl bg-surface-container-low border-2 border-outline-variant hover:border-primary-fixed/50 transition-all duration-200 text-left active:scale-[0.98] py-lg" data-lang="ar" dir="rtl" type="button">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant group-hover:text-primary-fixed transition-colors">
+<span class="font-label-caps text-label-caps">AR</span>
+</div>
+<div class="mr-3">
+<div class="font-body-lg text-body-lg text-on-surface text-primary-fixed">العربية</div>
+<div class="font-body-md text-body-md text-on-surface" dir="ltr">MENA</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant check-icon opacity-0 transition-opacity mr-auto ml-0">check_circle</span>
+</button>
+</div>
+</main>
+<!-- Fixed Bottom Action Area -->
+<footer class="relative z-10 w-full p-gutter max-w-md mx-auto mt-auto pb-xl">
+<button class="w-full py-sm px-lg bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps rounded-full flex items-center justify-center gap-sm transition-all duration-300 opacity-50 cursor-not-allowed" disabled="" id="continue-btn">
+<span class="">CONTINUE</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</footer>
+<!-- Interaction Logic -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const options = document.querySelectorAll('.lang-option');
+            const continueBtn = document.getElementById('continue-btn');
+            let selectedLang = null;
+
+            options.forEach(option => {
+                option.addEventListener('click', () => {
+                    // Reset all
+                    options.forEach(opt => {
+                        opt.classList.remove('border-primary-fixed', 'bg-surface-container-high');
+                        opt.classList.add('border-outline-variant', 'bg-surface-container-low');
+                        const icon = opt.querySelector('.check-icon');
+                        icon.classList.remove('opacity-100', 'text-primary-fixed');
+                        icon.classList.add('opacity-0', 'text-outline-variant');
+                        icon.style.fontVariationSettings = "'FILL' 0";
+                    });
+
+                    // Set Active
+                    option.classList.remove('border-outline-variant', 'bg-surface-container-low');
+                    option.classList.add('border-primary-fixed', 'bg-surface-container-high');
+                    const activeIcon = option.querySelector('.check-icon');
+                    activeIcon.classList.remove('opacity-0', 'text-outline-variant');
+                    activeIcon.classList.add('opacity-100', 'text-primary-fixed');
+                    activeIcon.style.fontVariationSettings = "'FILL' 1";
+
+                    selectedLang = option.getAttribute('data-lang');
+
+                    // Enable Button
+                    continueBtn.disabled = false;
+                    continueBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'opacity-50', 'cursor-not-allowed');
+                    continueBtn.classList.add('bg-primary-container', 'text-on-primary-container', 'hover:bg-primary-fixed-dim', 'active:scale-95');
+                });
+            });
+
+            // Demo continuing action
+            continueBtn.addEventListener('click', () => {
+                if(!continueBtn.disabled) {
+                    continueBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">sync</span><span>LOADING...</span>';
+                    // Simulate navigation
+                    setTimeout(() => {
+                        console.log('Navigating with language:', selectedLang);
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body></html>

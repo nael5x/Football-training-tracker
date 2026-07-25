@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ai_football_assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#abd600",
+                        "primary-container": "#c3f400",
+                        "tertiary-fixed": "#e1e2e7",
+                        "on-primary": "#283500",
+                        "primary-fixed-dim": "#abd600",
+                        "error-container": "#93000a",
+                        "surface-bright": "#37393d",
+                        "error": "#ffb4ab",
+                        "surface": "#111317",
+                        "on-tertiary-fixed": "#191c20",
+                        "on-tertiary-container": "#626469",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e2e2e7",
+                        "on-secondary-fixed-variant": "#454749",
+                        "surface-container": "#1e2023",
+                        "on-background": "#e2e2e7",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "surface-container-low": "#1a1c1f",
+                        "surface-dim": "#111317",
+                        "background": "#111317",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "outline": "#8e9379",
+                        "surface-container-lowest": "#0c0e12",
+                        "on-surface": "#e2e2e7",
+                        "on-tertiary": "#2e3135",
+                        "primary-fixed": "#c3f400",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary": "#c6c6c9",
+                        "tertiary-fixed-dim": "#c4c6cb",
+                        "tertiary-container": "#e1e2e7",
+                        "on-tertiary-fixed-variant": "#44474b",
+                        "secondary-container": "#454749",
+                        "tertiary": "#ffffff",
+                        "surface-container-high": "#282a2e",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "inverse-primary": "#506600",
+                        "on-primary-container": "#556d00",
+                        "inverse-on-surface": "#2e3034",
+                        "on-primary-fixed": "#161e00",
+                        "outline-variant": "#444933",
+                        "on-secondary": "#2f3133",
+                        "on-secondary-container": "#b4b5b7",
+                        "surface-container-highest": "#333539",
+                        "secondary-fixed": "#e2e2e5",
+                        "surface-variant": "#333539",
+                        "primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "container-max": "1280px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "stats-num": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .geometric-bg {
+            background-image: 
+                linear-gradient(to right, rgba(195, 244, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(195, 244, 0, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .ai-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(195, 244, 0, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(195, 244, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(195, 244, 0, 0); }
+        }
+    </style>
+<meta content="ai_football_assistant" name="approved-screen"/><meta content="ai_football_assistant" name="stitch-source-screen"/></head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased overflow-hidden geometric-bg">
+<!-- TopAppBar (JSON) -->
+<header class="bg-background dark:bg-background docked full-width top-0 flat no shadows flex justify-between items-center w-full px-gutter h-16 z-50">
+<button aria-label="Menu" class="text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-fixed dark:text-primary-fixed tracking-tight">PROJECT NAME</h1>
+<button class="w-8 h-8 rounded-full overflow-hidden hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a professional football player looking focused and determined. High-contrast studio lighting accentuates their features. The background is a dark, sleek charcoal gray, matching a modern athletic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8KXkI-WnOG9oDviDt-7yGiKVFxLI8S28VRuTm0lBFtxzmcqg8IwMF8NblnbtJkDf2FbGfSqkpElHHlROjaHqZZWNq8gvX50SGIGBKugdblMzGyw4Bz8CJROKX9LxnqHvqATIUhN19fO0OVEChwI2WBEBGL8cE2uo5l5ClFaWAcePFlHPelt-YMcdIhjtuV6KVdCJo9vTd7GFLplxPta0LDKfBwJ8mdAjcySRrzRhjJI4knGxusrZDPJoIz__CoGU46vSgUPqKErU"/>
+</button>
+</header>
+<!-- Main Content (Chat Area) -->
+<main class="flex-1 flex flex-col relative w-full max-w-container-max mx-auto px-gutter md:px-lg overflow-y-auto pb-24 scroll-smooth">
+<!-- Header Info -->
+<div class="py-md text-center">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-surface-container-high border border-primary-fixed ai-pulse mb-xs">
+<span class="material-symbols-outlined text-primary-fixed text-[32px]" data-icon="instinct" style="font-variation-settings: 'FILL' 1;">shape_detect</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">AI Coach</h2>
+<p class="text-on-surface-variant text-body-md mt-xs">Ask about drills, recovery, or tactical advice.</p>
+</div>
+<!-- Chat Messages -->
+<div class="flex flex-col gap-md pb-lg">
+<!-- AI Welcome Message -->
+<div class="flex gap-sm self-start max-w-[85%] md:max-w-[70%]">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 border border-surface-variant">
+<span class="material-symbols-outlined text-primary-fixed text-sm" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="bg-surface-container p-sm rounded-lg rounded-tl-none shadow-sm">
+<p class="text-on-surface font-body-md">Ready for today's session? Based on your last match data, we should focus on explosive sprints and quick recoveries. What do you want to start with?</p>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-sm self-end max-w-[85%] md:max-w-[70%] flex-row-reverse">
+<div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-primary-fixed">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A close-up profile picture of an athlete, dimly lit with a subtle green rim light to convey a modern, intense sports tech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn9V-xNgTppVCW438jBu8AKbs_geD3ALaVGLHNpJwH9sNgSLPh_A2h0a5bYf4aGftxRCz_Flx4mdG-DK__KISW7B6bZP8RT2lnvk68lk2mddxVuMgDrqzdPpJXXrsi6lew8Z3u0RLV3Ww46kbvZ1yMeypiys4eo8R08-CDnnmiKXJvEw77yPAIJuczR6FsZyCY4BXIvIIZW5iz9g46WKcqOUP_tNB4rm2MAbYpgWw8aXMT73aFUMECPu6ZgighSSBB5Rbja7EjY7w"/>
+</div>
+<div class="bg-primary-container text-on-primary-container p-sm rounded-lg rounded-tr-none shadow-sm">
+<p class="font-body-md font-medium">I'm feeling a bit tight in my hamstrings today. Any specific warmups before we do sprints?</p>
+</div>
+</div>
+<!-- AI Response with Suggestions -->
+<div class="flex gap-sm self-start max-w-[85%] md:max-w-[70%]">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 border border-surface-variant">
+<span class="material-symbols-outlined text-primary-fixed text-sm" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="bg-surface-container p-sm rounded-lg rounded-tl-none shadow-sm flex flex-col gap-sm">
+<p class="text-on-surface font-body-md">Understood. Let's adjust. Hamstring tightness requires careful activation. Here is a recommended 10-minute dynamic routine:</p>
+<div class="bg-surface-container-high rounded p-sm border-l-2 border-primary-fixed">
+<ul class="space-y-xs">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-[16px]" data-icon="check_circle">check_circle</span>
+<span class="text-on-surface-variant font-body-md">Leg Swings (Forward/Back) - 15 per leg</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-[16px]" data-icon="check_circle">check_circle</span>
+<span class="text-on-surface-variant font-body-md">Walking Lunges - 10 per leg</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-[16px]" data-icon="check_circle">check_circle</span>
+<span class="text-on-surface-variant font-body-md">Glute Bridges - 2 sets of 12</span>
+</li>
+</ul>
+</div>
+<p class="text-on-surface-variant text-body-md text-sm">Would you like me to load up a guided video for this routine?</p>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex gap-sm self-start">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 border border-surface-variant opacity-50">
+<span class="material-symbols-outlined text-primary-fixed text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container p-sm rounded-lg rounded-tl-none flex items-center gap-1">
+<div class="w-2 h-2 bg-on-surface-variant rounded-full animate-bounce" style="animation-delay: 0s;"></div>
+<div class="w-2 h-2 bg-on-surface-variant rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+<div class="w-2 h-2 bg-on-surface-variant rounded-full animate-bounce" style="animation-delay: 0.4s;"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Input Area (Sticky Bottom) -->
+<div class="fixed bottom-[72px] md:bottom-0 left-0 w-full bg-background/90 backdrop-blur-md border-t border-surface-container p-md z-40">
+<div class="max-w-container-max mx-auto px-gutter md:px-lg relative flex items-center">
+<input class="w-full bg-surface-container-high text-on-surface border-none rounded-full py-sm pl-md pr-12 focus:ring-1 focus:ring-primary-fixed font-body-md shadow-inner placeholder:text-on-surface-variant" placeholder="Ask your AI coach..." type="text"/>
+<button class="absolute right-[calc(24px+16px)] md:right-[calc(48px+16px)] w-8 h-8 bg-primary-fixed text-on-primary rounded-full flex items-center justify-center hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="send">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar (JSON) -->
+<nav class="bg-surface-container dark:bg-surface-container docked full-width bottom-0 rounded-t-xl shadow-lg fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 gap-1 md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high Active: scale-90 transition-all duration-200 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high Active: scale-90 transition-all duration-200 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="fitness_center">fitness_center</span>
+<span class="font-label-caps text-label-caps">Drills</span>
+</button>
+<!-- Active Tab: AI Live -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-high Active: scale-90 transition-all duration-200">
+<span class="material-symbols-outlined mb-1" data-icon="instinct" style="font-variation-settings: 'FILL' 1;">shape_detect</span>
+<span class="font-label-caps text-label-caps font-bold">AI Live</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high Active: scale-90 transition-all duration-200 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="insights">insights</span>
+<span class="font-label-caps text-label-caps">Progress</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high Active: scale-90 transition-all duration-200 p-2 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-caps text-label-caps">Rank</span>
+</button>
+</nav>
+<script>
+        // Simple script to scroll to bottom of chat
+        window.onload = function() {
+            window.scrollTo(0, document.body.scrollHeight);
+        };
+    </script>
+</body></html>

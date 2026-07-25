@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>player_privacy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#abd600",
+                        "primary-container": "#c3f400",
+                        "tertiary-fixed": "#e1e2e7",
+                        "on-primary": "#283500",
+                        "primary-fixed-dim": "#abd600",
+                        "error-container": "#93000a",
+                        "surface-bright": "#37393d",
+                        "error": "#ffb4ab",
+                        "surface": "#111317",
+                        "on-tertiary-fixed": "#191c20",
+                        "on-tertiary-container": "#626469",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e2e2e7",
+                        "on-secondary-fixed-variant": "#454749",
+                        "surface-container": "#1e2023",
+                        "on-background": "#e2e2e7",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "surface-container-low": "#1a1c1f",
+                        "surface-dim": "#111317",
+                        "background": "#111317",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "outline": "#8e9379",
+                        "surface-container-lowest": "#0c0e12",
+                        "on-surface": "#e2e2e7",
+                        "on-tertiary": "#2e3135",
+                        "primary-fixed": "#c3f400",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#c4c9ac",
+                        "secondary": "#c6c6c9",
+                        "tertiary-fixed-dim": "#c4c6cb",
+                        "tertiary-container": "#e1e2e7",
+                        "on-tertiary-fixed-variant": "#44474b",
+                        "secondary-container": "#454749",
+                        "tertiary": "#ffffff",
+                        "surface-container-high": "#282a2e",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "inverse-primary": "#506600",
+                        "on-primary-container": "#556d00",
+                        "inverse-on-surface": "#2e3034",
+                        "on-primary-fixed": "#161e00",
+                        "outline-variant": "#444933",
+                        "on-secondary": "#2f3133",
+                        "on-secondary-container": "#b4b5b7",
+                        "surface-container-highest": "#333539",
+                        "secondary-fixed": "#e2e2e5",
+                        "surface-variant": "#333539",
+                        "primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "container-max": "1280px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "stats-num": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-image: radial-gradient(circle at 50% 0%, rgba(195, 244, 0, 0.05) 0%, transparent 50%),
+                              linear-gradient(to bottom, #111317, #0A0B0C);
+            background-attachment: fixed;
+        }
+        
+        /* Custom Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #c3f400;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #c3f400;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+        .toggle-label {
+            transition: all 0.3s ease;
+        }
+        .toggle-label:after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background-color: #111317;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+    </style>
+<meta content="player_privacy" name="approved-screen"/><meta content="player_privacy_center" name="stitch-source-screen"/></head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-gutter h-16 z-50 bg-background dark:bg-background docked full-width top-0 text-primary-fixed dark:text-primary-fixed font-headline-md text-headline-md">
+<div class="flex items-center gap-md">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="arrow_back" data-weight="regular">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-fixed dark:text-primary-fixed tracking-tight">PROJECT NAME</h1>
+</div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A close up, high quality headshot of a young professional football player with an intense expression. The lighting is dramatic and moody, with a strong rim light highlighting his profile against a dark, pitch-black background. Subtle lime green accents are reflected in his eyes. Shot in an athletic, modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADVrU5xmkKuMXikNtrdMaY1tBHZpD3FRzKQRzeCe85PCYtGBRDFRjQAdmnmhs0UZgvVUTJWkZU_XfYtyAWstnZRJRFsd7w4vhH8lsz3_uqqtTMXkFnxI_MCyUv-uiEv3StZZiXlDNgtR4OcPuljKhsYYMkDyKG2fNV9Pg3GRa8diYQg3KIk3Q4-vjMZJ5_devADp8bzgwwUbizYFEKsm3EaBHygT-xzDgJP5KQRsIz4R-Pp_MPyNHahDai0ffhXB4HchrLVKqsqgM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-md md:px-lg py-lg md:py-xl flex flex-col gap-lg">
+<!-- Header Section -->
+<div class="flex flex-col gap-sm">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Privacy Center</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Manage how your data and profile are shared within the organization and with other players.
+            </p>
+</div>
+<!-- Privacy Settings Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Core Privacy Settings -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Visibility Section -->
+<div class="bg-surface-container rounded-xl p-md border border-surface-container-high shadow-lg relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-50 pointer-events-none"></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="visibility" data-weight="fill">visibility</span>
+                        Profile Visibility
+                    </h3>
+<div class="flex flex-col gap-sm">
+<!-- Setting Item -->
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-primary">Show profile photo to teammates</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Allow others in your squad to see your avatar.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer border border-outline-variant" for="toggle1" style="background-color: rgb(195, 244, 0);"></label>
+</div>
+</div>
+<div class="h-[1px] w-full bg-surface-container-highest my-xs"></div>
+<!-- Setting Item -->
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-primary">Show points</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Display your earned training points on leaderboards.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer border border-outline-variant" for="toggle2" style="background-color: rgb(195, 244, 0);"></label>
+</div>
+</div>
+<div class="h-[1px] w-full bg-surface-container-highest my-xs"></div>
+<!-- Setting Item -->
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-primary">Show leaderboard position</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Include your rank in squad-wide standings.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle3" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer border border-outline-variant" for="toggle3" style="background-color: rgb(195, 244, 0);"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Professional Details Section -->
+<div class="bg-surface-container rounded-xl p-md border border-surface-container-high shadow-lg">
+<h3 class="font-headline-md text-headline-md text-primary mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="sports_soccer" data-weight="fill">sports_soccer</span>
+                        Professional Details
+                    </h3>
+<div class="flex flex-col gap-sm">
+<!-- Setting Item -->
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-primary">Show level</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Display your current development tier.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle4" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer border border-outline-variant" for="toggle4" style="background-color: rgb(195, 244, 0);"></label>
+</div>
+</div>
+<div class="h-[1px] w-full bg-surface-container-highest my-xs"></div>
+<!-- Setting Item -->
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-primary">Show badges</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Reveal earned achievements on your profile.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle5" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer border border-outline-variant" for="toggle5" style="background-color: rgb(195, 244, 0);"></label>
+</div>
+</div>
+<div class="h-[1px] w-full bg-surface-container-highest my-xs"></div>
+<!-- Setting Item -->
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-high transition-colors">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-primary">Show football position</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Make your primary pitch position public.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle6" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer border border-outline-variant" for="toggle6" style="background-color: rgb(195, 244, 0);"></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Organization Access -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="bg-surface-container-high rounded-xl p-md border border-outline-variant shadow-lg flex flex-col gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center border border-primary-fixed">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="corporate_fare" data-weight="fill">corporate_fare</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Organization Sharing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Control how data flows between different coaching staff within your club.
+                        </p>
+</div>
+<div class="flex flex-col gap-sm mt-sm">
+<div class="flex items-start justify-between p-sm rounded-lg bg-surface-container border border-surface-container-highest">
+<div class="flex flex-col mr-sm">
+<span class="font-body-lg text-body-lg text-primary">Allow other coaches inside the organization to view public profile</span>
+</div>
+<div class="relative inline-block w-12 shrink-0 align-middle select-none transition duration-200 ease-in mt-1">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle7" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer border border-outline-variant" for="toggle7"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Mandatory Disclaimer Card -->
+<div class="bg-surface-container rounded-xl p-md border-l-4 border-l-primary-fixed shadow-md flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary-fixed shrink-0 mt-1" data-icon="info" data-weight="fill">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Your assigned coach can always access training data required for coaching.
+                    </p>
+</div>
+</div>
+</div>
+<div class="flex justify-end mt-md">
+<button class="bg-primary-fixed text-on-primary font-label-caps text-label-caps px-lg py-sm rounded-full hover:bg-primary-container transition-colors shadow-lg active:scale-95 border-none">
+                 SAVE CHANGES
+             </button>
+</div>
+</main>
+<!-- Navigation shell intentionally suppressed for this focused settings screen -->
+<script>
+        // Simple logic to handle toggle states visually if needed beyond CSS
+        document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const label = this.nextElementSibling;
+                if(this.checked) {
+                    label.style.backgroundColor = '#c3f400'; // primary-fixed
+                } else {
+                    label.style.backgroundColor = '#333539'; // surface-container-highest
+                }
+            });
+            // Initial state set
+            if(toggle.checked) {
+                 toggle.nextElementSibling.style.backgroundColor = '#c3f400';
+            }
+        });
+    </script>
+</body></html>

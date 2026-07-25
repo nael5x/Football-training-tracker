@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="ltr" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>player_dashboard_tr</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#444933",
+                      "surface-container-high": "#282a2e",
+                      "on-secondary-fixed-variant": "#454749",
+                      "on-background": "#e2e2e7",
+                      "primary-fixed": "#c3f400",
+                      "on-error": "#690005",
+                      "tertiary-container": "#e1e2e7",
+                      "on-secondary": "#2f3133",
+                      "error-container": "#93000a",
+                      "surface-bright": "#37393d",
+                      "tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#c6c6c9",
+                      "secondary-container": "#454749",
+                      "background": "#111317",
+                      "on-primary": "#283500",
+                      "on-tertiary-fixed": "#191c20",
+                      "on-secondary-fixed": "#1a1c1e",
+                      "tertiary-fixed-dim": "#c4c6cb",
+                      "on-tertiary-container": "#626469",
+                      "primary-fixed-dim": "#abd600",
+                      "on-surface": "#e2e2e7",
+                      "surface-container-highest": "#333539",
+                      "tertiary-fixed": "#e1e2e7",
+                      "surface-container": "#1e2023",
+                      "on-tertiary": "#2e3135",
+                      "secondary-fixed": "#e2e2e5",
+                      "inverse-primary": "#506600",
+                      "surface-container-low": "#1a1c1f",
+                      "on-surface-variant": "#c4c9ac",
+                      "inverse-on-surface": "#2e3034",
+                      "on-primary-fixed": "#161e00",
+                      "on-tertiary-fixed-variant": "#44474b",
+                      "primary": "#ffffff",
+                      "on-primary-container": "#556d00",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "outline": "#8e9379",
+                      "secondary": "#c6c6c9",
+                      "surface-container-lowest": "#0c0e12",
+                      "primary-container": "#c3f400",
+                      "on-error-container": "#ffdad6",
+                      "surface-variant": "#333539",
+                      "error": "#ffb4ab",
+                      "surface-tint": "#abd600",
+                      "inverse-surface": "#e2e2e7",
+                      "surface": "#111317",
+                      "on-secondary-container": "#b4b5b7",
+                      "surface-dim": "#111317"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "80px",
+                      "lg": "48px",
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "container-max": "1280px",
+                      "md": "24px",
+                      "sm": "12px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-caps": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg-mobile": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Noto Sans"
+                      ],
+                      "stats-num": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Noto Sans"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "stats-num": [
+                              "20px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .mesh-bg {
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(81,100%,48%,0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(220,10%,10%,1) 0px, transparent 50%),
+                linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="player_dashboard_tr" name="approved-screen"/><meta content="player_dashboard_turkish_updated" name="stitch-source-screen"/></head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pt-xl pb-xl md:pl-80">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background md:hidden">
+<div class="flex items-center justify-between px-gutter py-base w-full max-w-container-max mx-auto h-[64px]">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A close-up, high-contrast portrait of an elite professional football player with a determined expression. The lighting is cinematic, highlighting sweat and grit against a deep charcoal background with subtle volt green rim lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB0LljdAD-Fd7OLBL-ElUeB-Ao1aMzx91Ubn_wNu1juHTWPwtYJH0-8QcQNfgBz_kalFSUI8iuledeDnc_fthE2UtwCFO1gwoihGiriBc_q0IjKbmSAK2iOahj7rOLNdwhgFtfIsY9FOQciejpCj2RcBJb4IHWM29P4R1OJTvo8TTryjypHp4pXLwmA_MMqhc4k15doQRjECHDM3Qmh_pxn9wdKnMcXoFMRLr8DLgbONh3cH9qxf1kRcjf3dBaLDifG7Aj_4GTw6Y"/>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed tracking-tight">PROJECT NAME</div>
+<button aria-label="Ayarlar" class="w-10 h-10 flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+</header>
+<!-- NavigationDrawer (Desktop) -->
+<aside class="hidden md:flex fixed inset-y-0 left-0 w-80 z-[60] bg-surface-container-low border-r border-outline-variant shadow-xl flex-col h-full py-lg">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="Player Profile" class="w-full h-full object-cover" data-alt="A close-up, high-contrast portrait of an elite professional football player with a determined expression. The lighting is cinematic, highlighting sweat and grit against a deep charcoal background with subtle volt green rim lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT32OhItu34TsWtvshMVpAEnoTP6LF0t4sGh6RCuDiUEbG-M7ywO6yCIWo9XoRJbik8rnuKfw7VsMZjuELXcj03l0-h_yZS_-i4n5gEJpjMEvfUr4zMtFILSLVtMR85xMRXHkz762lIMJhFoXS8ZQWqflcbyaTNlAaZfeX78FY612LR7XJB5Ayn1TCnTQxUJibBw9jaykcd5c41KVcim00Kl09Z6R1dCC6vyVSaZP0wwpECnlvfBcojf5iWCLtN22059t6bVFmq78"/>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-primary-fixed leading-none">Marcus Rashford</div>
+<div class="text-on-surface-variant font-label-caps text-label-caps mt-1">Seviye 14 • Elit Aday</div>
+<div class="text-on-surface-variant text-[10px] mt-0.5">TP: 2.450 / 3.000</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-sm"><a class="flex items-center gap-md bg-secondary-container text-primary-fixed border-l-4 border-primary-fixed px-md py-sm rounded-r-lg active:translate-x-1 duration-150" href="#"><span class="material-symbols-outlined">person</span><span class="font-body-md text-body-md">Profil</span></a><a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150" href="#"><span class="material-symbols-outlined">chat</span><span class="font-body-md text-body-md">Takım Sohbeti</span></a><a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150" href="#"><span class="material-symbols-outlined">analytics</span><span class="font-body-md text-body-md">Gözlemci Raporları</span></a><a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150" href="#"><span class="material-symbols-outlined">event_note</span><span class="font-body-md text-body-md">Antrenman Planı</span></a><div class="mt-auto flex flex-col gap-2"><a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150" href="#"><span class="material-symbols-outlined">settings</span><span class="font-body-md text-body-md">Ayarlar</span></a><a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150" href="#"><span class="material-symbols-outlined">help</span><span class="font-body-md text-body-md">Destek</span></a></div></nav>
+</aside>
+<main class="max-w-container-max mx-auto px-gutter md:px-lg space-y-lg pb-24 md:pb-lg">
+<!-- Hero Summary -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<div class="lg:col-span-2 bg-surface-container-low rounded-xl p-md border border-surface-variant mesh-bg relative overflow-hidden">
+<div class="flex justify-between items-start mb-lg relative z-10">
+<div><h1 class="font-headline-md text-headline-md-mobile md:text-headline-md mb-xs">Tekrar hoş geldin, Marcus</h1><p class="text-on-surface-variant font-body-md text-body-md">Sıradaki maçına 4 gün kaldı. Çalışmaya devam et.</p></div>
+<div class="bg-surface-container-high px-4 py-2 rounded-full flex items-center gap-2 border border-outline-variant">
+<span class="material-symbols-outlined text-primary-fixed text-sm">local_fire_department</span>
+<span class="font-stats-num text-stats-num text-primary-fixed">7 Günlük Seri</span>
+</div>
+</div>
+<div class="relative z-10 flex flex-col sm:flex-row gap-lg items-center sm:items-end">
+<div class="relative w-32 h-32 flex-shrink-0">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="#282a2e" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="none" r="45" stroke="#c3f400" stroke-dasharray="283" stroke-dashoffset="45" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-primary-fixed leading-none">14</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">SEVİYE</span>
+</div>
+</div>
+<div class="flex-1 w-full space-y-4">
+<div class="flex justify-between text-sm"><span class="text-on-surface-variant">Elit Aday</span><span class="text-primary-fixed">2.450 / 3.000 TP</span></div>
+<div class="h-3 w-full bg-surface-container-high rounded-full overflow-hidden border border-outline-variant">
+<div class="h-full bg-primary-fixed rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-md border border-surface-variant flex flex-col"><div class="flex items-center gap-2 mb-md"><span class="material-symbols-outlined text-on-surface-variant">message</span><h3 class="font-label-caps text-label-caps text-on-surface-variant">KOÇUN NOTU</h3></div><div class="flex-1 bg-surface-container-lowest rounded-lg p-sm border border-surface-variant flex gap-sm items-start"><div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container flex-shrink-0"><img alt="Koç" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdZHazKW_C3iyPR9xH0c7ErvHHekRzRCEqa_fNPjoVZugR4LBcR_6CmuxSZRq3NaVqyODztwBX-FFfDTX_Dh9ZmCFQy8EB7L9NUbFuQPUX40o4GF69Mkqnjo8tjq23_LNNUIaICHVuSbVqPE7_fXqRM4Z1yElCb9vovC44DBOo0N9-2MshYR7ZdU75t9IbygyfFK99UUaGG0lmWhV2YUEPBfJhpuBWCxEhSXEgqwg8MKzb9bRuUfTq-4nvoysYx4zVYgo9BF3rfes"/></div><div><div class="font-stats-num text-sm text-primary mb-1">Koç Marcus</div><p class="text-on-surface-variant text-sm italic">"Dünkü dar alan oyunlarındaki yoğunluk harikaydı. Bugün baskı altındaki ilk dokunuşuna odaklan."</p></div></div></div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container border-t border-outline-variant shadow-lg flex justify-around items-center h-xl px-base rtl:flex-row-reverse pb-safe"><a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200 w-16" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span><span class="font-label-caps text-[10px] mt-1">Ana Sayfa</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200 w-16" href="#"><span class="material-symbols-outlined">sports_soccer</span><span class="font-label-caps text-[10px] mt-1">Antrenman</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200 w-16" href="#"><span class="material-symbols-outlined">videocam</span><span class="font-label-caps text-[10px] mt-1">Yapay Zeka</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200 w-16" href="#"><span class="material-symbols-outlined">trending_up</span><span class="font-label-caps text-[10px] mt-1">Gelişim</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200 w-16" href="#"><span class="material-symbols-outlined">leaderboard</span><span class="font-label-caps text-[10px] mt-1">Sıralama</span></a></nav>
+</body></html>

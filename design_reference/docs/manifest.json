@@ -1,0 +1,348 @@
+{
+  "project": "PROJECT NAME — PLAYER MVP REFERENCE",
+  "screens": [
+    {
+      "screen": "welcome",
+      "section": "01_authentication_and_role_selection",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "welcome",
+      "html": "01_authentication_and_role_selection/welcome/code.html",
+      "screenshot": "01_authentication_and_role_selection/welcome/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "language_selection",
+      "section": "01_authentication_and_role_selection",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "language_selection",
+      "html": "01_authentication_and_role_selection/language_selection/code.html",
+      "screenshot": "01_authentication_and_role_selection/language_selection/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "role_selection",
+      "section": "01_authentication_and_role_selection",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "account_type_selection_step_1",
+      "html": "01_authentication_and_role_selection/role_selection/code.html",
+      "screenshot": "01_authentication_and_role_selection/role_selection/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "organization_type_selection",
+      "section": "01_authentication_and_role_selection",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "account_type_sports_org_selection",
+      "html": "01_authentication_and_role_selection/organization_type_selection/code.html",
+      "screenshot": "01_authentication_and_role_selection/organization_type_selection/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "coach_type_selection",
+      "section": "01_authentication_and_role_selection",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "account_type_coach_selection",
+      "html": "01_authentication_and_role_selection/coach_type_selection/code.html",
+      "screenshot": "01_authentication_and_role_selection/coach_type_selection/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_onboarding_personal",
+      "section": "02_player_onboarding",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "player_onboarding_step_1",
+      "html": "02_player_onboarding/player_onboarding_personal/code.html",
+      "screenshot": "02_player_onboarding/player_onboarding_personal/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_onboarding_football",
+      "section": "02_player_onboarding",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "player_onboarding_step_2_en",
+      "html": "02_player_onboarding/player_onboarding_football/code.html",
+      "screenshot": "02_player_onboarding/player_onboarding_football/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_onboarding_physical",
+      "section": "02_player_onboarding",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "player_onboarding_step_3_en",
+      "html": "02_player_onboarding/player_onboarding_physical/code.html",
+      "screenshot": "02_player_onboarding/player_onboarding_physical/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_onboarding_invitation",
+      "section": "02_player_onboarding",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "player_onboarding_step_4_en",
+      "html": "02_player_onboarding/player_onboarding_invitation/code.html",
+      "screenshot": "02_player_onboarding/player_onboarding_invitation/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_onboarding_privacy",
+      "section": "02_player_onboarding",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "player_onboarding_step_5_en",
+      "html": "02_player_onboarding/player_onboarding_privacy/code.html",
+      "screenshot": "02_player_onboarding/player_onboarding_privacy/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_dashboard",
+      "section": "03_player_dashboard_and_exercises",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "player_dashboard",
+      "html": "03_player_dashboard_and_exercises/player_dashboard/code.html",
+      "screenshot": "03_player_dashboard_and_exercises/player_dashboard/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_exercises",
+      "section": "03_player_dashboard_and_exercises",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "today_s_exercises",
+      "html": "03_player_dashboard_and_exercises/player_exercises/code.html",
+      "screenshot": "03_player_dashboard_and_exercises/player_exercises/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "exercise_details",
+      "section": "03_player_dashboard_and_exercises",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "exercise_details",
+      "html": "03_player_dashboard_and_exercises/exercise_details/code.html",
+      "screenshot": "03_player_dashboard_and_exercises/exercise_details/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "camera_setup",
+      "section": "04_camera_analysis",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "camera_setup_guide",
+      "html": "04_camera_analysis/camera_setup/code.html",
+      "screenshot": "04_camera_analysis/camera_setup/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "camera_live_analysis",
+      "section": "04_camera_analysis",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "live_ai_training",
+      "html": "04_camera_analysis/camera_live_analysis/code.html",
+      "screenshot": "04_camera_analysis/camera_live_analysis/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "camera_full_body_error",
+      "section": "04_camera_analysis",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "camera_error_body_not_visible_en",
+      "html": "04_camera_analysis/camera_full_body_error/code.html",
+      "screenshot": "04_camera_analysis/camera_full_body_error/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "exercise_result_success",
+      "section": "05_results_and_progression",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "training_result",
+      "html": "05_results_and_progression/exercise_result_success/code.html",
+      "screenshot": "05_results_and_progression/exercise_result_success/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_progress",
+      "section": "05_results_and_progression",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "player_progression",
+      "html": "05_results_and_progression/player_progress/code.html",
+      "screenshot": "05_results_and_progression/player_progress/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_leaderboard",
+      "section": "05_results_and_progression",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "leaderboard",
+      "html": "05_results_and_progression/player_leaderboard/code.html",
+      "screenshot": "05_results_and_progression/player_leaderboard/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "daily_health_check",
+      "section": "06_health_profile_privacy_ai",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "daily_health_check_en",
+      "html": "06_health_profile_privacy_ai/daily_health_check/code.html",
+      "screenshot": "06_health_profile_privacy_ai/daily_health_check/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_privacy",
+      "section": "06_health_profile_privacy_ai",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "player_privacy_center",
+      "html": "06_health_profile_privacy_ai/player_privacy/code.html",
+      "screenshot": "06_health_profile_privacy_ai/player_privacy/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "ai_football_assistant",
+      "section": "06_health_profile_privacy_ai",
+      "locale": "en",
+      "direction": "ltr",
+      "source": "ai_football_assistant",
+      "html": "06_health_profile_privacy_ai/ai_football_assistant/code.html",
+      "screenshot": "06_health_profile_privacy_ai/ai_football_assistant/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_dashboard_ar",
+      "section": "07_arabic_rtl_validation",
+      "locale": "ar",
+      "direction": "rtl",
+      "source": "player_dashboard_arabic_rtl",
+      "html": "07_arabic_rtl_validation/player_dashboard_ar/code.html",
+      "screenshot": "07_arabic_rtl_validation/player_dashboard_ar/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_exercises_ar",
+      "section": "07_arabic_rtl_validation",
+      "locale": "ar",
+      "direction": "rtl",
+      "source": "today_s_exercises_arabic_rtl",
+      "html": "07_arabic_rtl_validation/player_exercises_ar/code.html",
+      "screenshot": "07_arabic_rtl_validation/player_exercises_ar/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "exercise_details_ar",
+      "section": "07_arabic_rtl_validation",
+      "locale": "ar",
+      "direction": "rtl",
+      "source": "exercise_details_arabic_rtl",
+      "html": "07_arabic_rtl_validation/exercise_details_ar/code.html",
+      "screenshot": "07_arabic_rtl_validation/exercise_details_ar/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "camera_setup_ar",
+      "section": "07_arabic_rtl_validation",
+      "locale": "ar",
+      "direction": "rtl",
+      "source": "camera_setup_arabic_rtl",
+      "html": "07_arabic_rtl_validation/camera_setup_ar/code.html",
+      "screenshot": "07_arabic_rtl_validation/camera_setup_ar/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "exercise_result_success_ar",
+      "section": "07_arabic_rtl_validation",
+      "locale": "ar",
+      "direction": "rtl",
+      "source": "training_result_arabic_rtl",
+      "html": "07_arabic_rtl_validation/exercise_result_success_ar/code.html",
+      "screenshot": "07_arabic_rtl_validation/exercise_result_success_ar/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_leaderboard_ar",
+      "section": "07_arabic_rtl_validation",
+      "locale": "ar",
+      "direction": "rtl",
+      "source": "leaderboard_arabic_rtl",
+      "html": "07_arabic_rtl_validation/player_leaderboard_ar/code.html",
+      "screenshot": "07_arabic_rtl_validation/player_leaderboard_ar/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "daily_health_check_ar",
+      "section": "07_arabic_rtl_validation",
+      "locale": "ar",
+      "direction": "rtl",
+      "source": "daily_health_check_ar",
+      "html": "07_arabic_rtl_validation/daily_health_check_ar/code.html",
+      "screenshot": "07_arabic_rtl_validation/daily_health_check_ar/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "player_dashboard_tr",
+      "section": "08_turkish_validation",
+      "locale": "tr",
+      "direction": "ltr",
+      "source": "player_dashboard_turkish_updated",
+      "html": "08_turkish_validation/player_dashboard_tr/code.html",
+      "screenshot": "08_turkish_validation/player_dashboard_tr/screen_original.png",
+      "status": "approved_reference"
+    },
+    {
+      "screen": "exercise_details_tr",
+      "section": "08_turkish_validation",
+      "locale": "tr",
+      "direction": "ltr",
+      "source": "exercise_details_turkish",
+      "html": "08_turkish_validation/exercise_details_tr/code.html",
+      "screenshot": "08_turkish_validation/exercise_details_tr/screen_original.png",
+      "status": "approved_reference"
+    }
+  ],
+  "missing": [
+    {
+      "screen": "exercise_result_coach_review",
+      "priority": "required before camera workflow implementation",
+      "reason": "Not present in the Stitch ZIP export."
+    },
+    {
+      "screen": "player_profile",
+      "priority": "required for player navigation",
+      "reason": "Not present as an exported folder."
+    },
+    {
+      "screen": "player_profile_edit",
+      "priority": "required for profile management",
+      "reason": "Not present as an exported folder."
+    },
+    {
+      "screen": "player_privacy_ar",
+      "priority": "RTL validation",
+      "reason": "English privacy center exists, Arabic export is missing."
+    },
+    {
+      "screen": "exercise_result_success_tr",
+      "priority": "Turkish validation",
+      "reason": "Turkish result screen is not present."
+    }
+  ],
+  "excluded_exports": [
+    "account_type_selection",
+    "player_dashboard_turkish",
+    "player_onboarding",
+    "player_onboarding_step_2_ar"
+  ]
+}

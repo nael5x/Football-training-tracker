@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>player_onboarding_invitation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#690005",
+                    "surface-container-lowest": "#0c0e12",
+                    "on-secondary-container": "#b4b5b7",
+                    "on-tertiary-container": "#626469",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-tertiary-fixed-variant": "#44474b",
+                    "on-secondary": "#2f3133",
+                    "surface-tint": "#abd600",
+                    "primary": "#ffffff",
+                    "primary-container": "#c3f400",
+                    "on-surface-variant": "#c4c9ac",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "primary-fixed-dim": "#abd600",
+                    "secondary": "#c6c6c9",
+                    "outline-variant": "#444933",
+                    "surface-variant": "#333539",
+                    "on-background": "#e2e2e7",
+                    "surface-dim": "#111317",
+                    "surface-container-high": "#282a2e",
+                    "on-primary-fixed": "#161e00",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-error-container": "#ffdad6",
+                    "secondary-container": "#454749",
+                    "surface-container": "#1e2023",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1a1c1f",
+                    "on-tertiary-fixed": "#191c20",
+                    "background": "#111317",
+                    "tertiary-fixed-dim": "#c4c6cb",
+                    "tertiary-container": "#e1e2e7",
+                    "outline": "#8e9379",
+                    "on-secondary-fixed-variant": "#454749",
+                    "surface": "#111317",
+                    "on-surface": "#e2e2e7",
+                    "on-primary": "#283500",
+                    "on-primary-container": "#556d00",
+                    "surface-container-highest": "#333539",
+                    "inverse-primary": "#506600",
+                    "tertiary": "#ffffff",
+                    "surface-bright": "#37393d",
+                    "primary-fixed": "#c3f400",
+                    "on-tertiary": "#2e3135",
+                    "inverse-on-surface": "#2e3034",
+                    "tertiary-fixed": "#e1e2e7",
+                    "inverse-surface": "#e2e2e7",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "container-max": "1280px",
+                    "xs": "4px",
+                    "lg": "48px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-lg": ["Noto Sans"],
+                    "label-caps": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "stats-num": ["Hanken Grotesk"],
+                    "body-md": ["Noto Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                    "stats-num": ["20px", {"lineHeight": "24px", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Pattern Overlay for background */
+        .bg-mesh-pattern {
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(195, 244, 0, 0.03) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 24px 24px, 24px 24px;
+            background-position: center;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="player_onboarding_invitation" name="approved-screen"/><meta content="player_onboarding_step_4_en" name="stitch-source-screen"/></head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation (Onboarding Mode - No SideNav/BottomNav) -->
+<header class="w-full px-gutter py-md flex justify-between items-center bg-background sticky top-0 z-10 border-b border-surface-container-high md:px-lg">
+<div class="flex items-center gap-sm cursor-pointer hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-on-background">arrow_back</span>
+<span class="font-label-caps text-label-caps text-on-background hidden md:inline-block">Back</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary-fixed-dim font-extrabold tracking-tight">
+            PROJECT NAME
+        </div>
+<div class="w-[24px] md:w-[60px]"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-gutter md:p-lg relative overflow-hidden bg-mesh-pattern">
+<div class="w-full max-w-lg flex flex-col gap-lg z-10 relative">
+<!-- Progress Indicator -->
+<div class="flex flex-col gap-sm w-full">
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Onboarding</span>
+<span class="font-label-caps text-label-caps text-primary-fixed-dim">Step 4 of 5</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-primary-fixed-dim rounded-full w-[80%] transition-all duration-500 ease-out"></div>
+</div>
+</div>
+<!-- Header -->
+<div class="flex flex-col gap-sm text-center md:text-left">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary tracking-tight">
+                    Join Your Squad
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Enter your invitation code or scan the QR code provided by your coach to sync your profile.
+                </p>
+</div>
+<!-- Action Area -->
+<div class="bg-surface-container-low rounded-xl p-md border border-surface-container-high shadow-lg flex flex-col gap-md relative overflow-hidden">
+<div class="absolute inset-0 border border-primary-fixed-dim/10 rounded-xl pointer-events-none"></div>
+<div class="flex flex-col gap-md relative z-10">
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant pl-1" for="invite-code">Invitation Code</label>
+<div class="relative group">
+<input autocomplete="off" class="w-full bg-surface-container text-primary font-stats-num text-stats-num tracking-[0.2em] px-md py-sm rounded-lg border-b-2 border-surface-container-high focus:border-primary-fixed-dim focus:ring-0 focus:outline-none transition-colors placeholder:text-surface-container-highest placeholder:tracking-normal placeholder:font-body-md uppercase" id="invite-code" maxlength="6" placeholder="Enter 6-digit code" spellcheck="false" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md w-full">
+<div class="h-[1px] bg-surface-container-highest flex-grow"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">OR</span>
+<div class="h-[1px] bg-surface-container-highest flex-grow"></div>
+</div>
+<button aria-label="Scan QR Code" class="w-full flex items-center justify-center gap-sm py-sm px-md rounded-full bg-transparent border border-primary-fixed-dim text-primary-fixed-dim font-label-caps text-label-caps hover:bg-primary-fixed-dim/10 active:scale-[0.98] transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">qr_code_scanner</span>
+      SCAN QR CODE
+    </button>
+</div>
+</div>
+<!-- Organization Summary (Simulated State - Hidden by default, shown for demo) -->
+<div class="bg-surface-container rounded-xl p-md border border-surface-container-high flex flex-col gap-md animate-fade-in opacity-50 hover:opacity-100 transition-opacity cursor-default" title="This will highlight once a valid code is entered">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-lg bg-surface-bright flex-shrink-0 flex items-center justify-center border border-surface-container-highest overflow-hidden relative">
+<img class="w-full h-full object-cover mix-blend-screen opacity-70" data-alt="A striking minimalist logo for a fictional professional soccer academy named 'Apex United'. The logo features a geometric crest with sharp angles, glowing faintly in volt green against a deep charcoal background. The design is modern, athletic, and corporate, emphasizing precision and elite performance. High contrast, sharp edges, dark mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT0BWfYCz0dJgNwkzkljxlu3LAIDEAu0n6P-3ysGxMf8FOWPPLM2W8NgrX0E5LUYO1W2KvTkwj3fhkICTIlb7J5HBIpq62nNyQtfd6co63v1VWIpAynR-g581Mzo1h2eQu5MhqzOIPc8Ih8MumswrJbdZ-Bhn4-rJ36Gr-D15wcnjEFB0LVrB75UrzrTegoA0KOTYlCh_bYUiW1RLJavsRkhHLyVYk6lfrqbffNz7HvJ03XHyvwdjkI96m6qdzuOBnJ2UxDmZYjIU"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-primary">Apex Elite Academy</h3>
+<span class="font-body-md text-body-md text-on-surface-variant">U18 Pro Development Squad</span>
+</div>
+</div>
+<div class="h-[1px] w-full bg-surface-container-high"></div>
+<div class="flex items-center gap-sm text-primary-fixed-dim">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps">Coach: Marcus Trent confirmed</span>
+</div>
+</div>
+<!-- Continue Button -->
+<div class="mt-sm flex justify-end w-full">
+<button class="w-full md:w-auto bg-primary-fixed-dim text-on-primary-fixed font-label-caps text-label-caps px-xl py-sm rounded-full flex items-center justify-center gap-sm hover:opacity-90 active:scale-[0.98] transition-all duration-200 shadow-[0_0_15px_rgba(171,214,0,0.2)]">
+                    CONTINUE
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 0.5; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</body></html>

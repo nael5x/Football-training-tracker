@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>player_exercises</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#444933",
+                        "surface-container-high": "#282a2e",
+                        "on-secondary-fixed-variant": "#454749",
+                        "on-background": "#e2e2e7",
+                        "primary-fixed": "#c3f400",
+                        "on-error": "#690005",
+                        "tertiary-container": "#e1e2e7",
+                        "on-secondary": "#2f3133",
+                        "error-container": "#93000a",
+                        "surface-bright": "#37393d",
+                        "tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "secondary-container": "#454749",
+                        "background": "#111317",
+                        "on-primary": "#283500",
+                        "on-tertiary-fixed": "#191c20",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "tertiary-fixed-dim": "#c4c6cb",
+                        "on-tertiary-container": "#626469",
+                        "primary-fixed-dim": "#abd600",
+                        "on-surface": "#e2e2e7",
+                        "surface-container-highest": "#333539",
+                        "tertiary-fixed": "#e1e2e7",
+                        "surface-container": "#1e2023",
+                        "on-tertiary": "#2e3135",
+                        "secondary-fixed": "#e2e2e5",
+                        "inverse-primary": "#506600",
+                        "surface-container-low": "#1a1c1f",
+                        "on-surface-variant": "#c4c9ac",
+                        "inverse-on-surface": "#2e3034",
+                        "on-primary-fixed": "#161e00",
+                        "on-tertiary-fixed-variant": "#44474b",
+                        "primary": "#ffffff",
+                        "on-primary-container": "#556d00",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "outline": "#8e9379",
+                        "secondary": "#c6c6c9",
+                        "surface-container-lowest": "#0c0e12",
+                        "primary-container": "#c3f400",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#333539",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#abd600",
+                        "inverse-surface": "#e2e2e7",
+                        "surface": "#111317",
+                        "on-secondary-container": "#b4b5b7",
+                        "surface-dim": "#111317"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "lg": "48px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "md": "24px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Noto Sans"],
+                        "stats-num": ["Hanken Grotesk"],
+                        "body-md": ["Noto Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "stats-num": ["20px", { "lineHeight": "24px", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0B0C;
+            color: #e2e2e7;
+        }
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 40% 20%, hsla(81,100%,48%,0.05) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(220,10%,15%,0.5) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(220,10%,10%,1) 0px, transparent 50%);
+        }
+        .card-glow:hover {
+            box-shadow: inset 0 0 0 1px #c3f400;
+        }
+    </style>
+<meta content="player_exercises" name="approved-screen"/><meta content="today_s_exercises" name="stitch-source-screen"/></head>
+<body class="bg-background min-h-screen font-body-lg overflow-x-hidden pb-xl md:pb-0 md:pl-80 bg-mesh relative">
+<!-- Mobile Top App Bar (From JSON) -->
+<header class="md:hidden bg-background dark:bg-background fixed top-0 w-full z-50 flex items-center justify-between px-gutter py-base max-w-container-max mx-auto shadow-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Player Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a young professional football player looking determined, wearing a dark training kit. High contrast cinematic lighting with subtle volt green rim light. Deep charcoal background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHQaqxjiQgYBgHeRtioNRtLhzpZWffJVQo5TXD80cDAhcuVctXopcvGKqXMeGeTAuAaDwLoUqtZ84_vHsD7IcC8kk2sdKBNwNvuwy1xHfhNx4bUiVHxbZM0UrhCQ5y3krAQkNECAh67rCAiw5fmZvNZ25R9Bf3B8mk-4CeNn-ukEbtaZPR7-eQQXh8m4gQwVGjcXBRGQC-GdKyeSIpP0wc8Jify-kUwSBfv2nzz7mCzCrW9ajDo8IykytOcY_SFYSnzhejuvTuiCo"/>
+</div>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary-fixed tracking-tight">
+            PROJECT NAME
+        </div>
+<button class="text-primary dark:text-primary active:scale-95 duration-150 p-2 hover:bg-surface-container-high transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Desktop Navigation Drawer (From JSON) -->
+<nav class="hidden md:flex flex-col h-full py-lg bg-surface-container-low dark:bg-surface-container-low fixed inset-y-0 left-0 w-80 z-[60] rtl:left-auto rtl:right-0 border-r border-outline-variant shadow-xl">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm mb-md">
+<div class="font-display-lg text-display-lg text-primary-fixed">PROJECT NAME</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="Marcus Rashford" class="w-full h-full object-cover" data-alt="Close up portrait of Marcus Rashford looking determined, wearing a dark training kit. High contrast cinematic lighting with subtle volt green rim light. Deep charcoal background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKnGSZr9ubflKzGvBzynTJ5Rp1JxVC4564jSr77UHLxibW6NpvHaw26pzmSo2ZCjVMNZJM_f2YA4nW1C0UIfKWuWO0RLdVXTlciNXImCJeCnvuWh99g4xbWwpKMsbtEnBmZoyxlu0zKisYoxPUp-wAgpWnS29jHISiN6lDU8hqFnOJau9nFacJwJsh1qC9YKdZE0-VLvGHSBr2DO9JaRk9LwEaem1hiCj5G5RuNV0-Q_6fTyaAzpsyKK98Lz_083nEIVGdwU-tdR8"/>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Marcus Rashford</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Level 14 • Elite Prospect</p>
+<div class="w-full bg-surface-container-highest h-2 rounded-full mt-1 overflow-hidden">
+<div class="bg-primary-fixed h-full w-4/5"></div>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">XP: 2,450 / 3,000</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-xs mt-md">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-body-md text-body-md">Profile</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="font-body-md text-body-md">Team Chat</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Scout Reports</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-md bg-secondary-container text-primary-fixed border-l-4 border-primary-fixed px-md py-sm active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-body-md text-body-md font-bold">Training Plan</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-high hover:text-on-surface transition-all active:translate-x-1 duration-150 mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 md:pt-12 px-gutter md:px-lg max-w-container-max mx-auto relative z-10">
+<!-- Header & Filters -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<p class="font-label-caps text-label-caps text-primary-fixed mb-2 tracking-widest uppercase">Daily Objective</p>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2">Today's Drills</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Complete your scheduled exercises to earn XP and maintain your development streak. Focus on precision over speed.</p>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-4 py-2 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps whitespace-nowrap">All Tasks</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high whitespace-nowrap transition-colors">Due Today</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high whitespace-nowrap transition-colors">Completed</button>
+</div>
+</div>
+<!-- Progress Overview Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
+<div class="col-span-1 md:col-span-2 bg-[#1A1C1E] rounded-xl p-md border border-outline-variant flex flex-col justify-between relative overflow-hidden">
+<div class="absolute right-0 top-0 w-64 h-full opacity-20 pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #c3f400 0, #c3f400 1px, transparent 1px, transparent 8px);"></div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Daily Goal: 150 XP</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">You are 65 XP away from hitting your daily target.</p>
+</div>
+<div class="relative z-10 w-full bg-surface-container-highest h-4 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full w-[55%] relative">
+<div class="absolute inset-0 bg-white/20" style="background-image: linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent); background-size: 1rem 1rem;"></div>
+</div>
+</div>
+</div>
+<div class="col-span-1 bg-[#1A1C1E] rounded-xl p-md border border-outline-variant flex items-center justify-center flex-col">
+<div class="w-16 h-16 rounded-full border-4 border-surface-container-highest flex items-center justify-center mb-sm relative">
+<svg class="absolute inset-0 w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-width="4"></path>
+<path class="text-primary-fixed" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="30, 100" stroke-width="4"></path>
+</svg>
+<span class="font-stats-num text-stats-num text-primary-fixed relative z-10">2</span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-center uppercase tracking-widest">Tasks Left</p>
+</div>
+</div>
+<!-- Exercises List (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Exercise Card 1 (Active/To-Do) -->
+<div class="bg-[#1A1C1E] rounded-xl border border-outline-variant overflow-hidden flex flex-col group card-glow transition-all cursor-pointer">
+<div class="h-40 bg-surface-container-highest relative">
+<img alt="Ball Mastery Thumbnail" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity" data-alt="A low angle, high-contrast shot of a professional soccer player executing a complex dribbling move on a dark training pitch. Lit by a single intense stadium light creating long shadows. Deep greens and blacks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4mHy-Yesj7YnVMgpui_iMuu3aw545lW-t07LrJsHrXLLPcIf-lttBsssPr_-JWRUtjAtZLy9RjdQI4SsD4CMP_tZc9NcpFubGmyV_IcdM35WOjQAvtfsR6uCd_ebRrLpYL1Jm6iJw0RTkevCBWrDCv6bs12XJl0Bn7wYqJik-I3zArBMiDVjvgHcQUd3BOsyGcQ5DhosiPh5g1SBjXUuSPGPXGRo6vaneYO9Ixkf5pPWMhxG3UM4AczseLNvT_dH5dEdmMG64970"/>
+<div class="absolute top-sm right-sm bg-background/80 backdrop-blur-sm rounded-full px-3 py-1 border border-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary-fixed" data-icon="videocam">videocam</span>
+<span class="font-label-caps text-[10px] text-on-surface">AI Live Required</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-md text-[20px] leading-[28px] font-bold text-on-surface">Ball Mastery - L-Turns</h3>
+<div class="bg-surface-container rounded px-2 py-1 flex items-center gap-1 border border-outline-variant"><span class="font-stats-num text-[14px] text-primary-fixed">25</span><span class="font-label-caps text-[10px] text-on-surface-variant">XP</span></div>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mb-md flex-1 line-clamp-2">Develop close control and sudden change of direction to evade defenders in tight spaces.</p>
+<div class="flex items-center justify-between pt-sm border-t border-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+<span class="font-label-caps text-xs text-on-surface-variant">Medium</span>
+</div>
+<button class="text-primary-fixed font-label-caps text-xs uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Start Drill <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Exercise Card 2 (Theory) -->
+<div class="bg-[#1A1C1E] rounded-xl border border-outline-variant overflow-hidden flex flex-col group card-glow transition-all cursor-pointer">
+<div class="h-40 bg-surface-container-highest relative flex items-center justify-center overflow-hidden">
+<!-- Subtle geometric background instead of image for theory -->
+<div class="absolute inset-0 bg-mesh opacity-30"></div>
+<span class="material-symbols-outlined text-[64px] text-on-surface-variant opacity-50 z-10" data-icon="menu_book">menu_book</span>
+<div class="absolute top-sm right-sm bg-background/80 backdrop-blur-sm rounded-full px-3 py-1 border border-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="article">article</span>
+<span class="font-label-caps text-[10px] text-on-surface">Theory Only</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-md text-[20px] leading-[28px] font-bold text-on-surface">Tactical: Defensive Block</h3>
+<div class="bg-surface-container rounded px-2 py-1 flex items-center gap-1 border border-outline-variant"><span class="font-stats-num text-[14px] text-primary-fixed">15</span><span class="font-label-caps text-[10px] text-on-surface-variant">XP</span></div>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mb-md flex-1 line-clamp-2">Review scout footage on maintaining a compact shape during low-block defensive phases.</p>
+<div class="flex items-center justify-between pt-sm border-t border-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="font-label-caps text-xs text-on-surface-variant">Easy</span>
+</div>
+<button class="text-primary-fixed font-label-caps text-xs uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Read <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Exercise Card 3 (Completed) -->
+<div class="bg-[#1A1C1F] opacity-70 rounded-xl border border-surface-variant overflow-hidden flex flex-col relative">
+<div class="absolute inset-0 bg-background/40 z-20 pointer-events-none flex items-center justify-center backdrop-blur-[1px]">
+<div class="bg-surface-container-high rounded-full p-2 border border-surface-variant flex items-center justify-center shadow-lg transform -rotate-12">
+<span class="material-symbols-outlined text-primary-fixed text-[32px]" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="h-40 bg-surface-container-highest relative grayscale">
+<img alt="Agility Drills" class="w-full h-full object-cover opacity-40" data-alt="A wide shot of a soccer player doing ladder agility drills on a pristine green pitch. Overcast lighting, moody athletic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbuSuLPa9LcXBQy4fVerL_YFKGAnYlk_RnWHHVxfwqkLtMCgTgqi3o2MT18UaKx1hT_BF5_gDJZg4E7pqMFhAGpe-xbWGEfSr5LJupx5ju66w4q8p2H0HOnoZkq2Pr9JPKVWMEAWZJvzKA2ObWGV09DPYnX2h51QC6gOkQPsZkJYlg2EiX98KTlZ1lhDeY5moqwHMewtvVmf_yHGEeuztDx2BaohuQQrj8rob0fYrIyNgFv5YnjWZaZx2qdNt9ft_njpXoYhRG9y0"/>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-headline-md text-[20px] leading-[28px] font-bold text-on-surface-variant line-through">Agility Ladder Sprints</h3>
+<div class="bg-surface-container rounded px-2 py-1 flex items-center gap-1 border border-surface-variant opacity-50"><span class="font-stats-num text-[14px] text-on-surface">25</span><span class="font-label-caps text-[10px] text-on-surface-variant">XP</span></div>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mb-md flex-1 line-clamp-2">High-intensity footwork drills to improve acceleration and balance.</p>
+<div class="flex items-center justify-between pt-sm border-t border-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-red-500 opacity-50"></span>
+<span class="font-label-caps text-xs text-on-surface-variant">Hard</span>
+</div>
+<span class="text-on-surface-variant font-label-caps text-xs uppercase">Completed</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Nav Bar (From JSON) -->
+<nav class="md:hidden flex justify-around items-center h-xl px-base w-full rtl:flex-row-reverse bg-surface-container dark:bg-surface-container fixed bottom-0 z-50 rounded-t-xl border-t border-outline-variant shadow-lg pb-safe"><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200 p-2" href="#"><span class="material-symbols-outlined">home</span><span class="font-label-caps text-label-caps mt-1">Home</span></a><a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#"><span class="material-symbols-outlined">fitness_center</span><span class="font-label-caps text-label-caps mt-1">Exercises</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200 p-2" href="#"><span class="material-symbols-outlined">smart_toy</span><span class="font-label-caps text-label-caps mt-1">AI Assistant</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200 p-2" href="#"><span class="material-symbols-outlined">trending_up</span><span class="font-label-caps text-label-caps mt-1">Progress</span></a><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim transition-all active:scale-90 duration-200 p-2" href="#"><span class="material-symbols-outlined">person</span><span class="font-label-caps text-label-caps mt-1">Profile</span></a></nav>
+<!-- Safe area padding for mobile bottom nav -->
+<style>
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .pb-safe {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+    </style>
+</body></html>
