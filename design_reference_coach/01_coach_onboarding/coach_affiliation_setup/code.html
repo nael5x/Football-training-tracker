@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coach Onboarding - Affiliation Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Archivo+Narrow:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#444933",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "inverse-on-surface": "#313030",
+                        "primary-fixed-dim": "#abd600",
+                        "surface-tint": "#abd600",
+                        "background": "#131313",
+                        "surface-bright": "#3a3939",
+                        "primary-container": "#c3f400",
+                        "inverse-primary": "#506600",
+                        "on-background": "#e5e2e1",
+                        "surface": "#131313",
+                        "secondary": "#c8c6c5",
+                        "secondary-fixed": "#e5e2e1",
+                        "primary-fixed": "#c3f400",
+                        "on-primary-container": "#556d00",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-variant": "#353534",
+                        "tertiary-container": "#e4e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "secondary-container": "#474746",
+                        "on-primary-fixed": "#161e00",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "on-error": "#690005",
+                        "on-tertiary": "#303030",
+                        "on-secondary-container": "#b7b4b4",
+                        "surface-container": "#201f1f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#313030",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-container": "#656464",
+                        "outline": "#8e9379",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-primary": "#283500",
+                        "tertiary-fixed": "#e4e2e1",
+                        "primary": "#ffffff",
+                        "surface-dim": "#131313",
+                        "surface-container-highest": "#353534",
+                        "on-surface-variant": "#c4c9ac"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "touch-target-min": "48px",
+                        "margin-desktop": "32px",
+                        "unit": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A; /* Level 0 */
+            color: #e5e2e1;
+        }
+        .surface-l1 {
+            background-color: #171717; /* Level 1 */
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .surface-l2 {
+            background-color: #262626; /* Level 2 */
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .btn-primary {
+            background-color: #CCFF00;
+            color: #000000;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #e0ff33;
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: #ffffff;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+            transition: all 0.2s ease;
+        }
+        .btn-secondary:hover {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .input-field {
+            background-color: #0A0A0A;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+            color: #e5e2e1;
+            transition: box-shadow 0.2s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            box-shadow: inset 0 0 0 1px #CCFF00;
+        }
+        .chip {
+            background-color: #262626;
+            color: #ffffff;
+            border-radius: 9999px;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+        }
+        .chip.active {
+            background-color: #CCFF00;
+            color: #000000;
+        }
+        .tab-btn {
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            border-bottom-color: #CCFF00;
+            color: #ffffff;
+        }
+        .step-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #353534;
+        }
+        .step-indicator.active {
+            background-color: #CCFF00;
+            box-shadow: 0 0 8px rgba(204, 255, 0, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col antialiased">
+<!-- Top Navigation (Onboarding - Suppressed Shell, keeping minimal back/header) -->
+<header class="w-full top-0 bg-surface dark:bg-surface flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min z-50 border-b border-surface-container-high shadow-[inset_0_-1px_0_rgba(255,255,255,0.05)]">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tight">PROJECT NAME</div>
+<div class="w-8 h-8"></div> <!-- Spacer for centering -->
+</header>
+<main class="flex-grow flex items-center justify-center p-4 md:p-8">
+<div class="w-full max-w-[960px] mx-auto flex flex-col md:flex-row gap-8 items-start">
+<!-- Left Side: Conceptual / Progress -->
+<div class="w-full md:w-1/3 flex flex-col gap-6 pt-4">
+<div class="flex gap-2 mb-4">
+<div class="step-indicator active"></div>
+<div class="step-indicator"></div>
+<div class="step-indicator"></div>
+</div>
+<div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-primary mb-2">Coach Affiliation</h1>
+<p class="font-body-md text-on-surface-variant">Define your coaching structure to access relevant tactical tools and team management features.</p>
+</div>
+<div class="hidden md:block surface-l2 rounded-lg p-6 mt-8">
+<span class="material-symbols-outlined text-primary-fixed mb-4" style="font-variation-settings: 'FILL' 0;">sports_martial_arts</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Performance Focus</h3>
+<p class="font-body-md text-sm text-on-surface-variant">Your setup dictates the analytical dashboards available. Organizational coaches gain access to cross-squad metrics.</p>
+</div>
+</div>
+<!-- Right Side: Interaction Area -->
+<div class="w-full md:w-2/3 surface-l1 rounded-xl p-6 md:p-8">
+<!-- Tab Navigation for Org vs Independent -->
+<div class="flex border-b border-surface-container-high mb-8">
+<button class="tab-btn active flex-1 pb-4 font-headline-md text-body-lg font-semibold text-primary" onclick="switchTab('org')">
+                        Organization Coach
+                    </button>
+<button class="tab-btn flex-1 pb-4 font-headline-md text-body-lg font-semibold text-on-surface-variant hover:text-primary" onclick="switchTab('ind')">
+                        Independent Coach
+                    </button>
+</div>
+<!-- Org Setup Content -->
+<div class="space-y-8 block" id="org-setup">
+<div class="space-y-4">
+<label class="block font-label-sm text-label-sm text-on-surface">JOIN VIA INVITATION CODE</label>
+<div class="flex gap-4">
+<input class="input-field w-full h-12 px-4 rounded-md font-body-md text-body-md uppercase tracking-widest placeholder:normal-case placeholder:tracking-normal" placeholder="Enter 8-digit code" type="text"/>
+<button class="btn-primary h-12 px-6 rounded-md font-label-sm text-label-sm flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span> VERIFY
+                            </button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="h-px bg-surface-container-high flex-1"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">OR</span>
+<div class="h-px bg-surface-container-high flex-1"></div>
+</div>
+<div class="surface-l2 rounded-lg p-6 flex flex-col items-center justify-center border border-dashed border-outline-variant hover:border-primary-fixed transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-4 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface group-hover:text-on-primary-container text-3xl" style="font-variation-settings: 'FILL' 0;">qr_code_scanner</span>
+</div>
+<h4 class="font-headline-md text-body-lg text-primary mb-1">Scan Club QR Code</h4>
+<p class="font-body-md text-sm text-on-surface-variant text-center max-w-xs">Ask your club administrator to display the team QR code to join instantly.</p>
+</div>
+<!-- Mock Preview State (Initially hidden, shown when code entered) -->
+<div class="hidden surface-l2 rounded-lg p-4 flex items-center gap-4 border-l-4 border-primary-fixed">
+<div class="w-12 h-12 bg-surface rounded-md flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover opacity-80" data-alt="A minimalist logo design for a professional football club featuring an abstract eagle crest in stark white against a deep black background, dramatic high-contrast lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_SwERDOT9vDVEcYW-t-wPVE6LKs8GCkeQjhIn7QKgh62ReJPdBv0MSimlAnOGh3f77B04dWiZx4iryCQAZBVljmx-_o7hPm-D0QYx9CjxbJ_-E5lE2XDG6vChGe18QF5mksQaclo1KZ8gPPd6QZNw0-bjxptcIygFeKhiMIL0vjyn4J0MfcqVXVZTvDWLDrChNem-oE5sPe8WHSr31sKDUSeYDSYRpLf4FGbD3vkn-BZFTxa0IE7sBafg63wFl21YD6eIHdDdyoI"/>
+</div>
+<div>
+<div class="font-headline-md text-body-lg text-primary">FC Metropolis Elite</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">U18 Pro Development Squad</div>
+</div>
+<button class="ml-auto btn-primary px-4 py-2 rounded-md font-label-sm text-label-sm">CONFIRM ROLE</button>
+</div>
+</div>
+<!-- Independent Setup Content -->
+<div class="space-y-6 hidden" id="ind-setup">
+<div class="space-y-2">
+<label class="block font-label-sm text-label-sm text-on-surface">COACHING PROFILE NAME</label>
+<input class="input-field w-full h-12 px-4 rounded-md font-body-md text-body-md" placeholder="e.g. John Doe Elite Training" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-sm text-label-sm text-on-surface">PRIMARY TRAINING BASE</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">location_on</span>
+<input class="input-field w-full h-12 pl-12 pr-4 rounded-md font-body-md text-body-md" placeholder="Search facilities or locations" type="text"/>
+</div>
+</div>
+<div class="space-y-3">
+<label class="block font-label-sm text-label-sm text-on-surface">AGE GROUPS (SELECT ALL THAT APPLY)</label>
+<div class="flex flex-wrap gap-2">
+<button class="chip active px-4 py-2 font-label-sm text-[10px]">U8 - U12</button>
+<button class="chip px-4 py-2 font-label-sm text-[10px]">U13 - U15</button>
+<button class="chip px-4 py-2 font-label-sm text-[10px]">U16 - U18</button>
+<button class="chip active px-4 py-2 font-label-sm text-[10px]">SENIOR</button>
+<button class="chip px-4 py-2 font-label-sm text-[10px]">PRO</button>
+</div>
+</div>
+<div class="space-y-3">
+<label class="block font-label-sm text-label-sm text-on-surface">MAX PLAYER CAPACITY PER SESSION</label>
+<input class="w-full accent-primary-fixed bg-surface-container h-2 rounded-lg appearance-none cursor-pointer" max="50" min="1" type="range" value="20"/>
+<div class="flex justify-between font-label-sm text-[10px] text-on-surface-variant">
+<span>1 (1-ON-1)</span>
+<span>25</span>
+<span>50+ (FULL SQUAD)</span>
+</div>
+</div>
+<div class="pt-6">
+<button class="btn-primary w-full h-14 rounded-lg font-headline-md text-body-lg font-bold flex justify-center items-center gap-2">
+                            CREATE FIRST TRAINING GROUP <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tab) {
+            const orgSetup = document.getElementById('org-setup');
+            const indSetup = document.getElementById('ind-setup');
+            const tabs = document.querySelectorAll('.tab-btn');
+            
+            if (tab === 'org') {
+                orgSetup.classList.remove('hidden');
+                orgSetup.classList.add('block');
+                indSetup.classList.remove('block');
+                indSetup.classList.add('hidden');
+                
+                tabs[0].classList.add('active', 'text-primary');
+                tabs[0].classList.remove('text-on-surface-variant');
+                tabs[1].classList.remove('active', 'text-primary');
+                tabs[1].classList.add('text-on-surface-variant');
+            } else {
+                indSetup.classList.remove('hidden');
+                indSetup.classList.add('block');
+                orgSetup.classList.remove('block');
+                orgSetup.classList.add('hidden');
+                
+                tabs[1].classList.add('active', 'text-primary');
+                tabs[1].classList.remove('text-on-surface-variant');
+                tabs[0].classList.remove('active', 'text-primary');
+                tabs[0].classList.add('text-on-surface-variant');
+            }
+        }
+    </script>
+</body></html>

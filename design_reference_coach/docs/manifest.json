@@ -1,0 +1,398 @@
+{
+  "project": "PROJECT NAME — COACH MVP APPROVED",
+  "screen_count": 26,
+  "approved_locale": "en",
+  "approved_mode": "dark",
+  "screens": [
+    {
+      "screen_name": "coach_profile_setup",
+      "section": "01_coach_onboarding",
+      "source_export": "coach_profile_setup",
+      "title": "Coach Profile Setup",
+      "dimensions": {
+        "width": 344,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "01_coach_onboarding/coach_profile_setup/code.html",
+        "screenshot": "01_coach_onboarding/coach_profile_setup/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_affiliation_setup",
+      "section": "01_coach_onboarding",
+      "source_export": "coach_affiliation_setup",
+      "title": "Coach Onboarding - Affiliation Setup",
+      "dimensions": {
+        "width": 706,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "01_coach_onboarding/coach_affiliation_setup/code.html",
+        "screenshot": "01_coach_onboarding/coach_affiliation_setup/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_team_setup",
+      "section": "01_coach_onboarding",
+      "source_export": "coach_team_setup",
+      "title": "Team Setup - Coach Onboarding",
+      "dimensions": {
+        "width": 393,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "01_coach_onboarding/coach_team_setup/code.html",
+        "screenshot": "01_coach_onboarding/coach_team_setup/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_dashboard",
+      "section": "02_coach_dashboard",
+      "source_export": "coach_dashboard_en_dark_mode",
+      "title": "Coach Dashboard",
+      "dimensions": {
+        "width": 390,
+        "height": 1848
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "02_coach_dashboard/coach_dashboard/code.html",
+        "screenshot": "02_coach_dashboard/coach_dashboard/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_notifications",
+      "section": "02_coach_dashboard",
+      "source_export": "coach_notifications_dark_mode",
+      "title": "Coach Dashboard - Notifications",
+      "dimensions": {
+        "width": 703,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "02_coach_dashboard/coach_notifications/code.html",
+        "screenshot": "02_coach_dashboard/coach_notifications/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_teams",
+      "section": "03_teams_and_players",
+      "source_export": "coach_teams",
+      "title": "Coach Teams",
+      "dimensions": {
+        "width": 361,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "03_teams_and_players/coach_teams/code.html",
+        "screenshot": "03_teams_and_players/coach_teams/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_team_details",
+      "section": "03_teams_and_players",
+      "source_export": "coach_team_details",
+      "title": "Coach Team Details",
+      "dimensions": {
+        "width": 445,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "03_teams_and_players/coach_team_details/code.html",
+        "screenshot": "03_teams_and_players/coach_team_details/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_players",
+      "section": "03_teams_and_players",
+      "source_export": "coach_players",
+      "title": "Coach Players",
+      "dimensions": {
+        "width": 443,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "03_teams_and_players/coach_players/code.html",
+        "screenshot": "03_teams_and_players/coach_players/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_player_profile",
+      "section": "03_teams_and_players",
+      "source_export": "coach_player_profile",
+      "title": "Coach Player Profile",
+      "dimensions": {
+        "width": 367,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "03_teams_and_players/coach_player_profile/code.html",
+        "screenshot": "03_teams_and_players/coach_player_profile/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_player_progress",
+      "section": "03_teams_and_players",
+      "source_export": "coach_player_progress",
+      "title": "Coach Player Progress",
+      "dimensions": {
+        "width": 706,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "03_teams_and_players/coach_player_progress/code.html",
+        "screenshot": "03_teams_and_players/coach_player_progress/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_programs",
+      "section": "04_programs_and_exercises",
+      "source_export": "coach_programs",
+      "title": "Coach Programs Hub",
+      "dimensions": {
+        "width": 440,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "04_programs_and_exercises/coach_programs/code.html",
+        "screenshot": "04_programs_and_exercises/coach_programs/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_create_program",
+      "section": "04_programs_and_exercises",
+      "source_export": "coach_create_program_step_1",
+      "title": "Coach Program Builder",
+      "dimensions": {
+        "width": 569,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "04_programs_and_exercises/coach_create_program/code.html",
+        "screenshot": "04_programs_and_exercises/coach_create_program/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_exercise_library",
+      "section": "04_programs_and_exercises",
+      "source_export": "coach_exercise_library",
+      "title": "Coach Exercise Library",
+      "dimensions": {
+        "width": 393,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "04_programs_and_exercises/coach_exercise_library/code.html",
+        "screenshot": "04_programs_and_exercises/coach_exercise_library/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_exercise_details",
+      "section": "04_programs_and_exercises",
+      "source_export": "coach_exercise_details",
+      "title": "Exercise Details",
+      "dimensions": {
+        "width": 484,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "04_programs_and_exercises/coach_exercise_details/code.html",
+        "screenshot": "04_programs_and_exercises/coach_exercise_details/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_create_exercise",
+      "section": "04_programs_and_exercises",
+      "source_export": "coach_create_exercise",
+      "title": "Create Exercise - Football Coaching",
+      "dimensions": {
+        "width": 284,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "04_programs_and_exercises/coach_create_exercise/code.html",
+        "screenshot": "04_programs_and_exercises/coach_create_exercise/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_assign_exercise",
+      "section": "05_assignments_and_tracking",
+      "source_export": "coach_assign_exercise",
+      "title": "Assign Exercise - Coach Dashboard",
+      "dimensions": {
+        "width": 348,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "05_assignments_and_tracking/coach_assign_exercise/code.html",
+        "screenshot": "05_assignments_and_tracking/coach_assign_exercise/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_assignment_summary",
+      "section": "05_assignments_and_tracking",
+      "source_export": "coach_assignment_summary",
+      "title": "Review Assignment",
+      "dimensions": {
+        "width": 551,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "05_assignments_and_tracking/coach_assignment_summary/code.html",
+        "screenshot": "05_assignments_and_tracking/coach_assignment_summary/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_execution_tracking",
+      "section": "05_assignments_and_tracking",
+      "source_export": "coach_execution_tracking",
+      "title": "Coach Execution Tracking",
+      "dimensions": {
+        "width": 390,
+        "height": 1104
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "05_assignments_and_tracking/coach_execution_tracking/code.html",
+        "screenshot": "05_assignments_and_tracking/coach_execution_tracking/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_player_exercise_result",
+      "section": "05_assignments_and_tracking",
+      "source_export": "coach_player_exercise_result",
+      "title": "Exercise Result - Coach View",
+      "dimensions": {
+        "width": 381,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "05_assignments_and_tracking/coach_player_exercise_result/code.html",
+        "screenshot": "05_assignments_and_tracking/coach_player_exercise_result/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_ai_review_queue",
+      "section": "06_ai_review",
+      "source_export": "coach_ai_review_queue",
+      "title": "Review Queue - PROJECT NAME",
+      "dimensions": {
+        "width": 403,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "06_ai_review/coach_ai_review_queue/code.html",
+        "screenshot": "06_ai_review/coach_ai_review_queue/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_ai_review_details",
+      "section": "06_ai_review",
+      "source_export": "coach_ai_review_details",
+      "title": "Coach AI Review Details",
+      "dimensions": {
+        "width": 374,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "06_ai_review/coach_ai_review_details/code.html",
+        "screenshot": "06_ai_review/coach_ai_review_details/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_invite_players",
+      "section": "07_invitations_and_communication",
+      "source_export": "coach_invite_players",
+      "title": "Invitation Management",
+      "dimensions": {
+        "width": 387,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "07_invitations_and_communication/coach_invite_players/code.html",
+        "screenshot": "07_invitations_and_communication/coach_invite_players/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_messages",
+      "section": "07_invitations_and_communication",
+      "source_export": "coach_messages",
+      "title": "Messages",
+      "dimensions": {
+        "width": 706,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "07_invitations_and_communication/coach_messages/code.html",
+        "screenshot": "07_invitations_and_communication/coach_messages/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_chat_details",
+      "section": "07_invitations_and_communication",
+      "source_export": "coach_chat_details",
+      "title": "Coach Chat Details",
+      "dimensions": {
+        "width": 706,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "07_invitations_and_communication/coach_chat_details/code.html",
+        "screenshot": "07_invitations_and_communication/coach_chat_details/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_team_announcement",
+      "section": "07_invitations_and_communication",
+      "source_export": "coach_team_announcement",
+      "title": "Create Announcement - CoachHQ",
+      "dimensions": {
+        "width": 420,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "07_invitations_and_communication/coach_team_announcement/code.html",
+        "screenshot": "07_invitations_and_communication/coach_team_announcement/screen_original.png"
+      }
+    },
+    {
+      "screen_name": "coach_notifications_settings",
+      "section": "07_invitations_and_communication",
+      "source_export": "coach_notification_settings",
+      "title": "Notification Settings - Coach Dashboard",
+      "dimensions": {
+        "width": 279,
+        "height": 1600
+      },
+      "status": "approved_en_dark_master",
+      "files": {
+        "html": "07_invitations_and_communication/coach_notifications_settings/code.html",
+        "screenshot": "07_invitations_and_communication/coach_notifications_settings/screen_original.png"
+      }
+    }
+  ]
+}

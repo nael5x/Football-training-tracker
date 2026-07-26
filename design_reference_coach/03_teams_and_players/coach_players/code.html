@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coach Players</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#e5e2e1",
+                    "surface": "#131313",
+                    "inverse-primary": "#506600",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "background": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "on-primary-fixed": "#161e00",
+                    "on-primary-container": "#556d00",
+                    "tertiary": "#ffffff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary": "#313030",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-container": "#201f1f",
+                    "secondary-container": "#474746",
+                    "primary-fixed-dim": "#abd600",
+                    "surface-dim": "#131313",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary-container": "#656464",
+                    "surface-container-low": "#1c1b1b",
+                    "on-surface-variant": "#c4c9ac",
+                    "outline-variant": "#444933",
+                    "secondary": "#c8c6c5",
+                    "on-primary": "#283500",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-background": "#e5e2e1",
+                    "surface-bright": "#3a3939",
+                    "on-secondary-container": "#b7b4b4",
+                    "surface-variant": "#353534",
+                    "primary-fixed": "#c3f400",
+                    "tertiary-container": "#e4e2e1",
+                    "on-secondary-fixed-variant": "#474746",
+                    "outline": "#8e9379",
+                    "on-error-container": "#ffdad6",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-tint": "#abd600",
+                    "primary-container": "#c3f400",
+                    "on-tertiary": "#303030",
+                    "surface-container-highest": "#353534",
+                    "tertiary-fixed": "#e4e2e1",
+                    "primary": "#ffffff",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "touch-target-min": "48px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "label-sm": [
+                            "JetBrains Mono"
+                    ],
+                    "display-lg": [
+                            "Archivo Narrow"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Archivo Narrow"
+                    ],
+                    "headline-md": [
+                            "Archivo Narrow"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "36px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0A0A0A; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-electric-lime { color: #CCFF00; }
+        .bg-electric-lime { background-color: #CCFF00; }
+        .border-electric-lime { border-color: #CCFF00; }
+        
+        /* High-Performance Minimalism styles */
+        .glass-card {
+            background-color: #171717;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease-in-out;
+        }
+        .glass-card:hover {
+            border-color: rgba(204, 255, 0, 0.5);
+            background-color: #1a1a1a;
+        }
+        .status-chip {
+            padding: 4px 8px;
+            border-radius: 9999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+        .progress-bar-bg { background-color: #262626; }
+        .progress-bar-fill { background-color: #CCFF00; }
+        
+        /* Grid layout */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 sticky z-50 bg-surface-container dark:bg-surface-container border-b border-outline-variant flat no shadows flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min rtl:flex-row-reverse">
+<div class="flex items-center gap-4">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small circular avatar placeholder image showing a silhouette of a football coach against a dark grey background. The lighting is studio quality, emphasizing professional high-performance aesthetics. The style matches the dark mode minimalist design system with subtle neon accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYc_ejNw_ifKqcHv7mF-tGZri4Qnyx-IJ0Sce26wdyR3aYI5eiJlKGP2bc6selMmOiiAX3QqoUoq_Wfp2iER44GYVtRVaAu8cU_oNDh8Uz49Ehu1EMXoLe8FrYx4vMKM44JmF6aqtl69ZnOMPzLNMOnOlYTxjKAmoVVFxyRmX1AhVtd8vplFb6Mja1RLFPYw1X9aWwq16vvcXt_wKq8C3W4Sr_0QQ9h3PxJCZb2k9AtHQOKiwLh9zddurF02_qPmwFvffB-Dn0lqw"/>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tight">PROJECT NAME</h1>
+</div>
+<button class="h-touch-target-min w-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-primary dark:text-primary">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-8">
+<!-- Header & Controls -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-primary tracking-tight mb-2">Players</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl">Monitor performance metrics and tactical readiness across your squad.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+<!-- Search Input -->
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full bg-[#0A0A0A] border border-outline-variant rounded focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-primary font-body-md py-3 pl-10 pr-4 transition-colors outline-none placeholder:text-on-surface-variant/50" placeholder="Search players..." type="text"/>
+</div>
+<!-- Filters -->
+<div class="flex gap-2 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-[#171717] border border-outline-variant rounded px-4 py-3 hover:bg-surface-variant transition-colors group">
+<span class="font-label-sm text-label-sm text-on-surface uppercase group-hover:text-primary transition-colors">Team</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">arrow_drop_down</span>
+</button>
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-[#171717] border border-outline-variant rounded px-4 py-3 hover:bg-surface-variant transition-colors group">
+<span class="font-label-sm text-label-sm text-on-surface uppercase group-hover:text-primary transition-colors">Pos</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">arrow_drop_down</span>
+</button>
+<button class="flex-none flex items-center justify-center w-12 h-12 bg-[#171717] border border-outline-variant rounded hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary transition-colors">tune</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Active Filters Display -->
+<div class="flex flex-wrap gap-2 mb-8">
+<div class="flex items-center gap-2 bg-[#171717] border border-outline-variant rounded-full px-3 py-1">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Team:</span>
+<span class="font-label-sm text-label-sm text-primary uppercase">U21 Pro-Youth</span>
+<button class="ml-1 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[16px]">close</span></button>
+</div>
+</div>
+<!-- Player Bento Grid -->
+<div class="bento-grid">
+<!-- Player Card 1 (High Alert) -->
+<div class="glass-card rounded-lg p-4 col-span-4 md:col-span-6 lg:col-span-4 flex flex-col gap-4 relative overflow-hidden group cursor-pointer">
+<!-- Top Row: Profile & Status -->
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded object-cover border border-outline-variant" data-alt="A dramatic profile shot of a young male football player looking focused. The lighting is cinematic, casting stark shadows on a dark grey background. The overall aesthetic is high-performance, serious, and athletic, fitting a premium coaching platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWl45MERZ52MT6NnSuDRYbLCt8iy7aE3V4FjYurbsY3kzcqADmHUEyqdehkSAaGyav6YzEee3el2WFkRFvtZnA_yWI6aS1YQKPVdMRqZ2c6Ob24bjeQgzNykWy_Q1jPcHj2KSO7xcqHHJL9NpbqCiumLT-TrDJ0mc19INkyRy5AbI3RbDVArHakSC7fYtEyHqF4UfIzIH2CC4irPkSV2ECGLj9WQuNNZ0tAIVTgMR9mtnGb4HEHmAsQ0DxBZyuoNARxV0MMXRk0VA"/>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-error border-2 border-[#171717]"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-[20px] leading-tight text-primary font-bold">J. Davies</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="status-chip bg-[#262626] text-on-surface">CB</span>
+<span class="status-chip bg-[#262626] text-on-surface-variant">Pro-Youth</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-error" title="Health Alert">local_hospital</span>
+</div>
+<!-- Middle Row: Metrics -->
+<div class="bg-[#0A0A0A] rounded p-3 border border-outline-variant/50">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-sm text-on-surface-variant uppercase text-[10px]">Weekly Completion</span>
+<span class="font-label-sm text-error font-bold">42%</span>
+</div>
+<div class="w-full h-1 progress-bar-bg rounded-full overflow-hidden">
+<div class="h-full bg-error w-[42%]"></div>
+</div>
+</div>
+<!-- Bottom Row: Activity & Alerts -->
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">history</span>
+<span class="font-body-md text-[14px] text-on-surface-variant truncate">Missed: Tactical Session</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="status-chip bg-error/10 text-error border border-error/20 w-fit">Overdue Task</span>
+</div>
+</div>
+</div>
+<!-- Player Card 2 (Optimal) -->
+<div class="glass-card rounded-lg p-4 col-span-4 md:col-span-6 lg:col-span-4 flex flex-col gap-4 relative overflow-hidden group cursor-pointer border-t-2 border-t-[#CCFF00]">
+<!-- Top Row: Profile & Status -->
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded object-cover border border-outline-variant" data-alt="A dramatic profile shot of a male football player looking focused. The lighting is cinematic, casting stark shadows on a dark grey background. The overall aesthetic is high-performance, serious, and athletic, fitting a premium coaching platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3LZ-FSCT_PjwvVYKghV47RZebLnM5D9E6Tbpglk7JTko74sIWhXmxO5zsX1C9yIdgRT2UevebM5A3hWI5XThCZHx2VZWUzMT5T3iFw-B_-Lrxi6EOSuSwlCkb3rZ-0FuN6gQdtOYGfK_CeMPCX8wVQAbT-8mYDNLF38DhQqHbbaKbQpUxmEPZhsKs6XI0YLoG6ioEz2nQTnqe8N7Rzrl1JTrlFP89FWTL3JIrNeI8hPLea38FEwUZ3xBvidG9BozLDSZZsix_zFE"/>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-[#CCFF00] border-2 border-[#171717]"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-[20px] leading-tight text-primary font-bold">M. Sterling</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="status-chip bg-electric-lime text-[#171717]">CM</span>
+<span class="status-chip bg-[#262626] text-on-surface-variant">Pro-Youth</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Row: Metrics -->
+<div class="bg-[#0A0A0A] rounded p-3 border border-outline-variant/50">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-sm text-on-surface-variant uppercase text-[10px]">Weekly Completion</span>
+<span class="font-label-sm text-electric-lime font-bold">98%</span>
+</div>
+<div class="w-full h-1 progress-bar-bg rounded-full overflow-hidden">
+<div class="h-full progress-bar-fill w-[98%]"></div>
+</div>
+</div>
+<!-- Bottom Row: Activity -->
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-electric-lime text-[16px]">check_circle</span>
+<span class="font-body-md text-[14px] text-on-surface truncate">Completed: Sprints (High Int.)</span>
+</div>
+</div>
+</div>
+<!-- Player Card 3 (Normal) -->
+<div class="glass-card rounded-lg p-4 col-span-4 md:col-span-6 lg:col-span-4 flex flex-col gap-4 relative overflow-hidden group cursor-pointer">
+<!-- Top Row: Profile & Status -->
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded object-cover border border-outline-variant" data-alt="A dramatic profile shot of a tall male football player looking focused. The lighting is cinematic, casting stark shadows on a dark grey background. The overall aesthetic is high-performance, serious, and athletic, fitting a premium coaching platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY-VYQfhp79MM1iSsM_HpeG9fPk4mGzyyKYmRBOfJk_LXhDhQQqlNMwSnTfcva3ZRkSs7jw8Fe_mseaarI-QKgs-s5gNZOLAM8IAMMv5F1agbMEyxd866S0NzWU_j1QeqQunDRE0N-ZQBgOmUn-d8rV_j6gHVuZ_2bTyq1ktBSfNJvR4tT2Z4meNlux3oNF-Qk3KaXTBgRhpKPw2UwDNpHAmz34u04RsrvFSvAnDDwmncR-2N7PKviMydqE5PWKKdHRYP_E-Bcym4"/>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-secondary-fixed border-2 border-[#171717]"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-[20px] leading-tight text-primary font-bold">T. Silva</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="status-chip bg-[#262626] text-on-surface">ST</span>
+<span class="status-chip bg-[#262626] text-on-surface-variant">Pro-Youth</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Row: Metrics -->
+<div class="bg-[#0A0A0A] rounded p-3 border border-outline-variant/50">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-sm text-on-surface-variant uppercase text-[10px]">Weekly Completion</span>
+<span class="font-label-sm text-primary font-bold">75%</span>
+</div>
+<div class="w-full h-1 progress-bar-bg rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-[75%]"></div>
+</div>
+</div>
+<!-- Bottom Row: Activity -->
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">history</span>
+<span class="font-body-md text-[14px] text-on-surface-variant truncate">Logged: Recovery Session</span>
+</div>
+</div>
+</div>
+<!-- Player Card 4 (Normal) -->
+<div class="glass-card rounded-lg p-4 col-span-4 md:col-span-6 lg:col-span-4 flex flex-col gap-4 relative overflow-hidden group cursor-pointer">
+<!-- Top Row: Profile & Status -->
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-12 h-12 rounded bg-[#262626] border border-outline-variant flex items-center justify-center">
+<span class="font-headline-md text-on-surface-variant font-bold">AK</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-[#CCFF00] border-2 border-[#171717]"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-[20px] leading-tight text-primary font-bold">A. Kante</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="status-chip bg-[#262626] text-on-surface">CDM</span>
+<span class="status-chip bg-[#262626] text-on-surface-variant">Pro-Youth</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Row: Metrics -->
+<div class="bg-[#0A0A0A] rounded p-3 border border-outline-variant/50">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-sm text-on-surface-variant uppercase text-[10px]">Weekly Completion</span>
+<span class="font-label-sm text-primary font-bold">88%</span>
+</div>
+<div class="w-full h-1 progress-bar-bg rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-[88%]"></div>
+</div>
+</div>
+<!-- Bottom Row: Activity -->
+<div class="flex flex-col gap-2 mt-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">history</span>
+<span class="font-body-md text-[14px] text-on-surface-variant truncate">Completed: Passing Drills</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container dark:bg-surface-container border-t border-outline-variant flat no shadows fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe rtl:flex-row-reverse">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full gap-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px] leading-none">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:text-primary transition-all active:scale-90 duration-200 gap-1">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-[10px] leading-none">Teams</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full gap-1">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-label-sm text-[10px] leading-none">Programs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full gap-1">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-label-sm text-[10px] leading-none">Reviews</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full gap-1">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-[10px] leading-none">Profile</span>
+</button>
+</nav>
+<!-- Desktop Side Nav Overlay (Hidden on Mobile) - For full context completeness -->
+<div class="hidden md:flex flex-col fixed left-0 top-0 h-full w-20 bg-[#0A0A0A] border-r border-outline-variant z-40 pt-20 pb-4 justify-between items-center">
+<div class="flex flex-col gap-6 w-full">
+<button class="w-full flex justify-center py-3 text-on-surface-variant hover:text-primary transition-colors group relative" title="Dashboard">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">dashboard</span>
+</button>
+<button class="w-full flex justify-center py-3 text-electric-lime relative group" title="Teams">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-electric-lime rounded-r"></div>
+<span class="material-symbols-outlined">groups</span>
+</button>
+<button class="w-full flex justify-center py-3 text-on-surface-variant hover:text-primary transition-colors group relative" title="Programs">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">fitness_center</span>
+</button>
+<button class="w-full flex justify-center py-3 text-on-surface-variant hover:text-primary transition-colors group relative" title="Reviews">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">rate_review</span>
+</button>
+</div>
+<button class="w-full flex justify-center py-3 text-on-surface-variant hover:text-primary transition-colors group" title="Profile">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">person</span>
+</button>
+</div>
+<!-- Padding for Desktop Side Nav -->
+<style>
+        @media (min-width: 768px) {
+            main { padding-left: calc(80px + var(--margin-desktop)); }
+        }
+    </style>
+</body></html>

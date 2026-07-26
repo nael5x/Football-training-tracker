@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Settings - Coach Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#131313",
+                    "surface-container-high": "#2a2a2a",
+                    "on-error-container": "#ffdad6",
+                    "inverse-on-surface": "#313030",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-tertiary-container": "#656464",
+                    "surface-container-low": "#1c1b1b",
+                    "on-secondary-fixed-variant": "#474746",
+                    "primary-container": "#c3f400",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "surface": "#131313",
+                    "on-primary": "#283500",
+                    "background": "#131313",
+                    "secondary": "#c8c6c5",
+                    "error": "#ffb4ab",
+                    "outline": "#8e9379",
+                    "on-surface-variant": "#c4c9ac",
+                    "surface-container-highest": "#353534",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-variant": "#353534",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-container": "#201f1f",
+                    "primary-fixed": "#c3f400",
+                    "on-error": "#690005",
+                    "on-background": "#e5e2e1",
+                    "tertiary": "#ffffff",
+                    "on-secondary": "#313030",
+                    "error-container": "#93000a",
+                    "on-surface": "#e5e2e1",
+                    "surface-tint": "#abd600",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-primary-fixed": "#161e00",
+                    "inverse-surface": "#e5e2e1",
+                    "on-secondary-container": "#b7b4b4",
+                    "surface-bright": "#3a3939",
+                    "secondary-container": "#474746",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "on-primary-container": "#556d00",
+                    "outline-variant": "#444933",
+                    "on-tertiary": "#303030",
+                    "tertiary-container": "#e4e2e1",
+                    "primary": "#ffffff",
+                    "primary-fixed-dim": "#abd600",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "inverse-primary": "#506600",
+                    "tertiary-fixed": "#e4e2e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-max": "1440px",
+                    "gutter": "16px",
+                    "touch-target-min": "48px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Archivo Narrow"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Archivo Narrow"
+                    ],
+                    "label-sm": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-md": [
+                            "Archivo Narrow"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "36px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        /* Custom styles for toggles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #CCFF00; /* primary-container approx, assuming CCFF00 is Electric Lime */
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #CCFF00;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+        
+        .toggle-label {
+            width: 3rem; /* 48px touch target width */
+            height: 1.5rem; /* 24px height */
+            background-color: #353534; /* surface-variant */
+            border-radius: 9999px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        
+        .toggle-label:after {
+            content: '';
+            position: absolute;
+            top: 0.125rem;
+            left: 0.125rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: #131313; /* surface */
+            border-radius: 50%;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        /* Hide default checkbox */
+        .toggle-checkbox {
+            opacity: 0;
+            position: absolute;
+            z-index: -1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 md:pb-0 md:pt-16">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 bg-surface-container dark:bg-surface-container border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min w-full sticky z-50 rtl:flex-row-reverse">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-variant active:scale-95 duration-100 p-2 rounded-full md:hidden flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A small, high-contrast avatar portrait of an elite football coach in profile, looking focused. Sharp lighting, deep shadows, electric lime accent lighting reflecting off modern technical apparel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqIfRtD_3fv0AWZOEMcVo9OXIQDs0l3GfNhkLpUXQEci6S1S2Pftlyji2jwceR0SGX6xMl9woCIXDGmWfphktmFDJzRPLTEm_z0VdLqNovprnUYt58Rjnyutr4m9XC7LqQxUk2Pc7eFPEF0ZvNSQ7ja2AAkSI5nBel_Dnem0mJo-UxrZxdh3R8uNAhABq0XlhhColTxNDqXtXkvXc2DXxuPa3YkJtHsXnMsQVY8vu_wW_WupaT2_Q-USy8GBfH0dBIIctFk1LnsC0"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tight">PROJECT NAME</h1>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-variant active:scale-95 duration-100 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- SideNav (Desktop only - mapped to Profile semantic intent for Settings) -->
+<nav class="hidden md:flex fixed left-0 top-16 bottom-0 w-64 bg-surface-container border-r border-outline-variant flex-col py-4 z-40">
+<div class="px-6 pb-8">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Navigation</h2>
+</div>
+<ul class="flex flex-col gap-2 px-4">
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-label-sm">Teams</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-label-sm text-label-sm">Programs</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-label-sm text-label-sm">Reviews</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary-container text-on-primary-container" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm font-bold">Profile &amp; Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Canvas -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop md:ml-64 pt-8 pb-16">
+<header class="mb-8">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Notification Settings</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Configure how and when you receive critical alerts and updates regarding player performance and team logistics.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Primary Toggles -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Performance & Training Group -->
+<section class="bg-surface-container-low border border-surface-variant rounded-lg p-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2 border-b border-surface-variant pb-4">
+<span class="material-symbols-outlined text-primary-container">sports_soccer</span>
+                        Performance &amp; Training
+                    </h2>
+<div class="space-y-6">
+<!-- Item 1 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="font-body-lg text-body-lg text-primary font-medium">Player Exercise Completion</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Alert when a player marks a critical exercise complete.</p>
+</div>
+<div class="flex items-center gap-6">
+<label class="flex items-center gap-2 cursor-pointer h-touch-target-min">
+<div class="relative flex items-center">
+<input checked="" class="toggle-checkbox" type="checkbox"/>
+<div class="toggle-label"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider w-12 text-center">App</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer h-touch-target-min opacity-50">
+<div class="relative flex items-center">
+<input class="toggle-checkbox" type="checkbox"/>
+<div class="toggle-label"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider w-12 text-center">Push</span>
+</label>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-surface-variant"></div>
+<!-- Item 2 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="font-body-lg text-body-lg text-primary font-medium">Missed Deadline</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Immediate alert when training protocols are missed.</p>
+</div>
+<div class="flex items-center gap-6">
+<label class="flex items-center gap-2 cursor-pointer h-touch-target-min">
+<div class="relative flex items-center">
+<input checked="" class="toggle-checkbox" type="checkbox"/>
+<div class="toggle-label"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider w-12 text-center">App</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer h-touch-target-min">
+<div class="relative flex items-center">
+<input checked="" class="toggle-checkbox" type="checkbox"/>
+<div class="toggle-label"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider w-12 text-center">Push</span>
+</label>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-surface-variant"></div>
+<!-- Item 3 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="font-body-lg text-body-lg text-primary font-medium">AI Review Required</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Notification when automated tactical analysis is ready for manual oversight.</p>
+</div>
+<div class="flex items-center gap-6">
+<label class="flex items-center gap-2 cursor-pointer h-touch-target-min">
+<div class="relative flex items-center">
+<input checked="" class="toggle-checkbox" type="checkbox"/>
+<div class="toggle-label"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider w-12 text-center">App</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer h-touch-target-min opacity-50">
+<div class="relative flex items-center">
+<input class="toggle-checkbox" type="checkbox"/>
+<div class="toggle-label"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider w-12 text-center">Push</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Medical & Logistics Group -->
+<section class="bg-surface-container-low border border-error-container rounded-lg p-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<h2 class="font-headline-md text-headline-md text-error mb-6 flex items-center gap-2 border-b border-surface-variant pb-4">
+<span class="material-symbols-outlined text-error">medical_services</span>
+                        Critical &amp; Administrative
+                    </h2>
+<div class="space-y-6">
+<!-- Item 4 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="font-body-lg text-body-lg text-primary font-medium">Health Alerts (Player Pain)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">High-priority alert for reported injuries or abnormal fatigue metrics.</p>
+</div>
+<div class="flex items-center gap-6">
+<label class="flex items-center gap-2 cursor-pointer h-touch-target-min">
+<div class="relative flex items-center">
+<input checked="" class="toggle-checkbox" disabled="" type="checkbox"/>
+<!-- Custom styling to force red on disabled but checked -->
+<div class="w-12 h-6 bg-error rounded-full relative cursor-not-allowed">
+<div class="absolute right-1 top-1 w-4 h-4 bg-surface rounded-full"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wider w-12 text-center">Locked</span>
+</label>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-surface-variant"></div>
+<!-- Item 5 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h3 class="font-body-lg text-body-lg text-primary font-medium">New Joiner</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Roster updates and onboarding completion.</p>
+</div>
+<div class="flex items-center gap-6">
+<label class="flex items-center gap-2 cursor-pointer h-touch-target-min">
+<div class="relative flex items-center">
+<input checked="" class="toggle-checkbox" type="checkbox"/>
+<div class="toggle-label"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider w-12 text-center">App</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer h-touch-target-min opacity-50">
+<div class="relative flex items-center">
+<input class="toggle-checkbox" type="checkbox"/>
+<div class="toggle-label"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider w-12 text-center">Push</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Settings & Overrides -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Quiet Hours Card -->
+<section class="bg-surface-container-high rounded-lg p-6 border border-surface-variant">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary-container">nightlight</span>
+<h3 class="font-headline-md text-headline-md text-primary">Quiet Hours</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 text-sm">Suppress non-critical push notifications during recovery periods.</p>
+<div class="flex items-center justify-between mb-4 bg-surface-dim p-3 rounded border border-surface-variant">
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wide">Enable</span>
+<label class="cursor-pointer h-touch-target-min flex items-center">
+<div class="relative flex items-center">
+<input checked="" class="toggle-checkbox" type="checkbox"/>
+<div class="toggle-label"></div>
+</div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide mb-1 block">Start</label>
+<input class="w-full bg-surface-dim border border-surface-variant rounded text-primary px-3 py-2 h-touch-target-min focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors" type="time" value="22:00"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide mb-1 block">End</label>
+<input class="w-full bg-surface-dim border border-surface-variant rounded text-primary px-3 py-2 h-touch-target-min focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-colors" type="time" value="06:00"/>
+</div>
+</div>
+</section>
+<!-- Team Overrides -->
+<section class="bg-surface-container-high rounded-lg p-6 border border-surface-variant">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary-container">tune</span>
+<h3 class="font-headline-md text-headline-md text-primary">Team Overrides</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 text-sm">Apply specific notification rules to priority squads.</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 bg-surface-dim rounded border border-surface-variant">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-body-md text-body-md text-primary">First Team (A)</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary-container uppercase tracking-wide hover:text-primary transition-colors h-touch-target-min flex items-center px-2">Edit</button>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-dim rounded border border-surface-variant">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-md text-body-md text-primary">Reserves (U23)</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary-container uppercase tracking-wide hover:text-primary transition-colors h-touch-target-min flex items-center px-2">Edit</button>
+</div>
+</div>
+</section>
+<!-- Save Action -->
+<div class="mt-4">
+<button class="w-full bg-primary-container hover:bg-surface-tint text-on-primary-container font-headline-md text-headline-md font-bold py-3 rounded-lg flex items-center justify-center gap-2 h-touch-target-min transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined">save</span>
+                        Save Preferences
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only - mapped to Profile semantic intent for Settings) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe bg-surface-container dark:bg-surface-container border-t border-outline-variant rtl:flex-row-reverse">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-sm text-label-sm text-[10px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full" href="#">
+<span class="material-symbols-outlined mb-1">groups</span>
+<span class="font-label-sm text-label-sm text-[10px]">Teams</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full" href="#">
+<span class="material-symbols-outlined mb-1">fitness_center</span>
+<span class="font-label-sm text-label-sm text-[10px]">Programs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full" href="#">
+<span class="material-symbols-outlined mb-1">rate_review</span>
+<span class="font-label-sm text-label-sm text-[10px]">Reviews</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:text-primary transition-all active:scale-90 duration-200 h-14" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple script to handle toggle visual states if needed beyond CSS
+        document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const labelContainer = e.target.closest('label');
+                const textSpan = labelContainer.querySelector('span:last-child');
+                
+                if(!e.target.disabled) {
+                    if(e.target.checked) {
+                        labelContainer.classList.remove('opacity-50');
+                    } else {
+                        labelContainer.classList.add('opacity-50');
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

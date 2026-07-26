@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Exercise Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#656464",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#8e9379",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed": "#161e00",
+                        "primary": "#ffffff",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-container": "#e4e2e1",
+                        "primary-fixed-dim": "#abd600",
+                        "background": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#353534",
+                        "on-secondary": "#313030",
+                        "on-primary-container": "#556d00",
+                        "surface-container-highest": "#353534",
+                        "on-tertiary": "#303030",
+                        "outline-variant": "#444933",
+                        "primary-container": "#c3f400",
+                        "on-secondary-fixed-variant": "#474746",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#b7b4b4",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "secondary-container": "#474746",
+                        "tertiary": "#ffffff",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-tint": "#abd600",
+                        "on-background": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "surface-bright": "#3a3939",
+                        "surface": "#131313",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "inverse-primary": "#506600",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-on-surface": "#313030",
+                        "secondary": "#c8c6c5",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#c4c9ac",
+                        "primary-fixed": "#c3f400",
+                        "on-tertiary-fixed": "#1b1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "touch-target-min": "48px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for desktop */
+        @media (min-width: 768px) {
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #131313;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #353534;
+                border-radius: 4px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #474746;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased pb-[80px] md:pb-0">
+<!-- Desktop Top App Bar -->
+<header class="hidden md:flex items-center justify-between px-margin-desktop w-full h-[64px] bg-surface border-b border-outline-variant/10 sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-[28px]">sports_soccer</span>
+<span class="font-headline-md text-headline-md font-bold text-primary-fixed">PROJECT NAME</span>
+</div>
+<nav class="flex gap-8">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:bg-surface-variant/20 transition-colors duration-200 px-3 py-2 rounded-lg" href="#">
+<span class="font-label-sm text-label-sm uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:bg-surface-variant/20 transition-colors duration-200 px-3 py-2 rounded-lg" href="#">
+<span class="font-label-sm text-label-sm uppercase">Teams</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary hover:bg-surface-variant/20 transition-colors duration-200 px-3 py-2 rounded-lg relative after:absolute after:bottom-0 after:w-1/2 after:h-[2px] after:bg-primary" href="#">
+<span class="font-label-sm text-label-sm uppercase">Programs</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:bg-surface-variant/20 transition-colors duration-200 px-3 py-2 rounded-lg" href="#">
+<span class="font-label-sm text-label-sm uppercase">Reviews</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:bg-surface-variant/20 transition-colors duration-200 px-3 py-2 rounded-lg" href="#">
+<span class="font-label-sm text-label-sm uppercase">Profile</span>
+</a>
+</nav>
+</header>
+<!-- Mobile Top App Bar (Back button context) -->
+<header class="md:hidden flex items-center justify-between px-margin-mobile w-full h-[64px] bg-surface border-b border-outline-variant/10 sticky top-0 z-40">
+<button aria-label="Go back" class="w-touch-target-min h-touch-target-min flex items-center justify-center -ml-2 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary truncate px-4">Exercise Details</span>
+<button aria-label="Options" class="w-touch-target-min h-touch-target-min flex items-center justify-center -mr-2 text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<main class="flex-grow w-full max-w-[1024px] mx-auto px-margin-mobile md:px-margin-desktop py-unit-3 md:py-unit-4 flex flex-col gap-unit-3">
+<!-- Hero Video Placeholder -->
+<div class="relative w-full aspect-video bg-surface-container-high rounded-lg overflow-hidden border border-outline-variant/20 shadow-sm flex items-center justify-center group cursor-pointer">
+<!-- Simulated Video Poster -->
+<div class="absolute inset-0 bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-60" data-alt="A dynamic, high-contrast photograph of an athlete executing a rapid change of direction during a T-Test agility drill on an outdoor turf field. The lighting is harsh and dramatic, creating deep shadows. The color palette emphasizes stark blacks, bright whites, and electric lime green cones marking the drill path. The overall aesthetic is gritty, professional sports performance analysis." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdh9Eh7wEhUEXDTJmUVLLYwA1iGuLG3n3Sgpn-MI-MbS3dcn3mxLsjVEPDbe6s5Rbjkilfx0eATmrDbb7dipEtxEv-vXFaX-DdXLYYJO2hOp6TRziqEt3mM2uQfpiyMcJsNiIgdtWSJSk9IZigIT4mSdDodOuZnnlyOv3NUfGxISsvsA7mPJx_HeGjqXwB2vA8ZXOzksFVRlde9vJd_9xXHmJP3S5cXH51L-EYOMtnaoIM5s3me_MWw_FecjemYV4D9r4qzhS9eAQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+</div>
+<button class="relative z-10 w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:scale-110 transition-transform duration-200 shadow-[0_0_20px_rgba(195,244,0,0.3)]">
+<span class="material-symbols-outlined fill text-[32px]">play_arrow</span>
+</button>
+<div class="absolute bottom-4 right-4 z-10 font-label-sm text-label-sm bg-background/80 px-2 py-1 rounded text-primary uppercase border border-outline-variant/30">
+                0:45
+            </div>
+</div>
+<!-- Header Info -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-label-sm uppercase bg-surface-container-high px-2 py-1 rounded text-on-surface-variant tracking-wider">Physical</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm uppercase text-primary-fixed tracking-wider">Intermediate</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary m-0 p-0">Agility Drill (T-Test)</h1>
+<!-- AI Indicator -->
+<div class="inline-flex items-center gap-1.5 self-start mt-2 border border-primary-container/30 bg-primary-container/10 px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-primary-container text-[16px]">psychology</span>
+<span class="font-label-sm text-label-sm uppercase text-primary-container tracking-wider">AI CAMERA SUPPORTED</span>
+</div>
+</div>
+<!-- Details Bento Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-unit-2 mt-unit-2">
+<!-- Goal -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-unit-2 flex flex-col gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">flag</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Goal</span>
+<span class="font-body-md text-body-md text-primary font-medium">Acceleration</span>
+</div>
+<!-- Age -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-unit-2 flex flex-col gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">person</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Age</span>
+<span class="font-body-md text-body-md text-primary font-medium">U12+</span>
+</div>
+<!-- Duration -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-unit-2 flex flex-col gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">timer</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Duration</span>
+<span class="font-body-md text-body-md text-primary font-medium">15m</span>
+</div>
+<!-- Sets/Reps -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-unit-2 flex flex-col gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">repeat</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Sets/Reps</span>
+<span class="font-body-md text-body-md text-primary font-medium">4 Sets x 3 Reps</span>
+</div>
+<!-- Rest -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-unit-2 flex flex-col gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">pause_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Rest</span>
+<span class="font-body-md text-body-md text-primary font-medium">60s</span>
+</div>
+<!-- Equipment -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-unit-2 flex flex-col gap-1 col-span-2 md:col-span-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">fitness_center</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Equipment</span>
+<span class="font-body-md text-body-md text-primary font-medium">Cones, Stopwatch</span>
+</div>
+<!-- Space & Env -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-unit-2 flex flex-col gap-1 col-span-2 md:col-span-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">square_foot</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">grass</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Setup</span>
+<span class="font-body-md text-body-md text-primary font-medium">10x10m • Field</span>
+</div>
+</div>
+<!-- Instructions -->
+<div class="mt-unit-3 flex flex-col gap-unit-3">
+<section>
+<h3 class="font-headline-md text-headline-md text-primary border-b border-outline-variant/20 pb-2 mb-4">Safety &amp; Setup</h3>
+<ul class="flex flex-col gap-3">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-outline-variant mt-0.5">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Ensure turf is dry; wear appropriate molded cleats to prevent slipping during sharp changes of direction.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-outline-variant mt-0.5">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Place cones strictly at 10m intervals, anchoring them if windy.</span>
+</li>
+</ul>
+</section>
+<section>
+<h3 class="font-headline-md text-headline-md text-error-container border-b border-error-container/20 pb-2 mb-4">Common Mistakes</h3>
+<div class="bg-surface-container-low border-l-2 border-error-container p-4 rounded-r-lg">
+<ul class="flex flex-col gap-3">
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-error-container mt-0.5 text-[20px]">warning</span>
+<span class="font-body-md text-body-md text-on-surface">Crossing feet during the lateral shuffle segments, increasing injury risk and reducing speed.</span>
+</li>
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-error-container mt-0.5 text-[20px]">warning</span>
+<span class="font-body-md text-body-md text-on-surface">Failing to touch the base of the cone, cheating the distance.</span>
+</li>
+</ul>
+</div>
+</section>
+</div>
+<!-- Action Buttons (Desktop layout vs Mobile layout handled via flex) -->
+<div class="mt-unit-4 flex flex-col sm:flex-row gap-unit-2 pb-unit-4 md:pb-0">
+<button class="flex-1 h-touch-target-min flex items-center justify-center gap-2 border border-primary text-primary font-label-sm text-label-sm uppercase tracking-wider rounded-lg hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">playlist_add</span>
+                Add to Program
+            </button>
+<button class="flex-1 h-touch-target-min flex items-center justify-center gap-2 bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase tracking-wider rounded-lg hover:bg-primary-container/90 transition-colors font-bold shadow-[0_4px_14px_rgba(195,244,0,0.15)]">
+<span class="material-symbols-outlined text-[20px]">send</span>
+                Assign Directly
+            </button>
+</div>
+</main>
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-[80px] px-2 pb-safe bg-surface-container border-t border-outline-variant/10">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface scale-95 active:scale-90 transition-transform duration-150 w-[64px] h-[64px]" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-sm text-[10px] uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface scale-95 active:scale-90 transition-transform duration-150 w-[64px] h-[64px]" href="#">
+<span class="material-symbols-outlined mb-1">groups</span>
+<span class="font-label-sm text-[10px] uppercase">Teams</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-lg px-4 py-1 scale-95 active:scale-90 transition-transform duration-150 h-[56px]" href="#">
+<span class="material-symbols-outlined fill mb-1">fitness_center</span>
+<span class="font-label-sm text-[10px] uppercase font-bold">Programs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface scale-95 active:scale-90 transition-transform duration-150 w-[64px] h-[64px]" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="font-label-sm text-[10px] uppercase">Reviews</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface scale-95 active:scale-90 transition-transform duration-150 w-[64px] h-[64px]" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-[10px] uppercase">Profile</span>
+</a>
+</nav>
+</body></html>

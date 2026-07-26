@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coach Team Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400..700&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e5e2e1",
+                        "surface": "#131313",
+                        "inverse-primary": "#506600",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "background": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary-fixed": "#161e00",
+                        "on-primary-container": "#556d00",
+                        "tertiary": "#ffffff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary": "#313030",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-container": "#201f1f",
+                        "secondary-container": "#474746",
+                        "primary-fixed-dim": "#abd600",
+                        "surface-dim": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-container": "#656464",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface-variant": "#c4c9ac",
+                        "outline-variant": "#444933",
+                        "secondary": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-background": "#e5e2e1",
+                        "surface-bright": "#3a3939",
+                        "on-secondary-container": "#b7b4b4",
+                        "surface-variant": "#353534",
+                        "primary-fixed": "#c3f400",
+                        "tertiary-container": "#e4e2e1",
+                        "on-secondary-fixed-variant": "#474746",
+                        "outline": "#8e9379",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-tint": "#abd600",
+                        "primary-container": "#c3f400",
+                        "on-tertiary": "#303030",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed": "#e4e2e1",
+                        "primary": "#ffffff",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "touch-target-min": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg": ["Archivo Narrow"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        .glass-panel { background: rgba(23, 23, 23, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .tech-border { border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 font-body-md">
+<!-- Top App Bar (Customized for Details View) -->
+<header class="bg-surface sticky top-0 z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min w-full bg-surface-container border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors active:scale-95 duration-100 text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface">U18 Squad</h1>
+</div>
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors active:scale-95 duration-100 text-on-surface">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-gutter flex flex-col gap-gutter">
+<!-- Team Summary & Key Metrics Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-unit">
+<!-- Summary Card -->
+<div class="bg-surface-container-high rounded-xl p-gutter tech-border md:col-span-2 relative overflow-hidden flex flex-col justify-between min-h-[160px]">
+<div class="absolute inset-0 opacity-20 bg-[url('placeholder')] bg-cover bg-center" data-alt="A dark, moody abstract background featuring subtle geometric grids and faint glowing green lines. The aesthetic is highly technical, like a modern sports analytics dashboard in a dimly lit locker room, emphasizing precision and data. Deep blacks and charcoal greys dominate, accented by electric lime green." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBaedJ41Ayc2MQqdVWm8Mg2GHkfJdga6LRnqGH5aJxcFG7jFOXr07QkdlYG-DUxD5AV7jCtzyloXXwKBudB-tzoUqQFU8cmQfy8iJ-DL_XXFjBt1Vx45Ggy03ZJwrbKNBmbcNe5BI1HxTNC0wwywJLd3GhDvYYPzA_MrtoP1VLKbGJ4P8wJmFYZBlOImA3k_riimvFBYZAj_-x7lYZnt0gAkFLIY8nXy9eONu3mVfkAkBDmHn_CZ6oSP3GSfMNn1FrwT3GWRUOhzV8')"></div>
+<div class="relative z-10 flex flex-wrap gap-2 mb-4">
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase px-3 py-1 rounded-full inline-flex items-center">
+                        U18
+                    </span>
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm uppercase px-3 py-1 rounded-full inline-flex items-center border border-outline-variant">
+                        MALE
+                    </span>
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm uppercase px-3 py-1 rounded-full inline-flex items-center border border-outline-variant">
+                        ELITE
+                    </span>
+</div>
+<div class="relative z-10">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-1">Performance High</h2>
+<p class="text-on-surface-variant text-sm font-label-sm">NEXT MATCH: SAT 14:00 VS ACADEMY</p>
+</div>
+</div>
+<!-- Attendance Metric -->
+<div class="bg-surface-container-high rounded-xl p-gutter tech-border flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary-fixed text-4xl mb-2">event_available</span>
+<div class="font-display-lg text-display-lg text-primary-container leading-none">92<span class="text-2xl">%</span></div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mt-1">Attendance</p>
+<p class="text-xs text-outline mt-2 bg-surface-variant px-2 py-0.5 rounded-full">+4% from last week</p>
+</div>
+<!-- Weekly Activity Metric -->
+<div class="bg-surface-container-high rounded-xl p-gutter tech-border md:col-span-3 flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Weekly Load</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">High Intensity Zone</p>
+</div>
+<div class="flex gap-1 h-12 items-end">
+<!-- Simple CSS bar chart -->
+<div class="w-4 bg-surface-variant rounded-t-sm h-4"></div>
+<div class="w-4 bg-surface-variant rounded-t-sm h-8"></div>
+<div class="w-4 bg-primary-container rounded-t-sm h-12 shadow-[0_0_8px_rgba(195,244,0,0.5)]"></div>
+<div class="w-4 bg-surface-variant rounded-t-sm h-6"></div>
+<div class="w-4 bg-surface-variant rounded-t-sm h-10"></div>
+</div>
+</div>
+</section>
+<!-- Main Content Area -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mt-unit">
+<!-- Left Column: Players & Leaderboard -->
+<div class="flex flex-col gap-gutter">
+<!-- Horizontal Player List -->
+<section>
+<div class="flex justify-between items-end mb-unit px-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Active Roster</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">24 PLAYERS</span>
+</div>
+<div class="flex gap-unit overflow-x-auto pb-4 hide-scrollbar snap-x px-2">
+<!-- Player 1 -->
+<div class="snap-start flex flex-col items-center gap-2 min-w-[72px]">
+<div class="w-16 h-16 rounded-full border-2 border-primary-container overflow-hidden p-0.5 relative">
+<img class="w-full h-full object-cover rounded-full" data-alt="Close up portrait of a young male football player looking intensely off-camera. Studio lighting against a dark grey background. Athletic build, wearing a dark training top with subtle geometric patterns. The lighting creates strong contrast and highlights his determination, fitting a high-performance sports aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMVVXGMKiOjaoNlvfLxtOSrP4VkJxncJhkDIVZlfhQ7C2B2gZv5zWhWvpzFLLaia9PSKSxhadHvTOl0Q0NpMlzEhOB4JAFG13nYFzLnOTjURaxCENlOBIksAy3NO6kyIUPBCAgR2VJGU6wPQSmothXZBeB9PvlRZ0Ny9y8hChqA-UzDgYBv9_bu-jSzJdQjqT-xJ2kxiylir1Cy_SgMLlckE7BzH9OaQd0imD_cfNFRm5KfetX-t9zcqKWe62TcxgkhNqEJSkEMCg"/>
+<div class="absolute bottom-0 right-0 bg-primary-container text-on-primary-container font-label-sm text-[10px] w-5 h-5 flex items-center justify-center rounded-full border border-surface font-bold">10</div>
+</div>
+<span class="font-label-sm text-label-sm text-center line-clamp-1 w-full">Silva</span>
+</div>
+<!-- Player 2 -->
+<div class="snap-start flex flex-col items-center gap-2 min-w-[72px]">
+<div class="w-16 h-16 rounded-full border-2 border-surface-variant overflow-hidden p-0.5 relative">
+<img class="w-full h-full object-cover rounded-full" data-alt="Portrait of a focused young male football athlete with short hair. Dramatic rim lighting against a pitch black background. Wearing a dark grey sports jersey. High-end athletic brand campaign style, emphasizing focus and physical readiness in a dark, moody environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQfci8tmWye5452EPaRhMIcGrRpGvQYS301etto2Dutw4dNOjwiTEoGdOuj_RzG7oNSEQ5v-4Y5alMO8xf_PHSL9ZOjeEpVNTza-A7Bf7dh6KgMVwcwzr41qtTj1cLsCA5rNU0FdUUkzL-tgcCW5ViHvRgQBy_bK3OrrEob6wu2PzrfzgIB_C_XvlzCpoo9tPn_opPHskOrl_XHxK_Ml2_SCt7Hf_xyM2t6ovE5Fgs6qpzxjhKp-a0OSUtXbgN0ysT7YXW3OU1MMs"/>
+<div class="absolute bottom-0 right-0 bg-surface-variant text-on-surface-variant font-label-sm text-[10px] w-5 h-5 flex items-center justify-center rounded-full border border-surface font-bold">4</div>
+</div>
+<span class="font-label-sm text-label-sm text-center line-clamp-1 w-full text-on-surface-variant">Ramos</span>
+</div>
+<!-- Player 3 -->
+<div class="snap-start flex flex-col items-center gap-2 min-w-[72px]">
+<div class="w-16 h-16 rounded-full border-2 border-surface-variant overflow-hidden p-0.5 relative">
+<img class="w-full h-full object-cover rounded-full" data-alt="Headshot of an intense young male soccer player. Shot from slightly below eye level. Deep shadows and a spotlight effect on his face. Technical sports context, wearing minimal dark training gear. The overall color palette is almost monochromatic black and white, but with warm skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCTWb8qg6NLSrOpjD3LfM8d9QABnbTXzG9hxuxwsMxHRE-vP028uXoekEx7NZNXFursUrbbQFPa6gVoY7l89vnhV2fMAIRRgJW19t5VKnySv4lySd6jSn63m_53I7XhzGLu-cneo-dHZrTUa73PaqrMBOz9SfCOHroA6CyFl6z7-cXATE-75OfNSLg6pouxYjaSX2r99Y2DD9gN72z4zqluCnN-45csmS2Q6JW6qVkBefg4GN7NR9U8g6IyAzkvZ3HCp9XJ_CyUao"/>
+<div class="absolute bottom-0 right-0 bg-surface-variant text-on-surface-variant font-label-sm text-[10px] w-5 h-5 flex items-center justify-center rounded-full border border-surface font-bold">7</div>
+</div>
+<span class="font-label-sm text-label-sm text-center line-clamp-1 w-full text-on-surface-variant">Costa</span>
+</div>
+<!-- Player 4 -->
+<div class="snap-start flex flex-col items-center gap-2 min-w-[72px]">
+<div class="w-16 h-16 rounded-full border-2 border-surface-variant overflow-hidden p-0.5 relative">
+<img class="w-full h-full object-cover rounded-full" data-alt="Profile shot of a dedicated young male footballer in dark studio setting. A subtle electric lime green accent light catches the edge of his jawline. Serious expression, reflecting high performance and tactical focus typical of elite sports academies." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0FascwiKhzzNRmn1UndS9nqtKQVyxUYaEv5RvXEWkDaaLw_Jsma8EdOD91fr69EHVM-BJi-wSiotfIfzkQbDA00sMMnRDLFA-y3Naglu6TtIX6yaKKfJcvWb15WgqdlHSU9QuSO2NVeGGhfGZGh-k5n4AnNLx_PbyqkDrGk35zSAW331Q8zZpxa9ChzE-Zu4avKuEkspVayXZLG0_KsG6IRgs07d0VRazjxNuvWcMFmuq6J7yNpYVG1y0FYRWAXXWgBfOioJH12E"/>
+<div class="absolute bottom-0 right-0 bg-surface-variant text-on-surface-variant font-label-sm text-[10px] w-5 h-5 flex items-center justify-center rounded-full border border-surface font-bold">11</div>
+</div>
+<span class="font-label-sm text-label-sm text-center line-clamp-1 w-full text-on-surface-variant">Felix</span>
+</div>
+<!-- Invite Player CTA Inline -->
+<div class="snap-start flex flex-col items-center gap-2 min-w-[72px] justify-start mt-1">
+<button class="w-14 h-14 rounded-full border border-dashed border-outline-variant flex items-center justify-center text-outline hover:text-primary-container hover:border-primary-container transition-colors bg-surface-container">
+<span class="material-symbols-outlined">person_add</span>
+</button>
+<span class="font-label-sm text-[10px] text-center text-outline uppercase">Invite</span>
+</div>
+</div>
+</section>
+<!-- Leaderboard Preview -->
+<section class="bg-surface-container-low rounded-xl p-unit tech-border">
+<div class="flex justify-between items-center mb-unit px-2 pt-2">
+<h3 class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Top Performers</h3>
+<button class="text-primary-container font-label-sm text-[10px] uppercase hover:underline">Full List</button>
+</div>
+<ul class="flex flex-col gap-1">
+<!-- Rank 1 -->
+<li class="flex items-center justify-between p-2 rounded-lg bg-surface-container border border-outline-variant/50">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-primary-container w-4 text-center">1</span>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small avatar of a confident soccer player. High contrast, dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoSUPzfPHTnXzvtstI1hsrJVsc3E131zy7YmjRcGeYz0FqG1fJ7OqjBT1OCw2Gqlenqj0Qi1UnTE-JNSmim25KYVmRhuw3_hWcjG4_AyC4gNfom0Rw5ozCyVfV8yGZwCxEgStXA6LqB0hrOhTU9os5diahI8nF-87_uMgDHLtG23RAVXnTRv47V6HxLggWuFbLjrCbqklM965LAk1x6wWsmd5zbUIeTK13GkSwEdf7pN985aje5R33693SOtewNFA8y-miNCCPmcc"/>
+</div>
+<span class="font-body-md text-on-surface">J. Silva</span>
+</div>
+<span class="font-label-sm bg-surface text-on-surface-variant px-2 py-1 rounded">8.9</span>
+</li>
+<!-- Rank 2 -->
+<li class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-on-surface-variant w-4 text-center">2</span>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small avatar of a focused soccer player. High contrast, dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADN7j7Pw9u8IEAzeLUtBFww5F_5u4I1FTjLVGepeyKWTvFAMohjeEwBnd_Ltgp5QfOJpyK8sG7g5g6j_4Uw14PpXQIAH48F4v2EmlmCFiHRL5Gwxc_BUfSIdzbOD-lRJeiDHqTEY3PJM_gxVS8BZ9hDi32eBN_yZjxRrZmmAwapdyXAthwGwXCzssr0ld5xClYfrI1F_v7X6koG8-yKAJXVOT9S_hlt415OH5xs-qboGMAC4J_MkmZmI3YFbt4q0GROsb1BQ_HJgM"/>
+</div>
+<span class="font-body-md text-on-surface-variant">M. Costa</span>
+</div>
+<span class="font-label-sm text-on-surface-variant px-2 py-1">8.4</span>
+</li>
+</ul>
+</section>
+</div>
+<!-- Right Column: Programs & Announcements -->
+<div class="flex flex-col gap-gutter">
+<!-- Upcoming Program -->
+<section class="relative rounded-xl overflow-hidden tech-border p-gutter flex flex-col justify-end min-h-[200px]">
+<div class="absolute inset-0 bg-[url('placeholder')] bg-cover bg-center" data-alt="An abstract visualization of a tactical football pitch from a top-down perspective. High-tech aesthetic, very dark surface with glowing, desaturated white and bright lime green lines mapping out player movements and passing lanes. The style is analytical, modern, and high-performance." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwcMkWtDwMmwqoepXycp9nxwJhm8vpxGYsZ7uzzne68ZyUKzgFO6kx3OmSYBm8LCD-pnKnI2iMY5Lbp0-A0dTwwSxDcjuF6-O5b7R1TVzMbMMGsGXkiL5b0XCG_phU9qr9ilY_9e99Jlztj-PB0IVAAz_8lg8MwzLc7iu0wbYL8QB34eFympCj7OpKtbuG9cnCleTxuij4jvImfP8XQjNQW__ErD4SN7pf20VJC6bIbR1NoiwDspqpqI61iRvK4gCvER5MTBIJRdk')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary-container text-sm">stream</span>
+<span class="font-label-sm text-[10px] text-primary-container uppercase tracking-wider">Next Session</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">High Press Tactics</h3>
+<p class="font-body-md text-on-surface-variant text-sm mb-4">Focus on attacking transitions and zonal marking.</p>
+<button class="w-full bg-surface/50 border border-outline-variant hover:border-primary-container text-on-surface font-label-sm text-label-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-colors backdrop-blur-sm">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                             VIEW DRILLS
+                         </button>
+</div>
+</section>
+<!-- Announcements -->
+<section class="bg-surface-container-high rounded-xl p-gutter tech-border">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Noticeboard</h3>
+<button class="w-8 h-8 rounded bg-surface border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<div class="flex flex-col gap-unit">
+<div class="p-3 bg-surface-container rounded-lg border-l-2 border-primary-container">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">Today, 09:00</span>
+<span class="material-symbols-outlined text-outline text-sm">push_pin</span>
+</div>
+<p class="font-body-md text-sm text-on-surface leading-tight">Video review session moved to 15:30 in Room B.</p>
+</div>
+<div class="p-3 bg-surface-container rounded-lg border-l-2 border-surface-variant">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">Yesterday</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant leading-tight">New physical therapy schedules posted.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Invite Player) - Positioned above bottom nav -->
+<div class="fixed bottom-20 right-4 z-40 hidden md:block">
+<button aria-label="Invite Player" class="bg-primary-container text-on-primary-container rounded-xl w-14 h-14 flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">person_add</span>
+</button>
+</div>
+<!-- Bottom Navigation Shell (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe rtl:flex-row-reverse bg-surface-container border-t border-outline-variant md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px] mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:text-primary transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined fill">groups</span>
+<span class="font-label-sm text-[10px] mt-1 font-bold">Teams</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-label-sm text-[10px] mt-1">Programs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-label-sm text-[10px] mt-1">Reviews</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

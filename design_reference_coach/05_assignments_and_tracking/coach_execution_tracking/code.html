@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coach Execution Tracking</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .no-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .no-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+<!-- Tailwind Config defined by Design System -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#313030",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-container": "#656464",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#474746",
+                        "primary-container": "#c3f400",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface": "#131313",
+                        "on-primary": "#283500",
+                        "background": "#131313",
+                        "secondary": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline": "#8e9379",
+                        "on-surface-variant": "#c4c9ac",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#353534",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container": "#201f1f",
+                        "primary-fixed": "#c3f400",
+                        "on-error": "#690005",
+                        "on-background": "#e5e2e1",
+                        "tertiary": "#ffffff",
+                        "on-secondary": "#313030",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e2e1",
+                        "surface-tint": "#abd600",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-primary-fixed": "#161e00",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#b7b4b4",
+                        "surface-bright": "#3a3939",
+                        "secondary-container": "#474746",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary-container": "#556d00",
+                        "outline-variant": "#444933",
+                        "on-tertiary": "#303030",
+                        "tertiary-container": "#e4e2e1",
+                        "primary": "#ffffff",
+                        "primary-fixed-dim": "#abd600",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "inverse-primary": "#506600",
+                        "tertiary-fixed": "#e4e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "touch-target-min": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-[48px] pb-[64px] md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 bg-surface-container dark:bg-surface-container border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min w-full sticky z-50 rtl:flex-row-reverse fixed">
+<!-- Leading Avatar -->
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors active:scale-95 duration-100 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A highly detailed, cinematic headshot of an elite football coach in a dimly lit, high-tech briefing room. The lighting is dramatic and moody, utilizing deep blacks and subtle electric lime edge lights to emphasize a serious, focused expression. The aesthetic is strictly high-performance minimalism, conveying authority and tactical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJOPZ1BCbo-biE9AVdlZM1nmtrLsG-QTYqLwL2wdMmN5gpmmSjc_oARI1zotBgHRxhoVjk676TWD3QWHvPMotJWHQEKi4N6WWy8WSgGvGrkc6a_AdG-hJHlcyOEStH1CkVZtC86OaI3hu_L5xA-n9Eu1ORLkCuu22PrlOqPgD3ZkQtc60pwPUTLuHFRx_WkFUwq0htzcrFVS8w5BfBwLlU0NVGxGeNkW89c9qsRXzQR8uwShoX608ijFXBDWT2PF_14NVlEObWAWM"/>
+</div>
+<!-- Headline -->
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tight">PROJECT NAME</h1>
+<!-- Trailing Icon -->
+<button class="text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors active:scale-95 duration-100 w-8 h-8 flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-gutter md:py-margin-desktop flex flex-col gap-margin-desktop">
+<!-- Header & Context -->
+<section class="flex flex-col gap-unit">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm uppercase">
+<span class="material-symbols-outlined text-[16px]">fitness_center</span>
+<span>Assigned Exercise Tracking</span>
+</div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">High Press Tactical Sequences</h2>
+</section>
+<!-- Summary Cards (Bento Style) -->
+<section class="grid grid-cols-2 md:grid-cols-5 gap-unit">
+<!-- Total -->
+<div class="bg-surface-container-high rounded-lg p-gutter flex flex-col justify-between border border-outline-variant/20 h-[100px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Assigned</span>
+<span class="font-headline-md text-headline-md text-primary">24</span>
+</div>
+<!-- Completed -->
+<div class="bg-surface-container rounded-lg p-gutter flex flex-col justify-between border-t-2 border-t-primary-container h-[100px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Completed</span>
+<span class="font-headline-md text-headline-md text-primary">12</span>
+</div>
+<!-- Pending -->
+<div class="bg-surface-container rounded-lg p-gutter flex flex-col justify-between border border-outline-variant/20 h-[100px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Pending</span>
+<span class="font-headline-md text-headline-md text-primary">8</span>
+</div>
+<!-- Overdue -->
+<div class="bg-surface-container rounded-lg p-gutter flex flex-col justify-between border-t-2 border-t-error h-[100px]">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase text-error">Overdue</span>
+<span class="font-headline-md text-headline-md text-error">3</span>
+</div>
+<!-- Review -->
+<div class="bg-surface-container rounded-lg p-gutter flex flex-col justify-between border border-outline-variant/20 h-[100px] col-span-2 md:col-span-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Review Req.</span>
+<span class="font-headline-md text-headline-md text-primary">1</span>
+</div>
+</section>
+<!-- Filters & Search -->
+<section class="flex flex-col md:flex-row gap-gutter items-start md:items-center justify-between">
+<!-- Horizontal Scroll Filters -->
+<div class="flex gap-unit overflow-x-auto no-scrollbar pb-2 w-full md:w-auto">
+<button class="bg-primary-container text-on-primary-container rounded-full px-4 py-2 font-label-sm text-label-sm whitespace-nowrap flex items-center gap-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[14px]">done_all</span> All Statuses
+                </button>
+<button class="bg-surface-container text-on-surface rounded-full px-4 py-2 font-label-sm text-label-sm whitespace-nowrap border border-outline-variant/50 hover:bg-surface-variant transition-colors">
+                    Completed
+                </button>
+<button class="bg-surface-container text-on-surface rounded-full px-4 py-2 font-label-sm text-label-sm whitespace-nowrap border border-outline-variant/50 hover:bg-surface-variant transition-colors">
+                    Pending
+                </button>
+<button class="bg-surface-container text-on-surface rounded-full px-4 py-2 font-label-sm text-label-sm whitespace-nowrap border border-outline-variant/50 hover:bg-surface-variant transition-colors">
+                    Team Alpha
+                </button>
+<button class="bg-surface-container text-on-surface rounded-full px-4 py-2 font-label-sm text-label-sm whitespace-nowrap border border-outline-variant/50 hover:bg-surface-variant transition-colors">
+                    Team Beta
+                </button>
+</div>
+<!-- Search Bar -->
+<div class="relative w-full md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search player..." type="text"/>
+</div>
+</section>
+<!-- Player List -->
+<section class="flex flex-col gap-unit">
+<!-- Row: Completed -->
+<div class="flex items-center justify-between p-unit md:p-gutter bg-surface-container-low rounded-lg border border-outline-variant/30 hover:bg-surface-variant transition-colors group">
+<div class="flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant/50">
+<img class="w-full h-full object-cover" data-alt="A moody, high-contrast action portrait of a professional football midfielder. The subject is well-lit against a stark, pitch-black background, highlighting sweat and intense focus. The color palette emphasizes deep shadows, stark white highlights, and a subtle electric lime undertone to fit a premium sports analysis aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_CbgAggUqLc9UYsEMfq81_7Z9r8WJH4NpL2zXEXdLHd5sAONyGGD6bnE7Sl6rOKVUSfO9lS_eL6ijxLpI1Cv3mQJwb6yeXFHMsAo2xBj-FTfnoW8pWz95Ddm6EN22IB4tomf_atHfckJ8y00l0y5vaRPumE70aBVqfB7dpYQjZ02AmTaTYBe_liTCwf8xV1obVmHI7XFO8tQwftWlTOZWsCrEm5UNh1VamP-USuPU-USzdJxMTPQY-be4U3LzbS5WCLVY5ChUR8w"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-[18px] leading-tight text-primary">Marcus Vance</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">MIDFIELDER • TEAM ALPHA</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<!-- Status Tag: Completed (Green vibe via primary-container) -->
+<div class="hidden md:flex bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-sm text-[10px] uppercase items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                        SCORE: 88
+                    </div>
+<button class="border border-outline-variant text-on-surface hover:text-primary hover:border-primary-container rounded px-4 py-2 font-label-sm text-label-sm transition-colors uppercase h-touch-target-min flex items-center justify-center">
+                        Open
+                    </button>
+</div>
+</div>
+<!-- Row: Overdue -->
+<div class="flex items-center justify-between p-unit md:p-gutter bg-surface-container-low rounded-lg border border-error/30 hover:bg-surface-variant transition-colors group">
+<div class="flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant/50 grayscale opacity-80">
+<img class="w-full h-full object-cover" data-alt="A striking, low-key portrait of a young football forward in a locker room setting. The lighting is extremely dramatic, with deep blacks dominating the frame and only a sliver of bright, neutral white light defining his jawline and intense gaze. The style is raw, functional, and devoid of clutter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3BVyMHn3_CopzhrKeKaroflat5QQ-75xvg3XuOC5IxhV0mrlNS7TbPbDlMDwkw--sOnpvjLUDyVsfH4-f1Z1VAIisIzaqa3Oj325cf6cg0U0fneX9q0v_DxFqgEnaxHOC8BS6xsgqqGhFpIJSNKoro9lubnWBNV6y8gsc9_f-lsDMmNY3uJKPDl1fvgdQDKT7YIe2zqHCD_v6D51pR5xjv86ZGYaKYtDofhPVfe7N5NxCEL7hQKIm7Uhgcpx5o4b59qoprhEA3h8"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-[18px] leading-tight text-primary">Julian Costa</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FORWARD • TEAM BETA</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<!-- Status Tag: Overdue (Red vibe via error-container) -->
+<div class="hidden md:flex bg-error-container text-on-error-container px-3 py-1 rounded-full font-label-sm text-[10px] uppercase items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                        Overdue
+                    </div>
+<button class="border border-outline-variant text-on-surface hover:text-primary hover:border-primary-container rounded px-4 py-2 font-label-sm text-label-sm transition-colors uppercase h-touch-target-min flex items-center justify-center">
+                        Open
+                    </button>
+</div>
+</div>
+<!-- Row: Review Required -->
+<div class="flex items-center justify-between p-unit md:p-gutter bg-surface-container-low rounded-lg border border-outline-variant/30 hover:bg-surface-variant transition-colors group">
+<div class="flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant/50">
+<img class="w-full h-full object-cover" data-alt="A dynamic, high-performance headshot of a football defender. Shot in a minimalist studio setup with an absolutely black background. Sharp contrast, high definition textures on the skin and jersey. The lighting creates a slight rim light effect, maintaining an aggressive, tactical visual language suitable for an elite data dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg_T_Mmo5YOGxbFF862t6tT8mWZ_PK4eHPQ3HqWUOH1pSdr9CjozHGFfGMphCxE2tvGpVtFfD1VRIzpvpG022hGfk5CIK4bvax5pi5eZlCgXuJTVzE_imRJW-edfnX-oN_p5PW3-DsnY6Q6eYzCl6bVaM8gcawhsBXHxgi-NO1kFtG7KHF17IM__OKcxE35i4Q0nmHBqYZ4VNWpQiH8AGKC7XNhPSKt5cZNQiiAI1Kn_Usp2tVmuEKAqRl9geuzihBN_1zUxTeytg"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-[18px] leading-tight text-primary">Elias Thorne</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">DEFENDER • TEAM ALPHA</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<!-- Status Tag: Review (Distinctive dark grey/inverse) -->
+<div class="hidden md:flex bg-inverse-surface text-inverse-on-surface border border-outline-variant px-3 py-1 rounded-full font-label-sm text-[10px] uppercase items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+                        Review
+                    </div>
+<button class="border border-outline-variant text-on-surface hover:text-primary hover:border-primary-container rounded px-4 py-2 font-label-sm text-label-sm transition-colors uppercase h-touch-target-min flex items-center justify-center">
+                        Open
+                    </button>
+</div>
+</div>
+<!-- Row: Pending -->
+<div class="flex items-center justify-between p-unit md:p-gutter bg-surface-container-low rounded-lg border border-outline-variant/30 hover:bg-surface-variant transition-colors group opacity-75">
+<div class="flex items-center gap-gutter">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant/50 bg-surface-container-highest">
+<span class="material-symbols-outlined text-on-surface-variant w-full h-full flex items-center justify-center">person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-[18px] leading-tight text-primary">Kieran Wright</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">GOALKEEPER • TEAM ALPHA</span>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<!-- Status Tag: Pending -->
+<div class="hidden md:flex bg-surface-bright text-on-surface px-3 py-1 rounded-full font-label-sm text-[10px] uppercase items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                        Pending
+                    </div>
+<button class="border border-outline-variant text-on-surface hover:text-primary hover:border-primary-container rounded px-4 py-2 font-label-sm text-label-sm transition-colors uppercase h-touch-target-min flex items-center justify-center">
+                        Open
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Visible on Mobile only based on Layout Anchor rule: md:hidden) -->
+<nav class="bg-surface-container dark:bg-surface-container border-t border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe rtl:flex-row-reverse md:hidden">
+<!-- Dashboard (Inactive) -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 cursor-pointer w-[72px]">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</div>
+<!-- Teams (Inactive) -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 cursor-pointer w-[72px]">
+<span class="material-symbols-outlined mb-1">groups</span>
+<span class="font-label-sm text-label-sm">Teams</span>
+</div>
+<!-- Programs (ACTIVE based on Semantic Mapping: "Tracking dashboard for an assigned exercise" maps best to Programs intent) -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200 cursor-pointer w-[72px]">
+<span class="material-symbols-outlined mb-1">fitness_center</span>
+<span class="font-label-sm text-label-sm">Programs</span>
+</div>
+<!-- Reviews (Inactive) -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 cursor-pointer w-[72px]">
+<span class="material-symbols-outlined mb-1">rate_review</span>
+<span class="font-label-sm text-label-sm">Reviews</span>
+</div>
+<!-- Profile (Inactive) -->
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 cursor-pointer w-[72px]">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+</body></html>

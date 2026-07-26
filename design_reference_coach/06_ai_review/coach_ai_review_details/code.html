@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coach AI Review Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#313030",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-container": "#656464",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#474746",
+                        "primary-container": "#c3f400",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface": "#131313",
+                        "on-primary": "#283500",
+                        "background": "#131313",
+                        "secondary": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline": "#8e9379",
+                        "on-surface-variant": "#c4c9ac",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#353534",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container": "#201f1f",
+                        "primary-fixed": "#c3f400",
+                        "on-error": "#690005",
+                        "on-background": "#e5e2e1",
+                        "tertiary": "#ffffff",
+                        "on-secondary": "#313030",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e2e1",
+                        "surface-tint": "#abd600",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-primary-fixed": "#161e00",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#b7b4b4",
+                        "surface-bright": "#3a3939",
+                        "secondary-container": "#474746",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary-container": "#556d00",
+                        "outline-variant": "#444933",
+                        "on-tertiary": "#303030",
+                        "tertiary-container": "#e4e2e1",
+                        "primary": "#ffffff",
+                        "primary-fixed-dim": "#abd600",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "inverse-primary": "#506600",
+                        "tertiary-fixed": "#e4e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "touch-target-min": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Scanline Effect */
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen flex flex-col">
+<!-- Contextual Header (Nav Suppressed per Rules for Task-Focused Screens) -->
+<header class="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-surface-container h-[72px] flex items-center px-margin-mobile md:px-margin-desktop gap-4">
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors group shrink-0 -ml-2">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary-fixed transition-colors">arrow_back</span>
+</button>
+<div class="flex-1 flex items-center justify-between overflow-hidden">
+<div class="truncate pr-4">
+<h1 class="font-headline-md text-headline-md text-on-surface truncate">Lateral Agility Drill Review</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1 truncate">Player ID: 8472-A • Session 4B</p>
+</div>
+<div class="hidden sm:flex shrink-0 gap-2">
+<span class="bg-error-container/20 text-error border border-error/30 font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> Review Required
+                </span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (Bento Grid) -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-unit-2 md:gap-gutter pb-24">
+<!-- Left Column: Media & Telemetry -->
+<div class="lg:col-span-7 flex flex-col gap-unit-2 md:gap-gutter">
+<!-- Video Player Component -->
+<div class="relative w-full aspect-video bg-surface-container-lowest rounded-lg border border-surface-container overflow-hidden group shadow-lg shadow-black/50">
+<!-- Encrypted Video Background -->
+<div class="absolute inset-0 bg-cover bg-center w-full h-full opacity-60 grayscale filter brightness-75" data-alt="High-contrast, desaturated technical view of a football player performing a complex lateral agility drill on an indoor turf field. The lighting is focused and dramatic, highlighting movement against a deep black background. Subtle digital grids and tracking overlays suggest advanced computer vision analysis. The overall palette relies on blacks, grays, and intense electric lime accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPptB0M2V1kL2dQ_rp0aFJGRwTdV-ttTPaFslskwtB4lOjN8x-aVDEswqXVjDG9rDiBHF94j6eXOzDtH6VRyhWSOb1RyLqxwYGk-GiEjsE1zT_G1sHc9iClbclssgp5frCTID7aMsO9d9mEE4iLC-6i_4TlkfLQBvnqZadOxYBKlay-bEUk_PVwCMJGEgDDMo42KUlQNAbm7Dj1tDik-4emZSwMUrvcLpsrMdYx_L0FGU5DLpVi19TenyDsu28e95vnfhmb4g0Eks')"></div>
+<!-- Scanline Overlay -->
+<div class="absolute inset-0 scanlines pointer-events-none mix-blend-overlay opacity-30"></div>
+<!-- Center Play & Status -->
+<div class="absolute inset-0 flex flex-col items-center justify-center bg-background/30 backdrop-blur-[2px]">
+<button class="w-16 h-16 rounded-full bg-primary-fixed/10 border border-primary-fixed flex items-center justify-center text-primary-fixed hover:bg-primary-fixed hover:text-on-primary-fixed hover:scale-110 transition-all duration-300 shadow-[0_0_20px_rgba(195,244,0,0.2)]">
+<span class="material-symbols-outlined !text-4xl" data-weight="fill">play_arrow</span>
+</button>
+<div class="mt-6 flex items-center gap-2 bg-surface-container/90 px-4 py-2 rounded-full border border-surface-container-highest backdrop-blur-md">
+<span class="material-symbols-outlined text-error text-[18px]">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">Encrypted Source</span>
+</div>
+</div>
+<!-- Bottom Controls & Notice -->
+<div class="absolute bottom-0 w-full p-4 bg-gradient-to-t from-background via-background/80 to-transparent flex justify-between items-end">
+<div class="flex items-center gap-2 text-on-surface-variant bg-surface-container-lowest/80 px-3 py-1.5 rounded border border-surface-container backdrop-blur-sm">
+<span class="material-symbols-outlined text-[16px]">auto_delete</span>
+<span class="font-label-sm text-label-sm uppercase">Clip auto-deleted post-review</span>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-on-surface hover:text-primary-fixed transition-colors border border-surface-container">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Timeline Scrub Component -->
+<div class="bg-surface-container-high p-4 rounded-lg border border-surface-container flex flex-col gap-3">
+<div class="flex justify-between items-center font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<span>T-00:12:45</span>
+<span class="text-primary-fixed">T-00:15:30</span>
+</div>
+<div class="relative w-full h-12 flex items-center group cursor-pointer">
+<!-- Base Track -->
+<div class="absolute w-full h-2 bg-surface-container-lowest rounded-full overflow-hidden border border-surface-container">
+<!-- Progress -->
+<div class="absolute top-0 left-0 h-full w-[45%] bg-primary-fixed/80 group-hover:bg-primary-fixed transition-colors"></div>
+</div>
+<!-- Scrub Handle -->
+<div class="absolute left-[45%] w-4 h-8 bg-primary-fixed rounded-sm shadow-[0_0_10px_rgba(195,244,0,0.5)] -ml-2 border border-black z-20 transition-transform group-hover:scale-110"></div>
+<!-- Event Markers -->
+<div class="absolute left-[20%] w-[2px] h-6 bg-error z-10 -mt-3" title="Issue Detected"></div>
+<div class="absolute left-[35%] w-[2px] h-4 bg-on-surface-variant z-10 -mt-2"></div>
+<div class="absolute left-[60%] w-[2px] h-4 bg-on-surface-variant z-10 -mt-2"></div>
+<div class="absolute left-[85%] w-[2px] h-4 bg-on-surface-variant z-10 -mt-2"></div>
+</div>
+<div class="flex justify-between items-center px-1">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Anomaly</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-on-surface-variant"></div>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Rep Logged</span>
+</div>
+</div>
+</div>
+<!-- Movement Path Diagram (Abstract Representation) -->
+<div class="bg-surface-container p-unit-3 md:p-6 rounded-lg border border-surface-container-highest flex-1 min-h-[220px] relative overflow-hidden flex flex-col group">
+<div class="relative z-10 mb-4 flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Spatial Analysis</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Overhead Trajectory</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">zoom_in_map</span>
+</button>
+</div>
+<!-- Abstract Pitch & Path Graphic -->
+<div class="flex-1 relative border border-surface-container-highest/50 rounded bg-surface-dim/50 overflow-hidden flex items-center justify-center">
+<!-- Grid Lines -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+<svg class="w-full h-full max-w-[80%] max-h-[80%] opacity-80 group-hover:opacity-100 transition-opacity" preserveaspectratio="xMidYMid meet" viewbox="0 0 100 100">
+<!-- Intended Path -->
+<path class="text-on-surface-variant/30" d="M 10 50 L 40 50 L 60 20 L 90 20" fill="none" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1.5"></path>
+<!-- Actual Tracked Path -->
+<path class="text-primary-fixed" d="M 10 52 C 20 52, 35 48, 42 45 C 45 43, 48 40, 50 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Interruption Zone -->
+<circle class="fill-error/20 stroke-error stroke-[1px] animate-pulse" cx="55" cy="35" r="8"></circle>
+<line class="text-error" stroke="currentColor" stroke-width="1.5" x1="51" x2="59" y1="31" y2="39"></line>
+<line class="text-error" stroke="currentColor" stroke-width="1.5" x1="59" x2="51" y1="31" y2="39"></line>
+<!-- Player Current Pos -->
+<circle class="fill-primary-fixed" cx="50" cy="38" r="3"></circle>
+<circle class="text-primary-fixed" cx="50" cy="38" fill="none" opacity="0.5" r="6" stroke="currentColor" stroke-width="1"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Right Column: Data & Actions (Bento Grid) -->
+<div class="lg:col-span-5 flex flex-col gap-unit-2 md:gap-gutter h-full">
+<!-- Metrics Row -->
+<div class="grid grid-cols-2 gap-unit-2 md:gap-gutter">
+<!-- Score Box -->
+<div class="bg-surface-container p-4 md:p-5 rounded-lg border border-surface-container-highest flex flex-col justify-between group hover:border-primary-fixed/50 transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">speed</span> Temp Score
+                    </span>
+<div class="flex items-baseline gap-1 mt-4">
+<span class="font-display-lg text-display-lg text-primary-fixed group-hover:drop-shadow-[0_0_8px_rgba(195,244,0,0.4)] transition-all">75</span>
+<span class="font-body-md text-on-surface-variant">/100</span>
+</div>
+</div>
+<!-- Confidence Box -->
+<div class="bg-surface-container p-4 md:p-5 rounded-lg border border-surface-container-highest flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">analytics</span> AI Confidence
+                    </span>
+<div class="flex flex-col gap-2 mt-4">
+<span class="font-headline-md text-headline-md text-error">62%</span>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden border border-surface-dim">
+<div class="bg-error w-[62%] h-full rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Diagnostics Alert Card -->
+<div class="bg-surface-container p-5 rounded-lg border border-error/40 relative overflow-hidden flex-shrink-0">
+<!-- Warning Gradient Background -->
+<div class="absolute top-0 right-0 w-48 h-48 bg-error/10 rounded-bl-full blur-3xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface">Diagnostics</h3>
+<div class="bg-surface-container-highest px-3 py-1.5 rounded-full border border-surface-container-lowest flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Detected Reps</span>
+<span class="font-label-sm text-label-sm text-primary-fixed font-bold">8/10</span>
+</div>
+</div>
+<div class="flex items-start gap-4 bg-error-container/10 p-4 rounded-md border border-error/20 relative z-10">
+<span class="material-symbols-outlined text-error text-[24px]">report</span>
+<div>
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wider block mb-1">Obstruction Detected</span>
+<p class="font-body-md text-on-surface leading-snug">Movement partially blocked by other player.</p>
+<p class="font-label-sm text-on-surface-variant mt-2 text-[11px] leading-relaxed">Frames 452-480 heavily obscured. Kinetic chain tracking lost. Score relies on partial trajectory extrapolation.</p>
+</div>
+</div>
+</div>
+<!-- Action Center -->
+<div class="bg-surface-container p-5 rounded-lg border border-surface-container-highest flex-1 flex flex-col min-h-[350px]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Coach Decision</h3>
+<!-- Input Area -->
+<div class="flex flex-col gap-3 mb-6 flex-1">
+<textarea class="w-full flex-1 bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-3 font-body-md text-on-surface placeholder:text-on-surface-variant/40 focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed transition-all resize-none" placeholder="Enter technical feedback or justification..." rows="3"></textarea>
+<button class="flex items-center justify-center gap-2 w-full py-3 h-touch-target-min bg-surface-container-highest hover:bg-surface-variant rounded-lg border border-outline-variant/50 text-on-surface font-label-sm text-label-sm uppercase tracking-wider transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">mic</span>
+<span>Add Voice Note</span>
+</button>
+</div>
+<!-- Primary Actions -->
+<div class="grid grid-cols-2 gap-unit-2 mt-auto">
+<!-- Approve Full Width -->
+<button class="col-span-2 h-touch-target-min bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-widest font-bold rounded-lg hover:bg-primary-fixed-dim transition-all flex justify-center items-center gap-2 shadow-[0_4px_14px_0_rgba(195,244,0,0.15)] hover:shadow-[0_6px_20px_rgba(195,244,0,0.23)] active:scale-[0.98]">
+<span class="material-symbols-outlined" data-weight="fill">check_circle</span> Approve Result
+                    </button>
+<!-- Secondary Actions -->
+<button class="h-touch-target-min bg-transparent border border-outline-variant text-on-surface font-label-sm text-label-sm uppercase tracking-wider rounded-lg hover:border-primary-fixed hover:text-primary-fixed transition-colors active:scale-[0.98]">
+                        Adjust Score
+                    </button>
+<button class="h-touch-target-min bg-transparent border border-error/50 text-error font-label-sm text-label-sm uppercase tracking-wider rounded-lg hover:bg-error/10 transition-colors active:scale-[0.98]">
+                        Reject
+                    </button>
+<!-- Tertiary Action Full Width -->
+<button class="col-span-2 h-touch-target-min bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label-sm text-label-sm uppercase tracking-wider rounded-lg hover:bg-surface-variant transition-colors flex justify-center items-center gap-2 active:scale-[0.98] mt-1">
+<span class="material-symbols-outlined">replay</span> Request Retry
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

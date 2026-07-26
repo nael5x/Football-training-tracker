@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review Assignment</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#313030",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-container": "#656464",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#474746",
+                        "primary-container": "#c3f400",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface": "#131313",
+                        "on-primary": "#283500",
+                        "background": "#131313",
+                        "secondary": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline": "#8e9379",
+                        "on-surface-variant": "#c4c9ac",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#353534",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container": "#201f1f",
+                        "primary-fixed": "#c3f400",
+                        "on-error": "#690005",
+                        "on-background": "#e5e2e1",
+                        "tertiary": "#ffffff",
+                        "on-secondary": "#313030",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e2e1",
+                        "surface-tint": "#abd600",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-primary-fixed": "#161e00",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#b7b4b4",
+                        "surface-bright": "#3a3939",
+                        "secondary-container": "#474746",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary-container": "#556d00",
+                        "outline-variant": "#444933",
+                        "on-tertiary": "#303030",
+                        "tertiary-container": "#e4e2e1",
+                        "primary": "#ffffff",
+                        "primary-fixed-dim": "#abd600",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "inverse-primary": "#506600",
+                        "tertiary-fixed": "#e4e2e1"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "8px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "touch-target-min": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    fontFamily: {
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Archivo Narrow"]
+                    },
+                    fontSize: {
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "display-lg-mobile": ["36px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "0.01em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444933;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Transactional Header (Navigation suppressed for focused task) -->
+<header class="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-surface-container pt-safe-top">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-[64px]">
+<button aria-label="Go back" class="flex items-center justify-center w-touch-target-min h-touch-target-min text-on-surface-variant hover:text-primary transition-colors -ml-3">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Review Assignment</h1>
+<div class="w-touch-target-min h-touch-target-min"></div> <!-- Balancer -->
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-gutter pb-[180px] md:pb-[140px] space-y-unit">
+<!-- Section Header -->
+<div class="mb-6">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Final Step</p>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Verify &amp; Publish</h2>
+</div>
+<!-- Bento Grid Layout for Summary -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit">
+<!-- Exercise Details Card (Full width on mobile, spans 2 cols on md if needed, but keeping 1 col for bento style) -->
+<div class="bg-surface-container rounded-lg p-gutter relative overflow-hidden group border border-surface-variant hover:border-outline-variant transition-colors md:col-span-2 flex flex-col md:flex-row gap-gutter">
+<!-- Decorative background accent -->
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container-high to-transparent opacity-50 pointer-events-none"></div>
+<div class="flex-1 z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-surface-bright text-on-surface font-label-sm text-label-sm px-2 py-1 rounded-DEFAULT uppercase">Physical</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Agility Drill</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">High-intensity cone weaving and lateral shuffling focusing on explosive direction changes.</p>
+</div>
+<button aria-label="Edit Exercise" class="absolute top-gutter right-gutter w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-bright transition-colors z-20 group-hover:opacity-100 md:opacity-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit</span>
+</button>
+</div>
+<!-- Target Audience Card -->
+<div class="bg-surface-container rounded-lg p-gutter relative group border border-surface-variant hover:border-outline-variant transition-colors flex flex-col justify-between min-h-[140px]">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm uppercase">Target Squad</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-primary">U18 Elite Squad</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">24 Players Enrolled</p>
+</div>
+<button aria-label="Edit Target" class="absolute top-gutter right-gutter w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-bright transition-colors group-hover:opacity-100 md:opacity-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit</span>
+</button>
+</div>
+<!-- Schedule Card -->
+<div class="bg-surface-container rounded-lg p-gutter relative group border border-surface-variant hover:border-outline-variant transition-colors flex flex-col justify-between min-h-[140px]">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm uppercase">Schedule</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-primary">Oct 20 - Oct 27</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 text-primary-fixed">Daily Recurrence</p>
+</div>
+<button aria-label="Edit Schedule" class="absolute top-gutter right-gutter w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-bright transition-colors group-hover:opacity-100 md:opacity-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit</span>
+</button>
+</div>
+<!-- Requirements Card -->
+<div class="bg-surface-container rounded-lg p-gutter relative group border border-surface-variant hover:border-outline-variant transition-colors flex flex-col min-h-[140px]">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined">rule</span>
+<span class="font-label-sm text-label-sm uppercase">Requirements</span>
+</div>
+<ul class="space-y-2 flex-1">
+<li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-outline text-sm">check_circle</span>
+                        Passing Score: 80%
+                    </li>
+<li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-outline text-sm">videocam</span>
+                        Camera Recording Required
+                    </li>
+<li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-outline text-sm">quiz</span>
+                        Post-Drill Quiz Required
+                    </li>
+</ul>
+<button aria-label="Edit Requirements" class="absolute top-gutter right-gutter w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-bright transition-colors group-hover:opacity-100 md:opacity-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit</span>
+</button>
+</div>
+<!-- Rewards Card -->
+<div class="bg-surface-container rounded-lg p-gutter relative group border border-surface-variant hover:border-outline-variant transition-colors flex flex-col min-h-[140px]">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-sm text-label-sm uppercase">Rewards</span>
+</div>
+<div class="flex flex-wrap gap-2 mt-auto">
+<div class="bg-surface-container-high border border-outline-variant px-3 py-2 rounded-DEFAULT flex items-center gap-2">
+<span class="font-headline-md text-headline-md text-primary-fixed">50</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Performance</span>
+</div>
+<div class="bg-surface-container-high border border-outline-variant px-3 py-2 rounded-DEFAULT flex items-center gap-2">
+<span class="font-headline-md text-headline-md text-primary">20</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Commitment</span>
+</div>
+</div>
+<button aria-label="Edit Rewards" class="absolute top-gutter right-gutter w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-bright transition-colors group-hover:opacity-100 md:opacity-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Fixed Action Footer -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface/95 backdrop-blur-md border-t border-surface-container z-50 pb-safe-bottom">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4 flex flex-col gap-4">
+<!-- Confirmation Notice -->
+<div class="flex items-center justify-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">info</span>
+<p class="font-label-sm text-label-sm">Assignments will be sent to all <strong class="text-primary">24 players</strong> immediately upon publishing.</p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col md:flex-row gap-4 w-full">
+<button class="flex-1 h-12 flex items-center justify-center rounded-DEFAULT border border-outline text-primary font-label-sm text-label-sm uppercase tracking-widest hover:bg-surface-container-high hover:border-outline-variant transition-all active:scale-[0.98]">
+                    Save as Draft
+                </button>
+<button class="flex-1 h-12 flex items-center justify-center rounded-DEFAULT bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-widest hover:brightness-110 shadow-[0_0_15px_rgba(204,255,0,0.15)] transition-all active:scale-[0.98]">
+                    Publish Assignment
+                </button>
+</div>
+</div>
+</footer>
+</body></html>

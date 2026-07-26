@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Exercise - Football Coaching</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#656464",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#8e9379",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed": "#161e00",
+                        "primary": "#ffffff",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-container": "#e4e2e1",
+                        "primary-fixed-dim": "#abd600",
+                        "background": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#353534",
+                        "on-secondary": "#313030",
+                        "on-primary-container": "#556d00",
+                        "surface-container-highest": "#353534",
+                        "on-tertiary": "#303030",
+                        "outline-variant": "#444933",
+                        "primary-container": "#c3f400",
+                        "on-secondary-fixed-variant": "#474746",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#b7b4b4",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-primary": "#283500",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "secondary-container": "#474746",
+                        "tertiary": "#ffffff",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-tint": "#abd600",
+                        "on-background": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "surface-bright": "#3a3939",
+                        "surface": "#131313",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "inverse-primary": "#506600",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-on-surface": "#313030",
+                        "secondary": "#c8c6c5",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#c4c9ac",
+                        "primary-fixed": "#c3f400",
+                        "on-tertiary-fixed": "#1b1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "touch-target-min": "48px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Custom scrollbar for high-performance minimalist look */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant');
+            border-radius: theme('borderRadius.full');
+        }
+        /* Hide number input spinners */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        
+        /* Segmented control active state */
+        .segmented-active {
+            background-color: theme('colors.primary-fixed');
+            color: theme('colors.on-primary-fixed');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 border-b border-outline-variant/10 bg-surface-dim flex items-center justify-between px-margin-mobile w-full h-[64px] sticky z-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary">sports_soccer</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-fixed dark:text-primary-fixed uppercase tracking-wider">PROJECT NAME</h1>
+</div>
+<button class="h-touch-target-min w-touch-target-min flex items-center justify-center rounded-full hover:bg-surface-variant/20 transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant">close</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto px-margin-mobile py-6 pb-[100px] max-w-container-max mx-auto w-full">
+<div class="mb-8">
+<h2 class="font-display-lg-mobile text-display-lg-mobile mb-2">CREATE EXERCISE</h2>
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase">Define parameters and technical requirements</p>
+</div>
+<form class="space-y-8 flex flex-col gap-6">
+<!-- Exercise Type Selector (Smart-Camera vs Normal) -->
+<section class="bg-[#171717] rounded-lg p-4 border border-outline-variant/20">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-4">Exercise Modality</label>
+<div class="flex flex-col sm:flex-row gap-4">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="modality" type="radio" value="normal"/>
+<div class="h-full p-4 rounded-md border border-outline-variant/30 peer-checked:border-primary-fixed peer-checked:bg-surface-container-high transition-all flex flex-col items-center justify-center text-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant peer-checked:text-primary-fixed">description</span>
+<span class="font-label-sm text-label-sm uppercase peer-checked:text-primary-fixed">Standard</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer relative overflow-hidden group">
+<input class="peer sr-only" name="modality" type="radio" value="smart"/>
+<div class="h-full p-4 rounded-md border border-outline-variant/30 peer-checked:border-primary-fixed peer-checked:bg-surface-container-high transition-all flex flex-col items-center justify-center text-center gap-2 opacity-60 peer-checked:opacity-100">
+<span class="material-symbols-outlined text-on-surface-variant peer-checked:text-primary-fixed">center_focus_strong</span>
+<span class="font-label-sm text-label-sm uppercase peer-checked:text-primary-fixed">Smart-Camera</span>
+</div>
+</label>
+</div>
+<!-- Smart Camera Note -->
+<div class="mt-4 p-3 bg-surface-container-lowest rounded border border-outline-variant/10 hidden" id="smart-camera-note">
+<p class="font-label-sm text-label-sm text-primary-fixed/80 mb-2 uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                        Movement-model creation is a future feature.
+                    </p>
+<button class="w-full h-touch-target-min border border-outline-variant/20 rounded flex items-center justify-center gap-2 opacity-50 cursor-not-allowed bg-[#0A0A0A]" disabled="" type="button">
+<span class="material-symbols-outlined text-on-surface-variant">videocam</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Record Reference Movement</span>
+</button>
+</div>
+</section>
+<!-- Basic Info -->
+<section class="space-y-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1" for="name">Exercise Name</label>
+<input class="w-full h-touch-target-min bg-[#0A0A0A] border border-outline-variant/30 rounded focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed px-4 font-body-md text-on-surface placeholder:text-on-surface-variant/50 transition-colors" id="name" placeholder="e.g. High-intensity pressing drill" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1" for="description">Description</label>
+<textarea class="w-full bg-[#0A0A0A] border border-outline-variant/30 rounded focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed p-4 font-body-md text-on-surface placeholder:text-on-surface-variant/50 transition-colors resize-none" id="description" placeholder="Tactical breakdown and key coaching points..." rows="3"></textarea>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1" for="goal">Primary Goal</label>
+<input class="w-full h-touch-target-min bg-[#0A0A0A] border border-outline-variant/30 rounded focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed px-4 font-body-md text-on-surface placeholder:text-on-surface-variant/50 transition-colors" id="goal" placeholder="e.g. Transition speed" type="text"/>
+</div>
+</section>
+<!-- Attributes Selection -->
+<section class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-[#171717] p-4 rounded-lg border border-outline-variant/10">
+<!-- Age Group -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Age Group</label>
+<select class="w-full h-touch-target-min bg-[#0A0A0A] border border-outline-variant/30 rounded focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed px-4 font-label-sm text-label-sm text-on-surface uppercase appearance-none cursor-pointer">
+<option>U12</option>
+<option>U15</option>
+<option>U18</option>
+<option>First Team</option>
+</select>
+</div>
+<!-- Position -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Target Position</label>
+<select class="w-full h-touch-target-min bg-[#0A0A0A] border border-outline-variant/30 rounded focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed px-4 font-label-sm text-label-sm text-on-surface uppercase appearance-none cursor-pointer">
+<option>All Players</option>
+<option>Goalkeeper</option>
+<option>Defenders</option>
+<option>Midfielders</option>
+<option>Forwards</option>
+</select>
+</div>
+<!-- Difficulty Segmented Control -->
+<div class="sm:col-span-2">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Difficulty Level</label>
+<div class="flex p-1 bg-[#0A0A0A] rounded border border-outline-variant/20 h-[56px]">
+<button class="flex-1 rounded font-label-sm text-label-sm uppercase transition-colors segmented-active text-on-primary-fixed" onclick="setDifficulty(this)" type="button">Beginner</button>
+<button class="flex-1 rounded font-label-sm text-label-sm uppercase text-on-surface-variant transition-colors" onclick="setDifficulty(this)" type="button">Intermediate</button>
+<button class="flex-1 rounded font-label-sm text-label-sm uppercase text-on-surface-variant transition-colors" onclick="setDifficulty(this)" type="button">Advanced</button>
+</div>
+</div>
+</section>
+<!-- Numeric Parameters -->
+<section>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">METRICS</h3>
+<div class="grid grid-cols-2 gap-4">
+<!-- Duration -->
+<div class="bg-[#171717] rounded border border-outline-variant/20 p-3 flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Duration (Min)</label>
+<input class="w-full bg-transparent border-none text-2xl font-bold font-headline-md p-0 focus:ring-0 text-primary-fixed" type="number" value="15"/>
+</div>
+<!-- Sets -->
+<div class="bg-[#171717] rounded border border-outline-variant/20 p-3 flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Sets</label>
+<input class="w-full bg-transparent border-none text-2xl font-bold font-headline-md p-0 focus:ring-0 text-primary-fixed" type="number" value="3"/>
+</div>
+<!-- Reps -->
+<div class="bg-[#171717] rounded border border-outline-variant/20 p-3 flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Reps per set</label>
+<input class="w-full bg-transparent border-none text-2xl font-bold font-headline-md p-0 focus:ring-0 text-primary-fixed" type="number" value="5"/>
+</div>
+<!-- Rest -->
+<div class="bg-[#171717] rounded border border-outline-variant/20 p-3 flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Rest (Sec)</label>
+<input class="w-full bg-transparent border-none text-2xl font-bold font-headline-md p-0 focus:ring-0 text-primary-fixed" type="number" value="60"/>
+</div>
+</div>
+</section>
+<!-- Toggles (Environment) -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between p-4 bg-[#171717] rounded border border-outline-variant/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">sports_soccer</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface">Requires Ball</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-fixed"></div>
+</label>
+</div>
+<div class="flex p-1 bg-[#0A0A0A] rounded border border-outline-variant/20 h-[56px]">
+<button class="flex-1 flex items-center justify-center gap-2 rounded font-label-sm text-label-sm uppercase transition-colors segmented-active" onclick="setEnvironment(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">stadium</span>
+                        Field
+                    </button>
+<button class="flex-1 flex items-center justify-center gap-2 rounded font-label-sm text-label-sm uppercase text-on-surface-variant transition-colors" onclick="setEnvironment(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">home</span>
+                        Home
+                    </button>
+</div>
+</section>
+<!-- Assets Bento Grid -->
+<section>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">ASSETS</h3>
+<div class="grid grid-cols-3 gap-2">
+<!-- Video -->
+<button class="aspect-square bg-[#171717] border border-outline-variant/20 rounded flex flex-col items-center justify-center gap-2 hover:bg-surface-variant/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-primary-fixed text-3xl">play_circle</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant text-[10px]">Video</span>
+</button>
+<!-- Image -->
+<button class="aspect-square bg-[#171717] border border-outline-variant/20 rounded flex flex-col items-center justify-center gap-2 hover:bg-surface-variant/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-primary-fixed text-3xl">image</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant text-[10px]">Image</span>
+</button>
+<!-- PDF -->
+<button class="aspect-square bg-[#171717] border border-outline-variant/20 rounded flex flex-col items-center justify-center gap-2 hover:bg-surface-variant/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-primary-fixed text-3xl">picture_as_pdf</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant text-[10px]">PDF</span>
+</button>
+<!-- Audio -->
+<button class="aspect-square bg-[#171717] border border-outline-variant/20 rounded flex flex-col items-center justify-center gap-2 hover:bg-surface-variant/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-primary-fixed text-3xl">mic</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant text-[10px]">Audio</span>
+</button>
+<!-- Link -->
+<button class="aspect-square bg-[#171717] border border-outline-variant/20 rounded flex flex-col items-center justify-center gap-2 hover:bg-surface-variant/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-primary-fixed text-3xl">link</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant text-[10px]">Link</span>
+</button>
+<!-- Quiz -->
+<button class="aspect-square bg-[#171717] border border-outline-variant/20 rounded flex flex-col items-center justify-center gap-2 hover:bg-surface-variant/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-primary-fixed text-3xl">quiz</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant text-[10px]">Quiz</span>
+</button>
+</div>
+</section>
+<!-- Submit Action -->
+<div class="pt-6">
+<button class="w-full h-[56px] bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase font-bold tracking-widest rounded flex items-center justify-center hover:brightness-110 transition-all active:scale-[0.98]" type="submit">
+                    CREATE EXERCISE
+                </button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-[80px] px-2 pb-safe bg-surface-container dark:bg-surface-container bg-surface-container-high border-t border-outline-variant/10">
+<!-- Dashboard (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface scale-95 active:scale-90 transition-transform duration-150 w-full max-w-[80px]">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</button>
+<!-- Teams (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface scale-95 active:scale-90 transition-transform duration-150 w-full max-w-[80px]">
+<span class="material-symbols-outlined mb-1">groups</span>
+<span class="font-label-sm text-label-sm">Teams</span>
+</button>
+<!-- Programs (Active) -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-lg px-4 py-1 hover:text-on-surface scale-95 active:scale-90 transition-transform duration-150 w-full max-w-[80px]">
+<span class="material-symbols-outlined mb-1">fitness_center</span>
+<span class="font-label-sm text-label-sm">Programs</span>
+</button>
+<!-- Reviews (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface scale-95 active:scale-90 transition-transform duration-150 w-full max-w-[80px]">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="font-label-sm text-label-sm">Reviews</span>
+</button>
+<!-- Profile (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface scale-95 active:scale-90 transition-transform duration-150 w-full max-w-[80px]">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple logic for segmented controls
+        function setDifficulty(btn) {
+            const siblings = btn.parentElement.children;
+            for(let i=0; i<siblings.length; i++) {
+                siblings[i].classList.remove('segmented-active', 'text-on-primary-fixed');
+                siblings[i].classList.add('text-on-surface-variant');
+            }
+            btn.classList.add('segmented-active', 'text-on-primary-fixed');
+            btn.classList.remove('text-on-surface-variant');
+        }
+
+        function setEnvironment(btn) {
+            const siblings = btn.parentElement.children;
+            for(let i=0; i<siblings.length; i++) {
+                siblings[i].classList.remove('segmented-active', 'text-on-primary-fixed');
+                siblings[i].classList.add('text-on-surface-variant');
+            }
+            btn.classList.add('segmented-active', 'text-on-primary-fixed');
+            btn.classList.remove('text-on-surface-variant');
+        }
+
+        // Logic for Smart-Camera note visibility
+        const radios = document.querySelectorAll('input[name="modality"]');
+        const note = document.getElementById('smart-camera-note');
+        
+        radios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if(e.target.value === 'smart') {
+                    note.classList.remove('hidden');
+                } else {
+                    note.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body></html>

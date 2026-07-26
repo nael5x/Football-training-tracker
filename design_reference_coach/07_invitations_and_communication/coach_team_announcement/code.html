@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Announcement - CoachHQ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#313030",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-container": "#656464",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#474746",
+                        "primary-container": "#c3f400",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface": "#131313",
+                        "on-primary": "#283500",
+                        "background": "#131313",
+                        "secondary": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline": "#8e9379",
+                        "on-surface-variant": "#c4c9ac",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#353534",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container": "#201f1f",
+                        "primary-fixed": "#c3f400",
+                        "on-error": "#690005",
+                        "on-background": "#e5e2e1",
+                        "tertiary": "#ffffff",
+                        "on-secondary": "#313030",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e2e1",
+                        "surface-tint": "#abd600",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-primary-fixed": "#161e00",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#b7b4b4",
+                        "surface-bright": "#3a3939",
+                        "secondary-container": "#474746",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary-container": "#556d00",
+                        "outline-variant": "#444933",
+                        "on-tertiary": "#303030",
+                        "tertiary-container": "#e4e2e1",
+                        "primary": "#ffffff",
+                        "primary-fixed-dim": "#abd600",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "inverse-primary": "#506600",
+                        "tertiary-fixed": "#e4e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "touch-target-min": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Archivo Narrow", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "display-lg-mobile": ["Archivo Narrow", "sans-serif"],
+                        "label-sm": ["JetBrains Mono", "monospace"],
+                        "headline-md": ["Archivo Narrow", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Custom scrollbar for textareas */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container');
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.outline-variant');
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline');
+        }
+        
+        .form-input-dark {
+            @apply w-full bg-surface-container border border-outline-variant text-on-surface rounded-DEFAULT px-4 py-3 font-body-md focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed transition-colors;
+        }
+        .form-label-dark {
+            @apply block text-on-surface-variant font-label-sm uppercase mb-2;
+        }
+        
+        .chip-selectable {
+            @apply px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-sm uppercase cursor-pointer hover:bg-surface-variant transition-colors flex items-center gap-2;
+        }
+        .chip-selected {
+            @apply bg-primary-fixed text-on-primary-fixed border-primary-fixed;
+        }
+        
+        .toggle-switch {
+            @apply relative inline-flex h-6 w-11 items-center rounded-full bg-surface-container-highest transition-colors focus:outline-none focus:ring-2 focus:ring-primary-fixed focus:ring-offset-2 focus:ring-offset-background;
+        }
+        .toggle-switch-checked {
+            @apply bg-primary-fixed;
+        }
+        .toggle-thumb {
+            @apply inline-block h-4 w-4 transform rounded-full bg-on-surface transition-transform translate-x-1;
+        }
+        .toggle-thumb-checked {
+            @apply translate-x-6 bg-on-primary-fixed;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min w-full sticky top-0 z-50 rtl:flex-row-reverse">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-variant transition-colors p-2 rounded-full md:hidden">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">close</span>
+</button>
+<div class="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A close-up, high-contrast portrait of a professional football coach wearing a dark technical jacket. The lighting is dramatic, typical of a post-match press conference. Minimalist background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO1wgdXKo-9ailB54lS_QhIXlbXWh9PlrXv_tdTt7KzssMhAM28oIotAAAfNvMIQhyE86xlqZ2STCfxx3OpqNJUF1kiDDcULKsOHXgCCADisDl23NgCS2FTtsGIbBim7CnVTuUXHeF-AmNIxqTqqi8ntO5yZOTKzM5DV4q_hk1vejOx90gBy9MKxQP7DogIRFQWjogJRpqSV3r8Cae8Dw7rYrM5trTJT_Y_6-9olmCRVnVbAd_VvzDN-T6yO7P77u94pZhaAsjeE8"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">PROJECT NAME</h1>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span> Dashboard
+            </a>
+<a class="font-label-sm text-label-sm uppercase text-primary border-b-2 border-primary-fixed pb-1 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">campaign</span> Announcements
+            </a>
+<a class="font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">groups</span> Teams
+            </a>
+</nav>
+<div class="flex items-center">
+<button class="text-on-surface-variant hover:bg-surface-variant transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col md:flex-row w-full max-w-container-max mx-auto">
+<!-- Canvas/Form Area -->
+<div class="flex-grow p-margin-mobile md:p-margin-desktop space-y-8 max-w-3xl">
+<div class="space-y-2">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">New Announcement</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Draft and publish critical updates to your squads.</p>
+</div>
+<form class="space-y-6">
+<!-- Target Selection -->
+<div class="space-y-3">
+<label class="form-label-dark">Distribute To</label>
+<div class="flex flex-wrap gap-3">
+<button class="chip-selectable chip-selected" type="button">
+<span class="material-symbols-outlined text-sm">groups</span> All Teams
+                        </button>
+<button class="chip-selectable" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span> First Team
+                        </button>
+<button class="chip-selectable" type="button">
+<span class="w-2 h-2 rounded-full bg-primary-fixed"></span> U-21s
+                        </button>
+<button class="chip-selectable" type="button">
+<span class="material-symbols-outlined text-sm">person_add</span> Specific Players...
+                        </button>
+</div>
+</div>
+<!-- Title -->
+<div>
+<label class="form-label-dark" for="announcement-title">Headline</label>
+<input class="form-input-dark font-headline-md" id="announcement-title" placeholder="e.g., Matchday Squad Updates" required="" type="text"/>
+</div>
+<!-- Message Body -->
+<div>
+<label class="form-label-dark" for="announcement-body">Message Details</label>
+<div class="bg-surface-container border border-outline-variant rounded-DEFAULT flex flex-col focus-within:border-primary-fixed focus-within:ring-1 focus-within:ring-primary-fixed transition-colors">
+<!-- Tiny Toolbar -->
+<div class="flex items-center gap-2 p-2 border-b border-outline-variant bg-surface-container-highest rounded-t-DEFAULT">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-sm">format_bold</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-sm">format_italic</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-sm">format_list_bulleted</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-sm">link</span></button>
+</div>
+<textarea class="w-full bg-transparent border-none text-on-surface p-4 font-body-md focus:ring-0 resize-y" id="announcement-body" placeholder="Draft your briefing here..." rows="6"></textarea>
+</div>
+</div>
+<!-- Attachments -->
+<div>
+<label class="form-label-dark">Supporting Documents (Optional)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-DEFAULT p-8 flex flex-col items-center justify-center text-center bg-surface-container-low hover:bg-surface-variant transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary-fixed transition-colors mb-2">upload_file</span>
+<p class="font-body-md text-body-md text-on-surface">Drag &amp; drop tactical PDFs or images here</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">or click to browse files</p>
+</div>
+</div>
+</form>
+</div>
+<!-- Settings Sidebar -->
+<aside class="w-full md:w-80 bg-surface-container-low border-l border-outline-variant p-margin-mobile md:p-margin-desktop flex flex-col gap-8 md:min-h-[calc(100vh-64px)] shrink-0">
+<div class="space-y-6">
+<h3 class="font-headline-md text-headline-md text-primary pb-2 border-b border-outline-variant">Settings</h3>
+<!-- Toggles -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-md text-on-surface">High Priority</p>
+<p class="font-label-sm text-on-surface-variant">Pins to top of feed</p>
+</div>
+<button aria-checked="true" class="toggle-switch toggle-switch-checked" role="switch" type="button">
+<span class="toggle-thumb toggle-thumb-checked"></span>
+</button>
+</div>
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-md text-on-surface">Push Notification</p>
+<p class="font-label-sm text-on-surface-variant">Alert players instantly</p>
+</div>
+<button aria-checked="true" class="toggle-switch toggle-switch-checked" role="switch" type="button">
+<span class="toggle-thumb toggle-thumb-checked"></span>
+</button>
+</div>
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-md text-on-surface">Allow Replies</p>
+<p class="font-label-sm text-on-surface-variant">Open comments section</p>
+</div>
+<button aria-checked="false" class="toggle-switch" role="switch" type="button">
+<span class="toggle-thumb"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- Publish Options -->
+<div class="space-y-4 mt-auto pt-8">
+<label class="form-label-dark">Timing</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="bg-surface-variant border border-primary-fixed text-primary px-4 py-2 rounded-DEFAULT font-label-sm uppercase flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span> Schedule
+                    </button>
+<button class="bg-primary-fixed text-on-primary-fixed border border-primary-fixed px-4 py-2 rounded-DEFAULT font-label-sm uppercase font-semibold flex items-center justify-center gap-2 hover:bg-primary transition-colors shadow-[0_0_10px_rgba(204,255,0,0.3)]">
+<span class="material-symbols-outlined text-sm">send</span> Publish Now
+                    </button>
+</div>
+<button class="w-full bg-transparent border border-outline-variant text-on-surface px-4 py-2 rounded-DEFAULT font-label-sm uppercase hover:bg-surface-variant transition-colors flex items-center justify-center gap-2 mt-4">
+<span class="material-symbols-outlined text-sm">visibility</span> Preview
+                </button>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe bg-surface-container border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all w-16 h-full" href="#">
+<span class="material-symbols-outlined text-xl mb-1">dashboard</span>
+<span class="font-label-sm text-[10px] uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all w-16 h-full" href="#">
+<span class="material-symbols-outlined text-xl mb-1">groups</span>
+<span class="font-label-sm text-[10px] uppercase">Teams</span>
+</a>
+<!-- FAB-like action for current context -->
+<div class="flex flex-col items-center justify-center -mt-6">
+<div class="bg-primary-container text-on-primary-container rounded-full p-3 shadow-lg flex items-center justify-center border-4 border-background">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all w-16 h-full" href="#">
+<span class="material-symbols-outlined text-xl mb-1">rate_review</span>
+<span class="font-label-sm text-[10px] uppercase">Reviews</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all w-16 h-full" href="#">
+<span class="material-symbols-outlined text-xl mb-1">person</span>
+<span class="font-label-sm text-[10px] uppercase">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple toggle interactivity for demonstration
+        document.querySelectorAll('.toggle-switch').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const isChecked = toggle.getAttribute('aria-checked') === 'true';
+                toggle.setAttribute('aria-checked', !isChecked);
+                
+                if (isChecked) {
+                    toggle.classList.remove('toggle-switch-checked');
+                    toggle.querySelector('.toggle-thumb').classList.remove('toggle-thumb-checked');
+                } else {
+                    toggle.classList.add('toggle-switch-checked');
+                    toggle.querySelector('.toggle-thumb').classList.add('toggle-thumb-checked');
+                }
+            });
+        });
+
+        // Simple chip select interactivity
+        document.querySelectorAll('.chip-selectable').forEach(chip => {
+            chip.addEventListener('click', () => {
+                // If it's the 'All Teams' chip, toggle it and unselect others, or vice versa. 
+                // For a static prototype, just toggling class is fine.
+                chip.classList.toggle('chip-selected');
+            });
+        });
+    </script>
+</body></html>

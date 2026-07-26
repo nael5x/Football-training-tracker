@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coach Player Progress</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#e5e2e1",
+                    "surface": "#131313",
+                    "inverse-primary": "#506600",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "background": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "on-primary-fixed": "#161e00",
+                    "on-primary-container": "#556d00",
+                    "tertiary": "#ffffff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary": "#313030",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-container": "#201f1f",
+                    "secondary-container": "#474746",
+                    "primary-fixed-dim": "#abd600",
+                    "surface-dim": "#131313",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary-container": "#656464",
+                    "surface-container-low": "#1c1b1b",
+                    "on-surface-variant": "#c4c9ac",
+                    "outline-variant": "#444933",
+                    "secondary": "#c8c6c5",
+                    "on-primary": "#283500",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-background": "#e5e2e1",
+                    "surface-bright": "#3a3939",
+                    "on-secondary-container": "#b7b4b4",
+                    "surface-variant": "#353534",
+                    "primary-fixed": "#c3f400",
+                    "tertiary-container": "#e4e2e1",
+                    "on-secondary-fixed-variant": "#474746",
+                    "outline": "#8e9379",
+                    "on-error-container": "#ffdad6",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-tint": "#abd600",
+                    "primary-container": "#c3f400",
+                    "on-tertiary": "#303030",
+                    "surface-container-highest": "#353534",
+                    "tertiary-fixed": "#e4e2e1",
+                    "primary": "#ffffff",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "touch-target-min": "48px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "label-sm": ["JetBrains Mono"],
+                    "display-lg": ["Archivo Narrow"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Archivo Narrow"],
+                    "headline-md": ["Archivo Narrow"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #c3f400; /* primary-fixed */
+            cursor: pointer;
+            margin-top: -8px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #353534; /* surface-variant */
+            border-radius: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant w-full top-0 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min sticky z-50 rtl:flex-row-reverse">
+<div class="flex items-center gap-3">
+<button aria-label="Profile" class="h-touch-target-min w-touch-target-min flex items-center justify-center hover:bg-surface-variant transition-colors active:scale-95 duration-100 rounded-full">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A tightly cropped, high-contrast black and white portrait of an intense football coach in a dark tactical briefing room. High-key rim lighting outlines his profile, conveying focus and elite performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjIY7s1oYAt6MeyYt5atOnc9Y10jjxwb_1D088pICnd9rF7cJWcl6BFN83ZQsTlzsbPkokKSDMTollUa_ncpor5CI8SPnsnF_xpc9jX4avqcWfEB3FQ1GjC1Z5r3rD6zrif5_Fa-ytd9sMpqx2J78H3B1F_ymt3d5yZ-kpYsHz5jVsp1_-J2Yied5iRN7uUb5ROWoidYQ9dGGz2n6Jl0YPHy3aGmxWbxrYZ8YsSHPTSGVm1TGwJqCBwv-0MEb1lc3or34lj4XScqQ"/>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">PROJECT NAME</span>
+</div>
+<button aria-label="Search" class="h-touch-target-min w-touch-target-min flex items-center justify-center hover:bg-surface-variant transition-colors active:scale-95 duration-100 text-primary rounded-full">
+<span class="material-symbols-outlined text-[24px]" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto pb-24 px-margin-mobile pt-gutter space-y-6">
+<!-- Player Header & Context -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary">J. Doe #09</h1>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-surface-container-high border border-outline-variant/30 text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-widest">STRIKER</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">U19 ELITE</span>
+</div>
+</div>
+</div>
+<!-- Timeframe Toggle -->
+<div class="flex bg-surface-container rounded-lg p-1 border border-outline-variant/50 w-full max-w-xs">
+<button class="flex-1 text-center py-2 bg-surface-variant text-primary-fixed rounded-md font-label-sm text-label-sm uppercase transition-all shadow-sm">Weekly</button>
+<button class="flex-1 text-center py-2 text-on-surface-variant hover:text-on-surface rounded-md font-label-sm text-label-sm uppercase transition-all">Monthly</button>
+</div>
+</div>
+<!-- Performance Metrics Matrix (Dense Bars replacing Radar) -->
+<section class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-gutter shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+<h2 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="troubleshoot">troubleshoot</span>
+                Core Metrics
+            </h2>
+<div class="space-y-3">
+<!-- Metric Row -->
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-sm text-label-sm text-on-surface-variant uppercase">Commitment</span>
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[90%]"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-primary">90</span>
+</div>
+<!-- Metric Row -->
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-sm text-label-sm text-on-surface-variant uppercase">Fitness</span>
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[85%]"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-primary">85</span>
+</div>
+<!-- Metric Row -->
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-sm text-label-sm text-on-surface-variant uppercase">Skill</span>
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[72%]"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-primary">72</span>
+</div>
+<!-- Metric Row -->
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-sm text-label-sm text-on-surface-variant uppercase">Tactical</span>
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[60%]"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-primary">60</span>
+</div>
+<!-- Metric Row -->
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-sm text-label-sm text-on-surface-variant uppercase">Discipline</span>
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[95%]"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-primary">95</span>
+</div>
+<!-- Metric Row -->
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-sm text-label-sm text-on-surface-variant uppercase">Nutrition</span>
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[80%]"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-primary">80</span>
+</div>
+<!-- Metric Row -->
+<div class="flex items-center gap-4">
+<span class="w-24 font-label-sm text-label-sm text-on-surface-variant uppercase">Sleep</span>
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[65%]"></div>
+</div>
+<span class="w-8 text-right font-label-sm text-label-sm text-primary">65</span>
+</div>
+</div>
+</section>
+<!-- Asymmetric Bento Grid for Charts & Trends -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Exercise Score History Graph -->
+<section class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-gutter md:col-span-2 relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#353534_1px,transparent_1px),linear-gradient(to_bottom,#353534_1px,transparent_1px)] bg-[size:16px_16px]"></div>
+<div class="relative z-10">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Exercise Score History</h2>
+<div class="flex items-end h-32 gap-2 mt-6">
+<div class="w-1/6 bg-surface-variant rounded-t-sm h-[40%] relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-sm text-[10px] text-primary-fixed transition-opacity">4.2</div></div>
+<div class="w-1/6 bg-surface-variant rounded-t-sm h-[55%] relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-sm text-[10px] text-primary-fixed transition-opacity">5.5</div></div>
+<div class="w-1/6 bg-primary-fixed/40 border-t border-primary-fixed rounded-t-sm h-[70%] relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-sm text-[10px] text-primary-fixed transition-opacity">7.0</div></div>
+<div class="w-1/6 bg-surface-variant rounded-t-sm h-[60%] relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-sm text-[10px] text-primary-fixed transition-opacity">6.0</div></div>
+<div class="w-1/6 bg-primary-fixed border-t border-primary-fixed shadow-[0_0_15px_rgba(195,244,0,0.3)] rounded-t-sm h-[90%] relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 font-label-sm text-[10px] text-primary-fixed">9.1</div></div>
+<div class="w-1/6 bg-surface-variant rounded-t-sm h-[80%] relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-sm text-[10px] text-primary-fixed transition-opacity">8.0</div></div>
+</div>
+<div class="flex justify-between mt-2 font-label-sm text-[10px] text-on-surface-variant">
+<span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span>
+</div>
+</div>
+</section>
+<!-- Physical Test Trends -->
+<section class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-gutter flex flex-col justify-between">
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Max Speed (10m)</h3>
+<div class="font-display-lg-mobile text-display-lg-mobile text-primary">32.4 <span class="text-lg text-on-surface-variant font-body-md">km/h</span></div>
+</div>
+<div class="flex items-center gap-1 mt-4 text-primary-fixed">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span class="font-label-sm text-label-sm">+1.2% this block</span>
+</div>
+</section>
+<!-- Individual Goals -->
+<section class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-gutter">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3">Current Focus</h3>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<div class="mt-0.5 w-4 h-4 rounded border border-primary-fixed flex items-center justify-center bg-primary-fixed/10">
+<span class="material-symbols-outlined text-[12px] text-primary-fixed" data-icon="check">check</span>
+</div>
+<span class="font-body-md text-sm text-on-surface">Improve weak foot finishing under pressure.</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="mt-0.5 w-4 h-4 rounded border border-outline-variant flex items-center justify-center"></div>
+<span class="font-body-md text-sm text-on-surface-variant">Maintain defensive shape during transition.</span>
+</li>
+</ul>
+</section>
+</div>
+<!-- Coach Rating Selector -->
+<section class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-gutter">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-primary">Subjective Rating</h2>
+<span class="font-display-lg-mobile text-[24px] text-primary-fixed" id="rating-val">8</span>
+</div>
+<div class="px-2">
+<input class="w-full h-2 rounded-lg appearance-none bg-surface-variant" max="10" min="1" oninput="document.getElementById('rating-val').innerText = this.value" type="range" value="8"/>
+</div>
+<div class="flex justify-between mt-3 font-label-sm text-[10px] text-on-surface-variant px-1">
+<span>Poor</span>
+<span>Elite</span>
+</div>
+</section>
+<!-- Primary Action -->
+<div class="pt-4 pb-8">
+<button class="w-full h-touch-target-min bg-primary-fixed text-on-primary-fixed font-headline-md text-headline-md rounded-lg flex items-center justify-center gap-2 hover:bg-primary-fixed-dim transition-colors active:scale-95 duration-100 shadow-[0_0_20px_rgba(195,244,0,0.1)]">
+<span class="material-symbols-outlined" data-icon="add_chart">add_chart</span>
+                Create Report
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (JSON Driven) -->
+<!-- active intent: "Teams" for viewing a player -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe bg-surface-container border-t border-outline-variant rtl:flex-row-reverse">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm text-[10px]">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1" data-icon="groups" data-weight="fill" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-sm text-label-sm text-[10px]">Teams</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="fitness_center">fitness_center</span>
+<span class="font-label-sm text-label-sm text-[10px]">Programs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="rate_review">rate_review</span>
+<span class="font-label-sm text-label-sm text-[10px]">Reviews</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 w-16 h-full">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm text-[10px]">Profile</span>
+</button>
+</nav>
+</body></html>

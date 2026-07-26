@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assign Exercise - Coach Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#131313",
+                      "surface-container-high": "#2a2a2a",
+                      "on-error-container": "#ffdad6",
+                      "inverse-on-surface": "#313030",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "on-tertiary-container": "#656464",
+                      "surface-container-low": "#1c1b1b",
+                      "on-secondary-fixed-variant": "#474746",
+                      "primary-container": "#c3f400",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "surface": "#131313",
+                      "on-primary": "#283500",
+                      "background": "#131313",
+                      "secondary": "#c8c6c5",
+                      "error": "#ffb4ab",
+                      "outline": "#8e9379",
+                      "on-surface-variant": "#c4c9ac",
+                      "surface-container-highest": "#353534",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "surface-variant": "#353534",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-container": "#201f1f",
+                      "primary-fixed": "#c3f400",
+                      "on-error": "#690005",
+                      "on-background": "#e5e2e1",
+                      "tertiary": "#ffffff",
+                      "on-secondary": "#313030",
+                      "error-container": "#93000a",
+                      "on-surface": "#e5e2e1",
+                      "surface-tint": "#abd600",
+                      "secondary-fixed": "#e5e2e1",
+                      "on-primary-fixed": "#161e00",
+                      "inverse-surface": "#e5e2e1",
+                      "on-secondary-container": "#b7b4b4",
+                      "surface-bright": "#3a3939",
+                      "secondary-container": "#474746",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "on-primary-container": "#556d00",
+                      "outline-variant": "#444933",
+                      "on-tertiary": "#303030",
+                      "tertiary-container": "#e4e2e1",
+                      "primary": "#ffffff",
+                      "primary-fixed-dim": "#abd600",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "inverse-primary": "#506600",
+                      "tertiary-fixed": "#e4e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "container-max": "1440px",
+                      "gutter": "16px",
+                      "touch-target-min": "48px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Archivo Narrow"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Archivo Narrow"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Archivo Narrow"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .input-dark {
+            @apply bg-[#0A0A0A] border border-outline-variant text-on-surface rounded-DEFAULT px-4 py-3 focus:outline-none focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed transition-colors;
+        }
+        
+        /* Custom Checkbox */
+        .checkbox-dark {
+            @apply w-5 h-5 bg-[#0A0A0A] border-outline-variant rounded text-primary-fixed focus:ring-primary-fixed focus:ring-offset-surface-dim focus:ring-offset-2;
+        }
+
+        /* Custom Toggle */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #c3f400;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #c3f400;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col font-body-md bg-[#0A0A0A]">
+<!-- Top Navigation (Contextual, No BottomNav as this is a focused task) -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min w-full sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button aria-label="Go Back" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center h-touch-target-min w-touch-target-min">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Assign Exercise</h1>
+</div>
+<div>
+<button aria-label="Help" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center h-touch-target-min w-touch-target-min">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center py-margin-desktop px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto space-y-8 pb-32">
+<!-- Exercise Summary Card -->
+<section class="w-full max-w-3xl bg-[#171717] rounded-lg border border-[#262626] p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm">
+<div class="h-16 w-16 sm:h-20 sm:w-20 rounded bg-surface-container flex-shrink-0 flex items-center justify-center border border-outline-variant relative overflow-hidden">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant absolute z-10">directions_run</span>
+<!-- Background Image Placeholder for Exercise -->
+<div class="absolute inset-0 bg-cover bg-center w-full h-full opacity-30 mix-blend-overlay" data-alt="Close up dynamic shot of a soccer player's feet aggressively changing direction on a dark green pitch during a high speed agility drill. The scene is illuminated by stark, high-contrast stadium lighting, emphasizing the technical precision and explosive movement. The overall color palette is dominated by deep blacks, dark greens, and striking highlights, fitting a high-performance athletic aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYs-cwoGjRiSQ6IqDS7KkwFOu6dFmU1EwZI169Cg6HqlyIVtMwcgBpCcz5UolJxdl2eGblAL_BlGEHPrZ4Umsbre0gpC2EKQNl-hd_fvQGkpydoQZtsmXB9EDmmc_eVRanBtJsIMcYgASinE4Qlz_Wx32Ir4vN8SacUKDschqojvds4nw97AqVELW9IhMGBqttsN4psuQVDChtGqbl5C9Lgc6cU3VxbqO77DkF5IJUTkyQbk6GieHj2Poybrpgf_QdctzNl0hCiwE')"></div>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 rounded-full border border-outline-variant">Agility</span>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 rounded-full border border-outline-variant">Drill</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary m-0">Agility Drill T-Test</h2>
+<p class="text-on-surface-variant text-sm mt-1">Measure multi-directional agility and speed.</p>
+</div>
+<button class="text-primary-fixed hover:text-surface-tint font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">edit</span> Change
+            </button>
+</section>
+<div class="w-full max-w-3xl grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Left Column: Assignment Details -->
+<div class="space-y-8">
+<!-- Assign To Section -->
+<section class="bg-[#171717] rounded-lg border border-[#262626] p-6">
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">group</span> Assign To
+                    </h3>
+<div class="space-y-4">
+<div class="flex flex-col sm:flex-row gap-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 bg-[#0A0A0A] border-outline-variant text-primary-fixed focus:ring-primary-fixed focus:ring-offset-surface-dim focus:ring-offset-2" name="assignment_type" type="radio" value="entire_team"/>
+<span class="text-on-surface group-hover:text-primary transition-colors">Entire Team</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 bg-[#0A0A0A] border-outline-variant text-primary-fixed focus:ring-primary-fixed focus:ring-offset-surface-dim focus:ring-offset-2" name="assignment_type" type="radio" value="training_group"/>
+<span class="text-on-surface group-hover:text-primary transition-colors">Training Group</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 bg-[#0A0A0A] border-outline-variant text-primary-fixed focus:ring-primary-fixed focus:ring-offset-surface-dim focus:ring-offset-2" name="assignment_type" type="radio" value="specific_players"/>
+<span class="text-on-surface group-hover:text-primary transition-colors">Specific Players</span>
+</label>
+</div>
+<!-- Contextual Selection (e.g. Training Group) -->
+<div class="mt-4">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Select Group</label>
+<div class="relative">
+<select class="w-full input-dark appearance-none">
+<option>U18 Elite</option>
+<option>First Team</option>
+<option>Reserves</option>
+<option>Rehab Group</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Player Search (Mockup for when 'Specific Players' is active) -->
+<div class="mt-4 hidden">
+<div class="relative mb-3">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full input-dark pl-10 py-2 text-sm" placeholder="Search players..." type="text"/>
+</div>
+<div class="max-h-48 overflow-y-auto space-y-2 pr-2 custom-scrollbar">
+<!-- Player Row -->
+<label class="flex items-center justify-between p-2 hover:bg-surface-container rounded cursor-pointer transition-colors border border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-3">
+<img alt="Player Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Headshot of a young male soccer player with short dark hair, wearing a dark training jersey, looking determined. Studio lighting against a dark background, conveying professionalism and athletic focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDykJm5zRLOasvD_8ebmOnFFQqchPYP6-yG4uCH3W5C4EmU2OTSWzSJPBg1ww-41P9p97JKFTdt67oAQGoU8BJt7TJhrgivjszsqS68pED9lelnSyCApbxbw2MZGOm3PIDwAiosf4fdBytAVHK9eYye6_Efkn7eEOvZuud-F3If02jHh3T08bU4f-pRIGlkFokYR3q32mxcsM3yAExlRviwPSRA3S0FS8qH6m7TCegjSyXs9T2tzdKtoF_EAwvGXg7vyX9F4p1i09g"/>
+<span class="text-on-surface text-sm">Marcus Rashford</span>
+</div>
+<input class="checkbox-dark" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-2 hover:bg-surface-container rounded cursor-pointer transition-colors border border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-3">
+<img alt="Player Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Headshot of a young male soccer player with short blond hair, wearing a dark training jersey, serious expression. Studio lighting against a dark background, fitting a high-performance sports aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB25P0ObE4O7MK846Veh1TbjLliGAkJBz27M-dlaaCQ4V33imjMuZBO_H4wgdDienlNSIJmEfU53VZHEcdxXxRkE2xy2r2ST76b8ABc69WyavaJHdMAkGuT4kN1MsPYEZL0Uo-dRm3cBzbgu25ry2pHBrre1Ut-fShsFUptjHYAK3vmTOcPqDSFP7a7sTYWL-QKQSPu3QWoeMN17qa1toC_7u6fcvbh2tmW0MCphfoNSgI0cxE44_SP75MkRX3EO4ywYQHQLRTW8yk"/>
+<span class="text-on-surface text-sm">Phil Foden</span>
+</div>
+<input checked="" class="checkbox-dark" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Schedule Section -->
+<section class="bg-[#171717] rounded-lg border border-[#262626] p-6">
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">calendar_month</span> Schedule
+                    </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Start Date &amp; Time</label>
+<input class="w-full input-dark text-sm" type="datetime-local" value="2023-10-25T08:00"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Deadline</label>
+<input class="w-full input-dark text-sm" type="datetime-local" value="2023-10-27T18:00"/>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Frequency</label>
+<div class="relative">
+<select class="w-full input-dark appearance-none">
+<option>Once</option>
+<option selected="">Daily</option>
+<option>Weekly</option>
+<option>Custom</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Settings & Scoring -->
+<div class="space-y-8">
+<!-- Scoring Metrics Section -->
+<section class="bg-[#171717] rounded-lg border border-[#262626] p-6">
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">military_tech</span> Scoring &amp; Metrics
+                    </h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between bg-surface-container p-3 rounded border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">done_all</span>
+<span class="text-on-surface font-label-sm text-label-sm uppercase">Passing Score (%)</span>
+</div>
+<input class="w-20 input-dark text-center py-1 font-label-sm text-primary-fixed" max="100" min="0" type="number" value="80"/>
+</div>
+<div class="flex items-center justify-between bg-surface-container p-3 rounded border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">bolt</span>
+<span class="text-on-surface font-label-sm text-label-sm uppercase">Performance Points</span>
+</div>
+<input class="w-20 input-dark text-center py-1 font-label-sm text-primary-fixed" min="0" type="number" value="50"/>
+</div>
+<div class="flex items-center justify-between bg-surface-container p-3 rounded border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">hotel_class</span>
+<span class="text-on-surface font-label-sm text-label-sm uppercase">Commitment Points</span>
+</div>
+<input class="w-20 input-dark text-center py-1 font-label-sm text-primary-fixed" min="0" type="number" value="20"/>
+</div>
+</div>
+</section>
+<!-- Requirements Toggles Section -->
+<section class="bg-[#171717] rounded-lg border border-[#262626] p-6">
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">rule_settings</span> Requirements
+                    </h3>
+<div class="space-y-5">
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between">
+<div>
+<span class="block text-on-surface font-label-sm text-label-sm uppercase">Camera Required</span>
+<span class="block text-on-surface-variant text-sm">Player must record video of execution.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform duration-200" id="toggle_camera" name="toggle_camera" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-[#353534] cursor-pointer border border-[#444933]" for="toggle_camera"></label>
+</div>
+</div>
+<hr class="border-[#262626]"/>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between">
+<div>
+<span class="block text-on-surface font-label-sm text-label-sm uppercase">Quiz Required</span>
+<span class="block text-on-surface-variant text-sm">Attach a tactical quiz before start.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform duration-200" id="toggle_quiz" name="toggle_quiz" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-[#353534] cursor-pointer border border-[#444933]" for="toggle_quiz"></label>
+</div>
+</div>
+<hr class="border-[#262626]"/>
+<!-- Toggle 3 -->
+<div class="flex items-center justify-between">
+<div>
+<span class="block text-on-surface font-label-sm text-label-sm uppercase">Allow Retry</span>
+<span class="block text-on-surface-variant text-sm">Player can resubmit if failed.</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-transform duration-200" id="toggle_retry" name="toggle_retry" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-[#353534] cursor-pointer border border-[#444933]" for="toggle_retry"></label>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer Action Bar -->
+<footer class="fixed bottom-0 w-full bg-[#171717] border-t border-[#262626] p-4 z-50">
+<div class="max-w-container-max mx-auto flex justify-between items-center px-2 md:px-margin-desktop">
+<button class="px-6 py-3 rounded text-on-surface border border-outline-variant hover:bg-surface-container transition-colors font-label-sm text-label-sm uppercase tracking-wider h-touch-target-min">
+                Preview
+            </button>
+<button class="px-8 py-3 rounded bg-primary-fixed text-on-primary-fixed font-bold hover:bg-surface-tint transition-colors font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-2 h-touch-target-min">
+                Continue <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</footer>
+<!-- Custom styling for custom scrollbar in dark mode -->
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #131313;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #474746;
+        }
+    </style>
+</body></html>

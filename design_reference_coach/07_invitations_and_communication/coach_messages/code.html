@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Messages</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-dim": "#131313",
+                "surface-container-high": "#2a2a2a",
+                "on-error-container": "#ffdad6",
+                "inverse-on-surface": "#313030",
+                "secondary-fixed-dim": "#c8c6c5",
+                "on-tertiary-container": "#656464",
+                "surface-container-low": "#1c1b1b",
+                "on-secondary-fixed-variant": "#474746",
+                "primary-container": "#c3f400",
+                "on-primary-fixed-variant": "#3c4d00",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "surface": "#131313",
+                "on-primary": "#283500",
+                "background": "#131313",
+                "secondary": "#c8c6c5",
+                "error": "#ffb4ab",
+                "outline": "#8e9379",
+                "on-surface-variant": "#c4c9ac",
+                "surface-container-highest": "#353534",
+                "on-secondary-fixed": "#1c1b1b",
+                "surface-variant": "#353534",
+                "surface-container-lowest": "#0e0e0e",
+                "surface-container": "#201f1f",
+                "primary-fixed": "#c3f400",
+                "on-error": "#690005",
+                "on-background": "#e5e2e1",
+                "tertiary": "#ffffff",
+                "on-secondary": "#313030",
+                "error-container": "#93000a",
+                "on-surface": "#e5e2e1",
+                "surface-tint": "#abd600",
+                "secondary-fixed": "#e5e2e1",
+                "on-primary-fixed": "#161e00",
+                "inverse-surface": "#e5e2e1",
+                "on-secondary-container": "#b7b4b4",
+                "surface-bright": "#3a3939",
+                "secondary-container": "#474746",
+                "on-tertiary-fixed-variant": "#474746",
+                "on-primary-container": "#556d00",
+                "outline-variant": "#444933",
+                "on-tertiary": "#303030",
+                "tertiary-container": "#e4e2e1",
+                "primary": "#ffffff",
+                "primary-fixed-dim": "#abd600",
+                "on-tertiary-fixed": "#1b1c1c",
+                "inverse-primary": "#506600",
+                "tertiary-fixed": "#e4e2e1"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "unit": "8px",
+                "container-max": "1440px",
+                "gutter": "16px",
+                "touch-target-min": "48px",
+                "margin-mobile": "16px",
+                "margin-desktop": "32px"
+        },
+        "fontFamily": {
+                "display-lg": [
+                        "Archivo Narrow"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "display-lg-mobile": [
+                        "Archivo Narrow"
+                ],
+                "label-sm": [
+                        "JetBrains Mono"
+                ],
+                "headline-md": [
+                        "Archivo Narrow"
+                ]
+        },
+        "fontSize": {
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg-mobile": [
+                        "36px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: #0A0A0A;
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 bg-surface-container dark:bg-surface-container border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min w-full sticky z-50 rtl:flex-row-reverse">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="A highly detailed close-up portrait of a professional football coach looking intensely focused. High-contrast lighting, sharp features, dark aesthetic with electric lime accents. Cinematic quality, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh1KfFbqe9dZRnesE6aIl9Q83edx0urpE4S6tLV492RNtscm5dupGrBf8Zdemih9gyCzq0OSZYD8ea42NPMPFfVhV30IKHmfo1-c1yGOoosEn7YjrhPizpvmSuFoAfsEaydcMsyEFh4q18PPI7PkZIwRCKXePurOintNsS-Bk_B2PIrofiQhyKMfFIpevOyXb476PCG_FCMC0zUfwW8gc4Dyx100GW0fuZU7u-Sxea3C4CWNgaFwX7Qs81a8M1JNlb3Bwvqgkr5_s"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">PROJECT NAME</h1>
+</div>
+<button class="w-touch-target-min h-touch-target-min flex items-center justify-center text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors active:scale-95 duration-100 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+</header>
+<main class="flex-grow flex flex-col md:max-w-container-max md:mx-auto md:w-full pb-24 md:pb-8">
+<div class="px-margin-mobile md:px-margin-desktop py-6">
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-4">Messages</h2>
+<!-- Search Bar -->
+<div class="relative w-full mb-6">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</div>
+<input class="w-full bg-surface-container-low border border-outline-variant text-on-surface text-body-md rounded-lg pl-12 pr-4 py-3 focus:outline-none focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed transition-colors" placeholder="Search messages..." type="text"/>
+</div>
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant mb-6">
+<button class="flex-1 py-3 border-b-2 border-primary-fixed text-primary font-headline-md text-body-lg text-center transition-colors">Players</button>
+<button class="flex-1 py-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary font-headline-md text-body-lg text-center transition-colors">Teams</button>
+</div>
+<!-- Conversation List -->
+<div class="space-y-2">
+<!-- Conversation Item 1: Unread, Health Alert -->
+<div class="flex items-center gap-4 p-4 bg-surface-container rounded-lg border border-transparent hover:border-outline-variant transition-colors cursor-pointer group">
+<div class="relative flex-shrink-0">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="Player Avatar" class="w-full h-full object-cover" data-alt="A dynamic, high-contrast portrait of a young athlete looking exhausted but determined. Sweaty face, dramatic lighting, dark background. Cinematic realism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIWjqBs-Uf3zXCARpPlr8pLGe4o4E6YLR8WJVmYzsNYfGcN3Vw7vGd06OcE3S4QtyhzW3DZU8H4XcJB5J8Tt0PcTgQQrgVR8I2UpOUaloX5dHozOWTWDM66brUuMDK4kDA99ZzukRcmAguT8x3kidbsME1Q9eb4ZgjQeX4g7xQK8l5TtLt89jh-rAGQwtkdY94TUAd_0EfLI7eLnyZ1xRQyidQJszqY3Aki7T9b1KHhidP5WJ4cUZI3Q73AI-8KyFYi3Prch_EVTU"/>
+</div>
+<!-- Health Alert Dot -->
+<div class="absolute -top-1 -right-1 w-4 h-4 bg-error rounded-full border-2 border-surface-container"></div>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-headline-md text-body-lg text-primary truncate">Marcus Rashford</h3>
+<span class="font-label-sm text-label-sm text-primary-fixed whitespace-nowrap ml-2">10:42 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface truncate">Coach, my hamstring is feeling tight after the drills.</p>
+</div>
+<div class="flex-shrink-0 flex flex-col items-end gap-2">
+<!-- Unread Badge -->
+<div class="w-3 h-3 bg-primary-fixed rounded-full"></div>
+</div>
+</div>
+<!-- Conversation Item 2: Unread, AI Review -->
+<div class="flex items-center gap-4 p-4 bg-surface-container rounded-lg border border-transparent hover:border-outline-variant transition-colors cursor-pointer group">
+<div class="relative flex-shrink-0">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="Player Avatar" class="w-full h-full object-cover" data-alt="A sharp, focused headshot of a female soccer player. Cool, analytical lighting. High-end athletic aesthetic. Dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqqn_Ox0jEd1bSyX6vspGlY9GLICwqeNO_CltJgqVP5VNNG5RwvqBwOevtu_1okL39UQ73LlG4ae_jvvpt5e6c4qpX2i__lCFQwsBd7_bNL3pdzPwX5ufiEmqHmH_OqV_qTJj-IXH4dXnl89rKWp_zo13ZYuVncIc3sg9GJ8V14Jntd1GxvDDRLWiybKvO1aWPFlykBxIkOFeJaVK3R97qs3uSG9SprVYAFQ6ySv9psCmfdBTs2EW7YXSAU7wETtRHNsr4VbORzzk"/>
+</div>
+<!-- AI Review Dot (Purple) -->
+<div class="absolute -top-1 -right-1 w-4 h-4 bg-purple-500 rounded-full border-2 border-surface-container"></div>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-headline-md text-body-lg text-primary truncate">Sophia Smith</h3>
+<span class="font-label-sm text-label-sm text-primary-fixed whitespace-nowrap ml-2">Yesterday</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface truncate">Did you see the tactical breakdown the AI suggested?</p>
+</div>
+<div class="flex-shrink-0 flex flex-col items-end gap-2">
+<!-- Unread Badge -->
+<div class="w-3 h-3 bg-primary-fixed rounded-full"></div>
+</div>
+</div>
+<!-- Conversation Item 3: Read -->
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-lg border border-transparent hover:border-outline-variant transition-colors cursor-pointer group opacity-80 hover:opacity-100">
+<div class="relative flex-shrink-0">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="Player Avatar" class="w-full h-full object-cover" data-alt="A portrait of a male soccer goalkeeper in action gear. High contrast, dark moody lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHITK5mA9so6_VBM3lMdy8M7NI9s88_dvryj2ujla6ekhdpcaY8acpb8te__oBBWc6jaDsX5wSOgqL7cqYFsEg0gNo4aHracmWvDz-ytzsp2xa_ea8Ohow2c1A4xuo1HatBpE5h1TQ0CUNWuVbVT45d2qb7olSQYKLgRbdUEmSBXwy5RJpmJFflJ8YFyhZcHnmsM0EIsATXCq272NWFxtV_nS6-UkF_dyYWA63vhz9Rnc-fHsE-pPjNcMM8ZOAjZ3meS5u13dVTmw"/>
+</div>
+</div>
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h3 class="font-headline-md text-body-lg text-on-surface-variant truncate group-hover:text-primary transition-colors">David De Gea</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap ml-2">Tue</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">Understood, focusing on distribution drills tomorrow.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-margin-mobile md:right-margin-desktop w-14 h-14 bg-primary-fixed rounded-full flex items-center justify-center text-on-primary-fixed shadow-lg hover:scale-105 active:scale-95 transition-transform z-40 hidden md:flex">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit_square</span>
+</button>
+<button class="fixed bottom-20 right-margin-mobile w-14 h-14 bg-primary-fixed rounded-full flex items-center justify-center text-on-primary-fixed shadow-lg hover:scale-105 active:scale-95 transition-transform z-40 md:hidden">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit_square</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container dark:bg-surface-container border-t border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe rtl:flex-row-reverse md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">groups</span>
+<span class="font-label-sm text-label-sm mt-1">Teams</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">fitness_center</span>
+<span class="font-label-sm text-label-sm mt-1">Programs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">rate_review</span>
+<span class="font-label-sm text-label-sm mt-1">Reviews</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

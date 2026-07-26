@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coach Teams</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#e5e2e1",
+                      "surface": "#131313",
+                      "inverse-primary": "#506600",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "background": "#131313",
+                      "on-surface": "#e5e2e1",
+                      "on-error": "#690005",
+                      "surface-container-high": "#2a2a2a",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "on-primary-fixed": "#161e00",
+                      "on-primary-container": "#556d00",
+                      "tertiary": "#ffffff",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-secondary": "#313030",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "surface-container": "#201f1f",
+                      "secondary-container": "#474746",
+                      "primary-fixed-dim": "#abd600",
+                      "surface-dim": "#131313",
+                      "inverse-on-surface": "#313030",
+                      "on-tertiary-container": "#656464",
+                      "surface-container-low": "#1c1b1b",
+                      "on-surface-variant": "#c4c9ac",
+                      "outline-variant": "#444933",
+                      "secondary": "#c8c6c5",
+                      "on-primary": "#283500",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "on-background": "#e5e2e1",
+                      "surface-bright": "#3a3939",
+                      "on-secondary-container": "#b7b4b4",
+                      "surface-variant": "#353534",
+                      "primary-fixed": "#c3f400",
+                      "tertiary-container": "#e4e2e1",
+                      "on-secondary-fixed-variant": "#474746",
+                      "outline": "#8e9379",
+                      "on-error-container": "#ffdad6",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-tint": "#abd600",
+                      "primary-container": "#c3f400",
+                      "on-tertiary": "#303030",
+                      "surface-container-highest": "#353534",
+                      "tertiary-fixed": "#e4e2e1",
+                      "primary": "#ffffff",
+                      "error-container": "#93000a",
+                      "error": "#ffb4ab"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "gutter": "16px",
+                      "touch-target-min": "48px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "display-lg": [
+                              "Archivo Narrow"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Archivo Narrow"
+                      ],
+                      "headline-md": [
+                              "Archivo Narrow"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+        }
+        .card-layer {
+            background-color: #171717;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .chip {
+            background-color: #262626;
+            color: #ffffff;
+        }
+        .chip.active {
+            background-color: #CCFF00;
+            color: #000000;
+        }
+        .text-electric-lime {
+            color: #CCFF00;
+        }
+        .bg-electric-lime {
+            background-color: #CCFF00;
+        }
+        .accent-border {
+            border-left: 4px solid #CCFF00;
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md min-h-screen pb-24 md:pb-0 flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 sticky z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min shadow-sm">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A close up, high contrast portrait of a professional soccer coach looking determined, wearing a dark athletic jacket, shot against a stark black background with subtle rim lighting. The lighting emphasizes a serious, high-performance coaching environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8K9XTXQ6PhYAB7w6yf_tbXqNCnE5jn1c6eCfY6GDLxBXsuWQtDnKNYMEuc5uqiXusaTKF6409RAp1mYPtaP0nXxk7URhoCur4CPRs5KQmDD7ueDsZdPoaHwBf8gRbKm_gJGJJgD2cIWQmE4Hlt-pGSau6a29qGeK_HIt7TDV1OWnIY3ef_fomKNqX_nZijAJA00srxrf1pw80udZSU3gqzVG-G4FGyIOLeg1V8hb5X6y1w-H42yRDuZaSJPn7tZmZNF5LhzaDAW0"/>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">PROJECT NAME</span>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-variant transition-colors rounded-full p-2 active:scale-95 duration-100">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop pt-8 pb-32">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+<div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-primary mb-2">Team Management</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Overview of all active squads and training groups.</p>
+</div>
+<button class="bg-electric-lime text-black font-label-sm text-label-sm uppercase px-6 h-touch-target-min rounded flex items-center gap-2 hover:bg-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-black" style="font-variation-settings: 'FILL' 1;">add</span>
+                New Team
+            </button>
+</div>
+<!-- Search & Filters -->
+<div class="flex flex-col md:flex-row gap-4 mb-8">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-[#0A0A0A] border border-outline-variant rounded h-touch-target-min pl-12 pr-4 text-primary focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] transition-colors outline-none font-body-md text-body-md" placeholder="Search teams, age groups..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
+<button class="chip active font-label-sm text-label-sm uppercase px-4 h-10 rounded-full flex items-center whitespace-nowrap">All Teams</button>
+<button class="chip font-label-sm text-label-sm uppercase px-4 h-10 rounded-full flex items-center whitespace-nowrap border border-outline-variant">Active</button>
+<button class="chip font-label-sm text-label-sm uppercase px-4 h-10 rounded-full flex items-center whitespace-nowrap border border-outline-variant">Archived</button>
+<button class="chip font-label-sm text-label-sm uppercase px-4 h-10 rounded-full flex items-center whitespace-nowrap border border-outline-variant">U18</button>
+<button class="chip font-label-sm text-label-sm uppercase px-4 h-10 rounded-full flex items-center whitespace-nowrap border border-outline-variant">Senior</button>
+</div>
+</div>
+<!-- Team Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="card-layer rounded-lg p-6 accent-border flex flex-col hover:bg-surface-variant transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-1">U18 Elite Squad</h2>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant bg-[#0A0A0A] px-2 py-1 rounded border border-outline-variant">U15-U18</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Players</p>
+<p class="font-body-lg text-body-lg text-primary font-semibold">24</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Completion</p>
+<p class="font-body-lg text-body-lg text-electric-lime font-semibold">92%</p>
+</div>
+<div class="col-span-2 bg-[#0A0A0A] border border-error/20 p-3 rounded flex items-center gap-3">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="font-label-sm text-label-sm text-error uppercase">Health Alerts</p>
+<p class="font-body-md text-body-md text-primary">2 Players requiring attention</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="card-layer rounded-lg p-6 flex flex-col hover:bg-surface-variant transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-1">Senior First Team</h2>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant bg-[#0A0A0A] px-2 py-1 rounded border border-outline-variant">Senior</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Players</p>
+<p class="font-body-lg text-body-lg text-primary font-semibold">30</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Completion</p>
+<p class="font-body-lg text-body-lg text-electric-lime font-semibold">88%</p>
+</div>
+<div class="col-span-2 bg-[#0A0A0A] border border-outline-variant p-3 rounded flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">check_circle</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Status</p>
+<p class="font-body-md text-body-md text-primary">All clear</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="card-layer rounded-lg p-6 flex flex-col hover:bg-surface-variant transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-1">U15 Development</h2>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant bg-[#0A0A0A] px-2 py-1 rounded border border-outline-variant">U15-U18</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Players</p>
+<p class="font-body-lg text-body-lg text-primary font-semibold">18</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Completion</p>
+<p class="font-body-lg text-body-lg text-primary font-semibold">75%</p>
+</div>
+<div class="col-span-2 bg-[#0A0A0A] border border-error/20 p-3 rounded flex items-center gap-3">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="font-label-sm text-label-sm text-error uppercase">Health Alerts</p>
+<p class="font-body-md text-body-md text-primary">1 Player requiring attention</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 (Archived) -->
+<div class="card-layer rounded-lg p-6 flex flex-col hover:bg-surface-variant transition-colors cursor-pointer group opacity-60">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-1">2023 Summer Camp</h2>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant bg-[#0A0A0A] px-2 py-1 rounded border border-outline-variant">Archived</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Players</p>
+<p class="font-body-lg text-body-lg text-primary font-semibold">45</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Completion</p>
+<p class="font-body-lg text-body-lg text-primary font-semibold">--</p>
+</div>
+<div class="col-span-2 bg-[#0A0A0A] border border-outline-variant p-3 rounded flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">archive</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Status</p>
+<p class="font-body-md text-body-md text-primary">Inactive</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden bg-surface-container dark:bg-surface-container border-t border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe rtl:flex-row-reverse">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-sm text-label-sm">Teams</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">fitness_center</span>
+<span class="font-label-sm text-label-sm">Programs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">rate_review</span>
+<span class="font-label-sm text-label-sm">Reviews</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+</body></html>

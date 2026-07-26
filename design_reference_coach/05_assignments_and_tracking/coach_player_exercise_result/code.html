@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exercise Result - Coach View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#131313",
+                      "surface-container-high": "#2a2a2a",
+                      "on-error-container": "#ffdad6",
+                      "inverse-on-surface": "#313030",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "on-tertiary-container": "#656464",
+                      "surface-container-low": "#1c1b1b",
+                      "on-secondary-fixed-variant": "#474746",
+                      "primary-container": "#c3f400",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "surface": "#131313",
+                      "on-primary": "#283500",
+                      "background": "#131313",
+                      "secondary": "#c8c6c5",
+                      "error": "#ffb4ab",
+                      "outline": "#8e9379",
+                      "on-surface-variant": "#c4c9ac",
+                      "surface-container-highest": "#353534",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "surface-variant": "#353534",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-container": "#201f1f",
+                      "primary-fixed": "#c3f400",
+                      "on-error": "#690005",
+                      "on-background": "#e5e2e1",
+                      "tertiary": "#ffffff",
+                      "on-secondary": "#313030",
+                      "error-container": "#93000a",
+                      "on-surface": "#e5e2e1",
+                      "surface-tint": "#abd600",
+                      "secondary-fixed": "#e5e2e1",
+                      "on-primary-fixed": "#161e00",
+                      "inverse-surface": "#e5e2e1",
+                      "on-secondary-container": "#b7b4b4",
+                      "surface-bright": "#3a3939",
+                      "secondary-container": "#474746",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "on-primary-container": "#556d00",
+                      "outline-variant": "#444933",
+                      "on-tertiary": "#303030",
+                      "tertiary-container": "#e4e2e1",
+                      "primary": "#ffffff",
+                      "primary-fixed-dim": "#abd600",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "inverse-primary": "#506600",
+                      "tertiary-fixed": "#e4e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "container-max": "1440px",
+                      "gutter": "16px",
+                      "touch-target-min": "48px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Archivo Narrow"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Archivo Narrow"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Archivo Narrow"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- App Bar (TopNavBar - Task Focused, Back Action implies temporary departure) -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min w-full sticky top-0 z-50">
+<button aria-label="Go back" class="flex items-center text-primary active:scale-95 duration-100 h-touch-target-min w-touch-target-min justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary flex-1 text-center">EXERCISE RESULT</div>
+<div class="w-touch-target-min"></div> <!-- Spacer for balance -->
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<div class="max-w-container-max mx-auto p-margin-mobile md:p-margin-desktop space-y-gutter">
+<!-- Context Header -->
+<div class="bg-surface-container-low p-gutter rounded-lg border border-outline-variant/30 flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
+<div class="flex items-center gap-4">
+<img class="w-16 h-16 rounded-full object-cover border-2 border-primary-container" data-alt="Close up profile picture of a young male football player wearing a dark, high-performance training kit in a stadium environment. Harsh sideline lighting illuminating his focused expression against a dark background, establishing a serious athletic tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu99Zs96a6xHEOKf9qPJw_K7KAAUWXSc1p4drE62GI6DynsSBteRqj3qoiqCa_85Qa50q2U-2HaPYNDc-u5u4KgEnxXg5nW78st7Cn3wyTOg8vI-7ehLx5ls0t8T9CYfr_cA4ZHUSAzY2Ex6WfJLAV0S0vfLd594TK73-v4D8dPy3REo_YBlXGYykONb2smoZwezAuXRQdwX_Bdht94IfPKAC00pFDUouThlnxeAtIqeUArCOyGNCtmcjRKSeiAf_zqkPmMNbA7oU"/>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">Marcus Thorne</h1>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full font-label-sm text-label-sm uppercase text-secondary">Agility Drill</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Submitted: Today, 14:20</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-primary-container/20 text-primary-container px-3 py-1 rounded-full font-label-sm text-label-sm border border-primary-container/30 uppercase tracking-widest">Awaiting Review</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Video & Metrics -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Media Placeholder -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/50 relative aspect-video group">
+<img class="w-full h-full object-cover opacity-80" data-alt="High contrast wide shot of a football player performing an agility drill on a dark, artificially lit pitch. Desaturated green grass with vibrant white tactical lines overlaying the field to show movement patterns. Electric lime accents highlighting the player's boots and key pivot points. Technical, data-heavy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHl76JIOpBKrmDsZUJ4-ZW6e5KDw6NuM534HgoiVFxTGP97e0jYuSRDK8k12uChYpoSEyLzvtLbwxRys_o2k7Cs5mvMpK8SzahuL9Sb9az6yrvJ18OMNcSJd5YbsAY7kmDbXvRDhH8uMqHYZNWcttZ83DH9v2lh30kFcNiHuqzfhsNNrXSV_6wwPVa2uphNuOSrh6Q9FwCx6SWg9HUAQEK4z53lwNEUA9f85oh6UGuyzXobs6wwOahOxXunOHOInLERtoWZtY9Imo"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40">
+<button class="bg-primary-container text-on-primary-container rounded-full w-16 h-16 flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-white/70 font-label-sm">
+<span>00:00 / 00:45</span>
+<span>Cam 1 (Sideline)</span>
+</div>
+</div>
+<!-- Metrics Bento -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-unit">
+<div class="bg-surface-container p-unit rounded-lg border border-outline-variant/30 flex flex-col justify-between">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase">Movement Acc.</span>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary">95</span>
+<span class="text-on-surface-variant text-sm">%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 mt-2 rounded-full overflow-hidden"><div class="bg-primary-container h-full w-[95%]"></div></div>
+</div>
+<div class="bg-surface-container p-unit rounded-lg border border-outline-variant/30 flex flex-col justify-between">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase">Range of Motion</span>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary">88</span>
+<span class="text-on-surface-variant text-sm">%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 mt-2 rounded-full overflow-hidden"><div class="bg-primary-container h-full w-[88%]"></div></div>
+</div>
+<div class="bg-surface-container p-unit rounded-lg border border-outline-variant/30 flex flex-col justify-between">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase">Balance</span>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary">90</span>
+<span class="text-on-surface-variant text-sm">%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 mt-2 rounded-full overflow-hidden"><div class="bg-primary-container h-full w-[90%]"></div></div>
+</div>
+<div class="bg-surface-container p-unit rounded-lg border border-outline-variant/30 flex flex-col justify-between">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase">Timing</span>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary">94</span>
+<span class="text-on-surface-variant text-sm">%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 mt-2 rounded-full overflow-hidden"><div class="bg-primary-container h-full w-[94%]"></div></div>
+</div>
+</div>
+</div>
+<!-- Right Column: Analysis & Scoring -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Primary Score Card -->
+<div class="bg-[#171717] p-gutter rounded-xl border border-outline-variant/50 flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(45deg, #CCFF00 0, #CCFF00 1px, transparent 1px, transparent 10px);"></div>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-widest z-10">Technique Score</span>
+<div class="flex items-end justify-center mt-2 z-10">
+<span class="font-display-lg text-display-lg md:font-display-lg-mobile md:text-display-lg-mobile text-primary-container leading-none">92</span>
+<span class="text-on-surface-variant text-xl mb-1 ml-1">/100</span>
+</div>
+<span class="mt-2 bg-surface-container-high px-3 py-1 rounded-full font-label-sm text-label-sm text-primary z-10 border border-outline-variant/50">PASS STATUS ACHIEVED</span>
+</div>
+<!-- XP Breakdown -->
+<div class="bg-surface-container p-gutter rounded-xl border border-outline-variant/30">
+<h3 class="font-headline-md text-headline-md mb-4 text-sm uppercase tracking-wide text-on-surface-variant">Points Awarded</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center pb-2 border-b border-surface-container-high">
+<span class="text-on-surface font-body-md text-body-md">Performance</span>
+<span class="font-label-sm text-label-sm text-primary-container">+50</span>
+</div>
+<div class="flex justify-between items-center pb-2 border-b border-surface-container-high">
+<span class="text-on-surface font-body-md text-body-md">Communication</span>
+<span class="font-label-sm text-label-sm text-primary-container">+20</span>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="text-primary font-bold">Total XP</span>
+<span class="font-label-sm text-label-sm text-primary-container bg-primary-container/10 px-2 py-1 rounded">+150 XP</span>
+</div>
+</div>
+</div>
+<!-- AI Analysis -->
+<div class="bg-surface-container p-gutter rounded-xl border border-outline-variant/30 space-y-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-sm uppercase tracking-wide text-error mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span> Detected Mistakes
+                            </h3>
+<p class="text-on-surface bg-surface-container-low p-2 rounded border-l-2 border-error text-sm">
+                                "Crossing feet during lateral shuffle."
+                            </p>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-sm uppercase tracking-wide text-primary-container mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="lightbulb">lightbulb</span> Suggestions
+                            </h3>
+<p class="text-on-surface bg-surface-container-low p-2 rounded border-l-2 border-primary-container text-sm">
+                                "Keep center of gravity lower through the transition."
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Coach Feedback Section -->
+<div class="bg-surface-container p-gutter rounded-xl border border-outline-variant/50 mt-gutter">
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">Coach Evaluation</h3>
+<div class="space-y-4">
+<!-- Quick Reactions -->
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2 block">Quick Reaction</span>
+<div class="flex gap-2">
+<button class="w-12 h-12 rounded-full bg-surface-container-high hover:bg-surface-variant flex items-center justify-center border border-outline-variant/30 transition-colors">🔥</button>
+<button class="w-12 h-12 rounded-full bg-primary-container/20 border-primary-container flex items-center justify-center border transition-colors">👏</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-high hover:bg-surface-variant flex items-center justify-center border border-outline-variant/30 transition-colors">💪</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-high hover:bg-surface-variant flex items-center justify-center border border-outline-variant/30 transition-colors">🎯</button>
+</div>
+</div>
+<!-- Comment Input -->
+<div class="relative">
+<textarea class="w-full bg-[#0A0A0A] border border-outline-variant rounded-lg p-3 text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all resize-none min-h-[100px]" placeholder="Add technical feedback..."></textarea>
+<button aria-label="Record Voice Comment" class="absolute bottom-3 right-3 text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Action Footer -->
+<div class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-outline-variant p-4 z-40">
+<div class="max-w-container-max mx-auto flex gap-4 justify-end">
+<button class="h-touch-target-min px-6 rounded-lg font-label-sm text-label-sm uppercase text-primary border border-outline-variant hover:bg-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span> Request Retry
+            </button>
+<button class="h-touch-target-min px-8 rounded-lg font-label-sm text-label-sm uppercase bg-primary-container text-on-primary-container hover:bg-primary-fixed-dim transition-colors shadow-[0_0_15px_rgba(204,255,0,0.1)] flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span> Approve
+            </button>
+</div>
+</div>
+</body></html>

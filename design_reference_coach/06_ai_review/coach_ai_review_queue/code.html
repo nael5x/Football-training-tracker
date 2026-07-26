@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review Queue - PROJECT NAME</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#313030",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-tertiary-container": "#656464",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#474746",
+                        "primary-container": "#c3f400",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface": "#131313",
+                        "on-primary": "#283500",
+                        "background": "#131313",
+                        "secondary": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "outline": "#8e9379",
+                        "on-surface-variant": "#c4c9ac",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#353534",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container": "#201f1f",
+                        "primary-fixed": "#c3f400",
+                        "on-error": "#690005",
+                        "on-background": "#e5e2e1",
+                        "tertiary": "#ffffff",
+                        "on-secondary": "#313030",
+                        "error-container": "#93000a",
+                        "on-surface": "#e5e2e1",
+                        "surface-tint": "#abd600",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-primary-fixed": "#161e00",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#b7b4b4",
+                        "surface-bright": "#3a3939",
+                        "secondary-container": "#474746",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary-container": "#556d00",
+                        "outline-variant": "#444933",
+                        "on-tertiary": "#303030",
+                        "tertiary-container": "#e4e2e1",
+                        "primary": "#ffffff",
+                        "primary-fixed-dim": "#abd600",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "inverse-primary": "#506600",
+                        "tertiary-fixed": "#e4e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "touch-target-min": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 bg-surface-container dark:bg-surface-container border-b border-outline-variant flat no shadows flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min w-full sticky z-50 rtl:flex-row-reverse">
+<div class="flex items-center gap-unit">
+<span class="material-symbols-outlined text-primary dark:text-primary active:scale-95 duration-100 cursor-pointer" data-icon="menu">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">PROJECT NAME</span>
+</div>
+<div class="flex items-center gap-unit">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors rounded-full p-2 active:scale-95 duration-100 cursor-pointer" data-icon="search">search</span>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 cursor-pointer border border-outline-variant active:scale-95 duration-100">
+<img alt="Coach Profile Summary" class="object-cover w-full h-full" data-alt="A striking portrait of an elite football coach with intense focus, set against a dark, minimalist tactical briefing room. Lighting is high-key and soft white, highlighting the facial features while deep blacks define the background. A vivid electric lime accent light subtly contours the edge of the face, capturing the high-performance minimalism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmuNijaGGF6pxsLWpAmnGXy7rPK_kOi-fpaXC6ixtfN8_cs8fMaVqX2qzp_KxTzD-bPGQpdJ6f5wqBXuj6-pI9CH6L5fRd62yFw3n7dnLokre8aOxuw2EFRx2Pi3AXG_x8gUN-YyDhLyfxLZGIhcVLW8ux5wN08jpl2OFWrMAsaB9ZR24FaUQ4muYEK_uGzP48VVuCMvKhMy5XHkxkA4HNcm2obGecXBF-CjBeUZdyytwp_TOYbxofUhq3-lMefa7Zk3IRsH1ErNs"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12 mb-20 md:mb-0 pb-safe">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Review Queue</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Manual AI performance reviews required.</p>
+</div>
+<!-- Summary Stats Bento -->
+<div class="grid grid-cols-2 gap-4 bg-surface-container-high rounded-xl p-4 border border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Pending</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-primary">12</span>
+</div>
+</div>
+<div class="flex flex-col border-l border-outline-variant/50 pl-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Urgent</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-error">3</span>
+<span class="material-symbols-outlined text-error text-[16px]" data-icon="warning" data-weight="fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Controls Toolbar -->
+<div class="flex flex-col md:flex-row gap-4 mb-8">
+<div class="relative flex-grow md:max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-dim border border-outline-variant rounded-lg pl-10 pr-4 py-3 h-touch-target-min text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors font-body-md" placeholder="Search player or exercise..." type="text"/>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
+<select class="bg-surface-dim border border-outline-variant rounded-lg px-4 h-touch-target-min text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors font-body-md appearance-none min-w-[120px]">
+<option>All Teams</option>
+<option>U18 Academy</option>
+<option>First Team</option>
+</select>
+<select class="bg-surface-dim border border-outline-variant rounded-lg px-4 h-touch-target-min text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors font-body-md appearance-none min-w-[120px]">
+<option>All Exercises</option>
+<option>Finishing</option>
+<option>Passing</option>
+</select>
+<select class="bg-surface-dim border border-outline-variant rounded-lg px-4 h-touch-target-min text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors font-body-md appearance-none min-w-[120px]">
+<option>Any Priority</option>
+<option>High Priority</option>
+<option>Medium Priority</option>
+</select>
+</div>
+</div>
+<!-- Review List (Tactical List) -->
+<div class="flex flex-col gap-2">
+<!-- Item 1 (Urgent) -->
+<div class="bg-surface-container hover:bg-surface-container-high transition-colors border border-outline-variant/30 rounded-lg p-4 flex flex-col lg:flex-row lg:items-center gap-4 group">
+<!-- Status/Priority -->
+<div class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-error-container/20 border border-error/30 text-error">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+<!-- Core Info -->
+<div class="flex-grow grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<div class="font-headline-md text-headline-md text-primary mb-1">J. Silva</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]" data-icon="sports_soccer">sports_soccer</span>
+                            Finishing Drill
+                            <span class="text-outline-variant">•</span>
+                            10m ago
+                        </div>
+</div>
+<!-- AI Assessment -->
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Temp Score:</div>
+<div class="font-label-sm text-label-sm bg-surface-variant text-on-surface px-2 py-0.5 rounded font-bold">75</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Confidence:</div>
+<div class="font-label-sm text-label-sm text-error font-bold">62%</div>
+</div>
+</div>
+<!-- Reason -->
+<div class="flex flex-col justify-center border-l-0 md:border-l border-outline-variant/30 md:pl-4">
+<div class="font-label-sm text-label-sm text-error flex items-start gap-1">
+<span class="material-symbols-outlined text-[14px] mt-0.5" data-icon="info">info</span>
+<span>Low AI confidence - Body partially blocked</span>
+</div>
+</div>
+</div>
+<!-- Action -->
+<div class="flex-shrink-0 mt-4 lg:mt-0 flex justify-end">
+<button class="bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase h-touch-target-min px-6 rounded-lg hover:bg-primary-fixed-dim transition-colors active:scale-95 duration-100 flex items-center gap-2">
+                        Review Now
+                        <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Item 2 (Medium) -->
+<div class="bg-surface-container hover:bg-surface-container-high transition-colors border border-outline-variant/30 rounded-lg p-4 flex flex-col lg:flex-row lg:items-center gap-4 group">
+<div class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-surface-variant text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div class="flex-grow grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<div class="font-headline-md text-headline-md text-primary mb-1">M. Torres</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]" data-icon="directions_run">directions_run</span>
+                            Agility Course
+                            <span class="text-outline-variant">•</span>
+                            45m ago
+                        </div>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Temp Score:</div>
+<div class="font-label-sm text-label-sm bg-surface-variant text-on-surface px-2 py-0.5 rounded font-bold">88</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Confidence:</div>
+<div class="font-label-sm text-label-sm text-outline font-bold">78%</div>
+</div>
+</div>
+<div class="flex flex-col justify-center border-l-0 md:border-l border-outline-variant/30 md:pl-4">
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-start gap-1">
+<span class="material-symbols-outlined text-[14px] mt-0.5" data-icon="info">info</span>
+<span>Unusual acceleration curve detected</span>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 mt-4 lg:mt-0 flex justify-end">
+<button class="border border-primary-container text-primary-container font-label-sm text-label-sm uppercase h-touch-target-min px-6 rounded-lg hover:bg-primary-container/10 transition-colors active:scale-95 duration-100 flex items-center gap-2">
+                        Review Now
+                    </button>
+</div>
+</div>
+<!-- Item 3 (Low) -->
+<div class="bg-surface-container hover:bg-surface-container-high transition-colors border border-outline-variant/30 rounded-lg p-4 flex flex-col lg:flex-row lg:items-center gap-4 group opacity-80 hover:opacity-100">
+<div class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-surface-dim border border-outline-variant/50 text-outline-variant">
+<span class="material-symbols-outlined" data-icon="pending">pending</span>
+</div>
+<div class="flex-grow grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<div class="font-headline-md text-headline-md text-primary mb-1">L. Kante</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]" data-icon="sports_soccer">sports_soccer</span>
+                            Passing Drill
+                            <span class="text-outline-variant">•</span>
+                            2h ago
+                        </div>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-1">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Temp Score:</div>
+<div class="font-label-sm text-label-sm bg-surface-variant text-on-surface px-2 py-0.5 rounded font-bold">92</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Confidence:</div>
+<div class="font-label-sm text-label-sm text-outline font-bold">85%</div>
+</div>
+</div>
+<div class="flex flex-col justify-center border-l-0 md:border-l border-outline-variant/30 md:pl-4">
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-start gap-1">
+<span class="material-symbols-outlined text-[14px] mt-0.5" data-icon="info">info</span>
+<span>Routine random sample check</span>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 mt-4 lg:mt-0 flex justify-end">
+<button class="border border-outline-variant text-on-surface-variant font-label-sm text-label-sm uppercase h-touch-target-min px-6 rounded-lg hover:bg-surface-variant hover:text-primary transition-colors active:scale-95 duration-100 flex items-center gap-2">
+                        Review Now
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Hidden on md and up, only shown on mobile if it was a destination, but since this is a sub-view/queue, we suppress it based on the logic, however, the prompt implies a top level dashboard feature, so I'll include it but styled appropriately for the system) -->
+<nav class="bg-surface-container dark:bg-surface-container border-t border-outline-variant flat no shadows fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-2 pb-safe rtl:flex-row-reverse md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 cursor-pointer w-full h-full">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 cursor-pointer w-full h-full">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-sm text-label-sm mt-1">Teams</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 cursor-pointer w-full h-full">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="font-label-sm text-label-sm mt-1">Programs</span>
+</div>
+<!-- Active Tab -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:text-primary transition-all active:scale-90 duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="rate_review" data-weight="fill" style="font-variation-settings: 'FILL' 1;">rate_review</span>
+<span class="font-label-sm text-label-sm mt-1">Reviews</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-200 cursor-pointer w-full h-full">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</div>
+</nav>
+<style>
+        /* Utility to hide scrollbar but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

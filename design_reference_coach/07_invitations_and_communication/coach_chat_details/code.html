@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coach Chat Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#131313",
+                      "surface-container-high": "#2a2a2a",
+                      "on-error-container": "#ffdad6",
+                      "inverse-on-surface": "#313030",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "on-tertiary-container": "#656464",
+                      "surface-container-low": "#1c1b1b",
+                      "on-secondary-fixed-variant": "#474746",
+                      "primary-container": "#c3f400",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "surface": "#131313",
+                      "on-primary": "#283500",
+                      "background": "#131313",
+                      "secondary": "#c8c6c5",
+                      "error": "#ffb4ab",
+                      "outline": "#8e9379",
+                      "on-surface-variant": "#c4c9ac",
+                      "surface-container-highest": "#353534",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "surface-variant": "#353534",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-container": "#201f1f",
+                      "primary-fixed": "#c3f400",
+                      "on-error": "#690005",
+                      "on-background": "#e5e2e1",
+                      "tertiary": "#ffffff",
+                      "on-secondary": "#313030",
+                      "error-container": "#93000a",
+                      "on-surface": "#e5e2e1",
+                      "surface-tint": "#abd600",
+                      "secondary-fixed": "#e5e2e1",
+                      "on-primary-fixed": "#161e00",
+                      "inverse-surface": "#e5e2e1",
+                      "on-secondary-container": "#b7b4b4",
+                      "surface-bright": "#3a3939",
+                      "secondary-container": "#474746",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "on-primary-container": "#556d00",
+                      "outline-variant": "#444933",
+                      "on-tertiary": "#303030",
+                      "tertiary-container": "#e4e2e1",
+                      "primary": "#ffffff",
+                      "primary-fixed-dim": "#abd600",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "inverse-primary": "#506600",
+                      "tertiary-fixed": "#e4e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "container-max": "1440px",
+                      "gutter": "16px",
+                      "touch-target-min": "48px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Archivo Narrow"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Archivo Narrow"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Archivo Narrow"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrollbar for Chat */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #353534; /* surface-variant */
+            border-radius: 9999px;
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background h-screen flex flex-col font-body-md antialiased overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 bg-surface-container dark:bg-surface-container border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-touch-target-min w-full sticky z-50 rtl:flex-row-reverse">
+<div class="flex items-center gap-4">
+<button aria-label="Go back" class="w-touch-target-min h-touch-target-min flex items-center justify-center text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors rounded-full active:scale-95 duration-100 group">
+<span class="material-symbols-outlined text-2xl group-hover:-translate-x-1 transition-transform" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex items-center gap-3">
+<img alt="Player Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A detailed headshot of a young professional football player looking determined. Dark cinematic lighting, intense focus. Wearing a dark performance training top. The background is a blurred stadium interior. High contrast, sharp focus on the face." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4TKf9q72t6GZCLVv9lqlRtcNVm_CZhe1gq-58soMLwx-xFF2f7MTdkZvIlNv5GIjOyC6xZHCQVZEhgGKL5ItZApMjsClPbjjilX2Fs_nk2TviO6EzVCNTpZl9dsJmjVm5AdFVmNwC3Y4F0kKyCrs6pK6x3JnkAa6cmLd6GxuFPrLqeypZxFRC4hBP4CUG96UGO_jQI4Jed-Tr2hCHxu7F9xTXAkZQ-xvFRlUDRD9ukU-TBIC7bGoTdODwjk8ucOYkT2unKb52TCk"/>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary font-bold leading-tight">Marcus Rashford</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant uppercase tracking-wider">U23 Squad • Forward</span>
+</div>
+</div>
+</div>
+<div class="flex items-center">
+<button aria-label="Search conversation" class="w-touch-target-min h-touch-target-min flex items-center justify-center text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button aria-label="More options" class="w-touch-target-min h-touch-target-min flex items-center justify-center text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors rounded-full active:scale-95 duration-100 md:hidden">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat Area -->
+<main class="flex-1 overflow-y-auto p-4 md:p-8 flex flex-col gap-6 w-full max-w-container-max mx-auto relative bg-background pb-32">
+<!-- Date Divider -->
+<div class="flex items-center justify-center w-full my-2">
+<div class="bg-surface-container px-3 py-1 rounded-full border border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant">TODAY</span>
+</div>
+</div>
+<!-- System Alert Card (Health Alert) -->
+<div class="w-full max-w-2xl mx-auto mb-2">
+<div class="bg-surface-container-high border border-error/30 rounded-lg p-4 flex gap-4 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-error fill" data-icon="warning">warning</span>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wider">Health &amp; Load Alert</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">09:15</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">System flagged an elevated acute:chronic workload ratio (1.6) for Marcus based on yesterday's match data. Suggested action: Modify today's training to recovery intensity.</p>
+<div class="mt-2 flex gap-2">
+<button class="px-4 py-2 bg-surface-variant hover:bg-surface-bright text-on-surface text-sm font-medium rounded transition-colors border border-outline-variant">View Load Data</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Coach Message (Sent) -->
+<div class="flex flex-col items-end gap-1 w-full max-w-3xl ml-auto">
+<div class="flex items-end gap-2">
+<div class="bg-surface-container-highest border border-outline-variant text-on-surface rounded-2xl rounded-br-sm px-4 py-3 max-w-[85%] shadow-sm">
+<p class="font-body-md text-body-md">Morning Marcus. Saw the system alert regarding your load from yesterday. How are the legs feeling today? We might need to adjust your session.</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant px-1">
+<span class="font-label-sm text-label-sm">09:30</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="done_all">done_all</span>
+</div>
+</div>
+<!-- Player Message (Received) -->
+<div class="flex flex-col items-start gap-1 w-full max-w-3xl mr-auto mt-2">
+<div class="flex items-end gap-2">
+<img alt="Player Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant flex-shrink-0 mb-1" data-alt="A detailed headshot of a young professional football player looking determined. Dark cinematic lighting, intense focus. Wearing a dark performance training top. The background is a blurred stadium interior. High contrast, sharp focus on the face." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3yEheFUahFhXOU7cDtKPrqSqti_coUM5pZ44bxknb3cDOUU5JHQAEZsIWeNF03T4i14HgSeGFbNI2re89GKB1_X-AHRymsAnKBVTmvZAP-Y54wyHNGPSWBVYiZ-Op7irwFdePSQH6wvVYl-y0xhWlcJkuTZ7SE4rPsO4kiJOjzpvfwUTUUKwyseihcMNJeBBzD1ly262tSvakIfegpHM6B3m_IA-ewTdp2oXjg2Nu6yFEfM36f82R2OdcdlXNzARGt76k0woDT20"/>
+<div class="bg-surface-container-low border border-outline-variant/50 text-on-surface rounded-2xl rounded-bl-sm px-4 py-3 max-w-[85%]">
+<p class="font-body-md text-body-md">Morning Coach. Honestly, a bit heavy today. Left hamstring is slightly tight but nothing sharp. Just general fatigue I think.</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant px-1 ml-10">
+<span class="font-label-sm text-label-sm">09:42</span>
+</div>
+</div>
+<!-- Coach Message (Sent) with Attachment Placeholder -->
+<div class="flex flex-col items-end gap-1 w-full max-w-3xl ml-auto mt-2">
+<div class="flex items-end gap-2">
+<div class="bg-surface-container-highest border border-outline-variant text-on-surface rounded-2xl rounded-br-sm p-2 max-w-[85%] shadow-sm flex flex-col gap-2">
+<div class="bg-surface-dim rounded-lg p-3 flex items-center gap-3 border border-outline-variant/30">
+<div class="w-10 h-10 rounded bg-primary-container/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="description">description</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-medium text-on-surface truncate">Recovery_Protocol_A.pdf</p>
+<p class="text-xs text-on-surface-variant">1.2 MB • PDF Document</p>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-variant text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+</button>
+</div>
+<p class="font-body-md text-body-md px-2 pb-1">Okay, let's play it safe. I'm moving you to Protocol A for today. Have a look at the attached doc. We'll stick to pool work and light stretching.</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant px-1">
+<span class="font-label-sm text-label-sm">09:45</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="done_all">done_all</span>
+</div>
+</div>
+<!-- Player Message (Received) - Embedded Exercise Result -->
+<div class="flex flex-col items-start gap-1 w-full max-w-3xl mr-auto mt-4">
+<div class="flex items-end gap-2 w-full">
+<img alt="Player Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant flex-shrink-0 mb-1" data-alt="A detailed headshot of a young professional football player looking determined. Dark cinematic lighting, intense focus. Wearing a dark performance training top. The background is a blurred stadium interior. High contrast, sharp focus on the face." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALQubIjYObZ0pjCp-UVSanpg6Qhm8Y1z1ehq1D0Tce_ph9tR6jIaAto16paq4f30UwwjqLESmxZ6yO2B1ZIVMsJ2I11mS8_5rLMVSsFHuihb5yyE_cJES3vZD-ulnKqKn6ez2QnhRHTv-rZDe3Dz1doKx6xb2CbwLKiBSAqJJSklX-SyuvyGEJ63g88ML4yexb3svC8QwNHFG9YSTjuRK-guYYAWYaPIcM6S5-S8A5pKtxOzq7l84utAyrspijMzH46giQXnC96BM"/>
+<div class="bg-surface-container-low border border-outline-variant/50 text-on-surface rounded-2xl rounded-bl-sm p-1 max-w-[85%] w-full sm:w-auto">
+<!-- Embedded Card -->
+<div class="bg-surface-dim rounded-xl border border-outline-variant/50 overflow-hidden w-full sm:w-[320px]">
+<div class="px-4 py-3 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-[18px]" data-icon="pool">pool</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface">Session Completed</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">11:30</span>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<h4 class="font-display-lg text-lg leading-tight">Recovery Pool A</h4>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container p-2 rounded flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">Duration</span>
+<span class="font-body-md font-semibold text-primary">45 min</span>
+</div>
+<div class="bg-surface-container p-2 rounded flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">RPE</span>
+<span class="font-body-md font-semibold text-primary">3 / 10</span>
+</div>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md px-3 py-2">Done. Feeling a bit looser now.</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant px-1 ml-10">
+<span class="font-label-sm text-label-sm">11:35</span>
+</div>
+</div>
+</main>
+<!-- Input Area (Fixed Bottom) -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container dark:bg-surface-container border-t border-outline-variant px-4 py-3 sm:px-6 md:px-8 z-40 pb-safe">
+<div class="max-w-container-max mx-auto flex items-end gap-2">
+<button aria-label="Attach file" class="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-variant transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<div class="flex-1 bg-surface-dim border border-outline-variant rounded-2xl focus-within:border-primary-fixed transition-colors flex items-end min-h-[48px]">
+<textarea class="w-full bg-transparent text-on-surface border-none focus:ring-0 resize-none max-h-32 py-3 px-4 font-body-md placeholder:text-on-surface-variant/50" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'" placeholder="Type a message..." rows="1" style="min-height: 48px;"></textarea>
+<div class="flex items-center p-1">
+<button aria-label="Voice message" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+</div>
+</div>
+<button aria-label="Send message" class="w-12 h-12 flex-shrink-0 bg-primary-fixed hover:bg-primary-fixed-dim text-on-primary-fixed rounded-full flex items-center justify-center transition-colors active:scale-95 shadow-sm">
+<span class="material-symbols-outlined fill" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</body></html>
