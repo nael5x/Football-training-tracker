@@ -10,6 +10,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   final bool showBackButton;
   final VoidCallback? onBackPressed;
   final bool showLanguageSelector;
+  final Widget? action;
 
   const AppHeader({
     super.key,
@@ -18,6 +19,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
     this.showBackButton = true,
     this.onBackPressed,
     this.showLanguageSelector = false,
+    this.action,
   });
 
   @override
@@ -60,6 +62,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
+        ?action,
         if (showLanguageSelector)
           PopupMenuButton<String>(
             icon: const Icon(Icons.language, color: AppColors.voltGreen),

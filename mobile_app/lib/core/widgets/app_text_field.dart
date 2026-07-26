@@ -11,8 +11,10 @@ class AppTextField extends StatelessWidget {
   final FormFieldValidator<String>? validator;
   final TextInputType keyboardType;
   final bool obscureText;
+  final int maxLines;
   final Widget? leading;
   final Widget? trailing;
+  final TextDirection? textDirection;
 
   const AppTextField({
     super.key,
@@ -23,8 +25,10 @@ class AppTextField extends StatelessWidget {
     this.validator,
     this.keyboardType = TextInputType.text,
     this.obscureText = false,
+    this.maxLines = 1,
     this.leading,
     this.trailing,
+    this.textDirection,
   });
 
   @override
@@ -42,8 +46,10 @@ class AppTextField extends StatelessWidget {
           controller: controller,
           onChanged: onChanged,
           validator: validator,
+          textDirection: textDirection,
           keyboardType: keyboardType,
           obscureText: obscureText,
+          maxLines: maxLines,
           style: AppTypography.bodyMd(color: AppColors.onSurface),
           decoration: InputDecoration(
             hintText: hint,

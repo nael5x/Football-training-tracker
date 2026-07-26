@@ -5,6 +5,9 @@ import 'core/l10n/app_localizations.dart';
 import 'core/l10n/locale_provider.dart';
 import 'core/navigation/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'repositories/coach/mock_coach_notification_repository.dart';
+import 'repositories/coach/mock_coach_profile_repository.dart';
+import 'repositories/coach/mock_coach_team_repository.dart';
 import 'repositories/mock_auth_repository.dart';
 import 'repositories/mock_exercise_repository.dart';
 import 'repositories/mock_onboarding_repository.dart';
@@ -20,6 +23,11 @@ class FootballPlayerApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => MockAuthRepository()),
         ChangeNotifierProvider(create: (_) => MockOnboardingRepository()),
         ChangeNotifierProvider(create: (_) => MockExerciseRepository()),
+        ChangeNotifierProvider(create: (_) => MockCoachProfileRepository()),
+        ChangeNotifierProvider(create: (_) => MockCoachTeamRepository()),
+        ChangeNotifierProvider(
+          create: (_) => MockCoachNotificationRepository(),
+        ),
       ],
       child: Consumer<LocaleProvider>(
         builder: (context, localeProvider, child) {

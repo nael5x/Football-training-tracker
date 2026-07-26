@@ -17,4 +17,11 @@ class AppRoutes {
   static const String playerDashboard = '/dashboard';
   static const String playerExercises = '/exercises';
   static const String exerciseDetails = '/exercises/details';
+
+  // Phase 2A Coach Routes
+  static const String coachProfileSetup = '/coach/onboarding/profile';
+  static const String coachAffiliationSetup = '/coach/onboarding/affiliation';
+  static const String coachTeamSetup = '/coach/onboarding/team';
+  static const String coachDashboard = '/coach/dashboard';
+  static const String coachNotifications = '/coach/notifications';
 }

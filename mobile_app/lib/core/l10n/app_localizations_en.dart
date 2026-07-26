@@ -43,10 +43,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get english => 'English';
 
   @override
-  String get arabic => 'العربية (Arabic)';
+  String get arabic => 'ط§ظ„ط¹ط±ط¨ظٹط© (Arabic)';
 
   @override
-  String get turkish => 'Türkçe (Turkish)';
+  String get turkish => 'Tأ¼rkأ§e (Turkish)';
 
   @override
   String get continueButton => 'Continue';
@@ -242,7 +242,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Display your rank and XP score to scouts and players';
 
   @override
-  String get completeOnboarding => 'Complete Onboarding';
+  String get completeOnboarding => 'COMPLETE ONBOARDING';
 
   @override
   String get welcomeBack => 'Welcome back,';
@@ -338,4 +338,346 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navProfile => 'Profile';
+
+  @override
+  String get coachAffiliationSetupTitle => 'Coaching Affiliation Setup';
+
+  @override
+  String get coachAffiliationSetupSubtitle =>
+      'Select your operational model and organization connection';
+
+  @override
+  String get organizationCoach => 'Organization Coach';
+
+  @override
+  String get organizationCoachDesc =>
+      'Coaching within a club, academy, federation, or school';
+
+  @override
+  String get independentCoach => 'Independent Coach';
+
+  @override
+  String get independentCoachDesc =>
+      'Private training, freelancer, or personal clinic';
+
+  @override
+  String get invitationCodeOrg => 'Organization Invitation Code';
+
+  @override
+  String get invitationCodeOrgHint => 'e.g. METRO-2026';
+
+  @override
+  String get qrPlaceholder => 'Scan Organization QR Code';
+
+  @override
+  String get organizationPreview => 'Organization Preview';
+
+  @override
+  String get roleConfirmation => 'Role Title Confirmation';
+
+  @override
+  String get roleConfirmationHint => 'e.g. Head Youth Coach';
+
+  @override
+  String get coachingProfileName => 'Coaching Profile / Brand Name';
+
+  @override
+  String get coachingProfileNameHint => 'e.g. NextGen Elite Training';
+
+  @override
+  String get trainingLocation => 'Primary Training Location';
+
+  @override
+  String get trainingLocationHint => 'e.g. St. George Park Field 3';
+
+  @override
+  String get targetAgeGroups => 'Target Age Groups';
+
+  @override
+  String get targetAgeGroupsHint => 'e.g. U15, U17, U19';
+
+  @override
+  String get playerCapacity => 'Player Capacity Limit';
+
+  @override
+  String get playerCapacityHint => 'e.g. 25';
+
+  @override
+  String get firstGroupInfo => 'First Training Group Information';
+
+  @override
+  String get firstGroupInfoHint => 'e.g. U17 Elite Passing Squad';
+
+  @override
+  String get coachTeamSetupTitle => 'Initial Team Setup';
+
+  @override
+  String get coachTeamSetupSubtitle =>
+      'Create your first team or training group';
+
+  @override
+  String get teamNameLabel => 'Team or Group Name';
+
+  @override
+  String get teamNameHint => 'e.g. Metropolitan U17 Academy';
+
+  @override
+  String get ageGroupLabel => 'Age Group';
+
+  @override
+  String get ageGroupHint => 'e.g. U17';
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get categoryHint => 'e.g. Academy Youth';
+
+  @override
+  String get trainingLevelLabel => 'Training Level';
+
+  @override
+  String get trainingLevelHint => 'e.g. Elite / Advanced';
+
+  @override
+  String get mainObjectiveLabel => 'Main Tactical Objective';
+
+  @override
+  String get mainObjectiveHint => 'e.g. High Pressing & Ball Circulation';
+
+  @override
+  String get seasonLabel => 'Season';
+
+  @override
+  String get seasonHint => 'e.g. 2025/2026';
+
+  @override
+  String get coachNavDashboard => 'Dashboard';
+
+  @override
+  String get coachNavTeams => 'Teams';
+
+  @override
+  String get coachNavPrograms => 'Programs';
+
+  @override
+  String get coachNavReviews => 'Reviews';
+
+  @override
+  String get coachNavProfile => 'Profile';
+
+  @override
+  String get comingPhase2BTitle => 'Coming in Phase 2B';
+
+  @override
+  String comingPhase2BDesc(Object feature) {
+    return 'The $feature feature will be available in Phase 2B.';
+  }
+
+  @override
+  String get comingLaterPhaseTitle => 'Coming in a Later Phase';
+
+  @override
+  String comingLaterPhaseDesc(Object feature) {
+    return 'The $feature feature will be available in a later phase.';
+  }
+
+  @override
+  String get profileUnavailableTitle => 'Profile Settings Unavailable';
+
+  @override
+  String get profileUnavailableDesc =>
+      'Coach profile management is scheduled for the upcoming release.';
+
+  @override
+  String get closeButton => 'Close';
+
+  @override
+  String coachGreeting(Object name) {
+    return 'Welcome Coach, $name';
+  }
+
+  @override
+  String get orgLabel => 'Organization:';
+
+  @override
+  String get independentLabel => 'Independent:';
+
+  @override
+  String get assignedTeams => 'Assigned Teams';
+
+  @override
+  String get activePlayers => 'Active Players';
+
+  @override
+  String get todaysTasks => 'Today\'s Tasks';
+
+  @override
+  String get pendingExercises => 'Pending Exercises';
+
+  @override
+  String get overduePlayers => 'Overdue Players';
+
+  @override
+  String get aiReviewsPending => 'AI Reviews Pending';
+
+  @override
+  String badgePending(Object count) {
+    return '$count Pending';
+  }
+
+  @override
+  String get healthAlerts => 'Health Alerts';
+
+  @override
+  String get upcomingFieldTraining => 'Upcoming Field Training';
+
+  @override
+  String get quickActions => 'Quick Actions';
+
+  @override
+  String get qaAssignExercise => 'Assign Exercise';
+
+  @override
+  String get qaCreateProgram => 'Create Program';
+
+  @override
+  String get qaReviewAi => 'Review AI Video';
+
+  @override
+  String get qaInvitePlayer => 'Invite Player';
+
+  @override
+  String get qaNewAnnouncement => 'New Announcement';
+
+  @override
+  String get qaTeamRoster => 'Team Roster';
+
+  @override
+  String get featurePlaceholderTitle => 'Feature Placeholder';
+
+  @override
+  String featurePlaceholderDesc(Object action) {
+    return 'The action \'$action\' is coming in Phase 2B.';
+  }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark All Read';
+
+  @override
+  String get filterAllNotifs => 'All';
+
+  @override
+  String get filterUnreadNotifs => 'Unread';
+
+  @override
+  String get filterUrgentNotifs => 'Urgent';
+
+  @override
+  String get filterSubmissionsNotifs => 'Submissions';
+
+  @override
+  String get filterAiReviewsNotifs => 'AI Reviews';
+
+  @override
+  String get noNotifications => 'No notifications found';
+
+  @override
+  String get dashboardMockHealthMsg =>
+      'Marcus Rash reported hamstring tightness post-sprint.';
+
+  @override
+  String get dashboardMockAiReviewsMsg =>
+      '1 video submission awaiting coach feedback';
+
+  @override
+  String get dashboardMockTask1Title => 'Field Pitch B: High Pressing Session';
+
+  @override
+  String get dashboardMockTask1Subtitle => 'Metropolitan U17 Academy';
+
+  @override
+  String get dashboardMockTask2Title => 'Review AI Movement Analyses';
+
+  @override
+  String get dashboardMockTask2Subtitle => '1 Pending Video Attempt';
+
+  @override
+  String get dashboardMockTask3Title => 'Tactical Video Briefing';
+
+  @override
+  String get dashboardMockTask3Subtitle => 'All Staff & Group Leaders';
+
+  @override
+  String get dashboardMockUpcomingTime => 'Tomorrow 09:00 AM • Pitch B';
+
+  @override
+  String get dashboardMockUpcomingTitle =>
+      'Ball Circulation & Defensive Transitions';
+
+  @override
+  String get validationPositiveNumber => 'Please enter a number greater than 0';
+
+  @override
+  String get saveAndContinue => 'Save & Continue';
+
+  @override
+  String get coachProfileSetupTitle => 'Coach Profile Setup';
+
+  @override
+  String get profilePhotoPlaceholder => 'Upload Profile Photo';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get phoneNumberHint => 'e.g. +1 555-0192';
+
+  @override
+  String get phoneLabel => 'Phone Number';
+
+  @override
+  String get phoneHint => 'e.g. +1 555-0192';
+
+  @override
+  String get emailLabel => 'Email Address';
+
+  @override
+  String get emailHint => 'e.g. coach@example.com';
+
+  @override
+  String get cityLabel => 'City';
+
+  @override
+  String get cityHint => 'e.g. London';
+
+  @override
+  String get preferredLanguageLabel => 'Preferred Language';
+
+  @override
+  String get experienceYearsLabel => 'Years of Experience';
+
+  @override
+  String get experienceYearsHint => 'e.g. 5';
+
+  @override
+  String get licensesLabel => 'Coaching Licenses';
+
+  @override
+  String get licensesHint => 'e.g. UEFA A, USSF B';
+
+  @override
+  String get specializationLabel => 'Specialization';
+
+  @override
+  String get specializationHint => 'e.g. Tactical Development';
+
+  @override
+  String get bioLabel => 'Professional Bio';
+
+  @override
+  String get bioHint => 'Brief description of your coaching philosophy';
 }

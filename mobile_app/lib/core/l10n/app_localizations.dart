@@ -169,13 +169,13 @@ abstract class AppLocalizations {
   /// No description provided for @arabic.
   ///
   /// In en, this message translates to:
-  /// **'العربية (Arabic)'**
+  /// **'ط§ظ„ط¹ط±ط¨ظٹط© (Arabic)'**
   String get arabic;
 
   /// No description provided for @turkish.
   ///
   /// In en, this message translates to:
-  /// **'Türkçe (Turkish)'**
+  /// **'Tأ¼rkأ§e (Turkish)'**
   String get turkish;
 
   /// No description provided for @continueButton.
@@ -553,7 +553,7 @@ abstract class AppLocalizations {
   /// No description provided for @completeOnboarding.
   ///
   /// In en, this message translates to:
-  /// **'Complete Onboarding'**
+  /// **'COMPLETE ONBOARDING'**
   String get completeOnboarding;
 
   /// No description provided for @welcomeBack.
@@ -741,6 +741,654 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get navProfile;
+
+  /// No description provided for @coachAffiliationSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coaching Affiliation Setup'**
+  String get coachAffiliationSetupTitle;
+
+  /// No description provided for @coachAffiliationSetupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your operational model and organization connection'**
+  String get coachAffiliationSetupSubtitle;
+
+  /// No description provided for @organizationCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Organization Coach'**
+  String get organizationCoach;
+
+  /// No description provided for @organizationCoachDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Coaching within a club, academy, federation, or school'**
+  String get organizationCoachDesc;
+
+  /// No description provided for @independentCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent Coach'**
+  String get independentCoach;
+
+  /// No description provided for @independentCoachDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Private training, freelancer, or personal clinic'**
+  String get independentCoachDesc;
+
+  /// No description provided for @invitationCodeOrg.
+  ///
+  /// In en, this message translates to:
+  /// **'Organization Invitation Code'**
+  String get invitationCodeOrg;
+
+  /// No description provided for @invitationCodeOrgHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. METRO-2026'**
+  String get invitationCodeOrgHint;
+
+  /// No description provided for @qrPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Organization QR Code'**
+  String get qrPlaceholder;
+
+  /// No description provided for @organizationPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Organization Preview'**
+  String get organizationPreview;
+
+  /// No description provided for @roleConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Title Confirmation'**
+  String get roleConfirmation;
+
+  /// No description provided for @roleConfirmationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Head Youth Coach'**
+  String get roleConfirmationHint;
+
+  /// No description provided for @coachingProfileName.
+  ///
+  /// In en, this message translates to:
+  /// **'Coaching Profile / Brand Name'**
+  String get coachingProfileName;
+
+  /// No description provided for @coachingProfileNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. NextGen Elite Training'**
+  String get coachingProfileNameHint;
+
+  /// No description provided for @trainingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Training Location'**
+  String get trainingLocation;
+
+  /// No description provided for @trainingLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. St. George Park Field 3'**
+  String get trainingLocationHint;
+
+  /// No description provided for @targetAgeGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Age Groups'**
+  String get targetAgeGroups;
+
+  /// No description provided for @targetAgeGroupsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. U15, U17, U19'**
+  String get targetAgeGroupsHint;
+
+  /// No description provided for @playerCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Player Capacity Limit'**
+  String get playerCapacity;
+
+  /// No description provided for @playerCapacityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 25'**
+  String get playerCapacityHint;
+
+  /// No description provided for @firstGroupInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'First Training Group Information'**
+  String get firstGroupInfo;
+
+  /// No description provided for @firstGroupInfoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. U17 Elite Passing Squad'**
+  String get firstGroupInfoHint;
+
+  /// No description provided for @coachTeamSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial Team Setup'**
+  String get coachTeamSetupTitle;
+
+  /// No description provided for @coachTeamSetupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first team or training group'**
+  String get coachTeamSetupSubtitle;
+
+  /// No description provided for @teamNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Team or Group Name'**
+  String get teamNameLabel;
+
+  /// No description provided for @teamNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Metropolitan U17 Academy'**
+  String get teamNameHint;
+
+  /// No description provided for @ageGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Age Group'**
+  String get ageGroupLabel;
+
+  /// No description provided for @ageGroupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. U17'**
+  String get ageGroupHint;
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// No description provided for @categoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Academy Youth'**
+  String get categoryHint;
+
+  /// No description provided for @trainingLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Training Level'**
+  String get trainingLevelLabel;
+
+  /// No description provided for @trainingLevelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Elite / Advanced'**
+  String get trainingLevelHint;
+
+  /// No description provided for @mainObjectiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Main Tactical Objective'**
+  String get mainObjectiveLabel;
+
+  /// No description provided for @mainObjectiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. High Pressing & Ball Circulation'**
+  String get mainObjectiveHint;
+
+  /// No description provided for @seasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get seasonLabel;
+
+  /// No description provided for @seasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 2025/2026'**
+  String get seasonHint;
+
+  /// No description provided for @coachNavDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get coachNavDashboard;
+
+  /// No description provided for @coachNavTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get coachNavTeams;
+
+  /// No description provided for @coachNavPrograms.
+  ///
+  /// In en, this message translates to:
+  /// **'Programs'**
+  String get coachNavPrograms;
+
+  /// No description provided for @coachNavReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get coachNavReviews;
+
+  /// No description provided for @coachNavProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get coachNavProfile;
+
+  /// No description provided for @comingPhase2BTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming in Phase 2B'**
+  String get comingPhase2BTitle;
+
+  /// No description provided for @comingPhase2BDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The {feature} feature will be available in Phase 2B.'**
+  String comingPhase2BDesc(Object feature);
+
+  /// No description provided for @comingLaterPhaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming in a Later Phase'**
+  String get comingLaterPhaseTitle;
+
+  /// No description provided for @comingLaterPhaseDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The {feature} feature will be available in a later phase.'**
+  String comingLaterPhaseDesc(Object feature);
+
+  /// No description provided for @profileUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Settings Unavailable'**
+  String get profileUnavailableTitle;
+
+  /// No description provided for @profileUnavailableDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach profile management is scheduled for the upcoming release.'**
+  String get profileUnavailableDesc;
+
+  /// No description provided for @closeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeButton;
+
+  /// No description provided for @coachGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Coach, {name}'**
+  String coachGreeting(Object name);
+
+  /// No description provided for @orgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Organization:'**
+  String get orgLabel;
+
+  /// No description provided for @independentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent:'**
+  String get independentLabel;
+
+  /// No description provided for @assignedTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned Teams'**
+  String get assignedTeams;
+
+  /// No description provided for @activePlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Players'**
+  String get activePlayers;
+
+  /// No description provided for @todaysTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Tasks'**
+  String get todaysTasks;
+
+  /// No description provided for @pendingExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Exercises'**
+  String get pendingExercises;
+
+  /// No description provided for @overduePlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue Players'**
+  String get overduePlayers;
+
+  /// No description provided for @aiReviewsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Reviews Pending'**
+  String get aiReviewsPending;
+
+  /// No description provided for @badgePending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Pending'**
+  String badgePending(Object count);
+
+  /// No description provided for @healthAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Alerts'**
+  String get healthAlerts;
+
+  /// No description provided for @upcomingFieldTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Field Training'**
+  String get upcomingFieldTraining;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get quickActions;
+
+  /// No description provided for @qaAssignExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign Exercise'**
+  String get qaAssignExercise;
+
+  /// No description provided for @qaCreateProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Program'**
+  String get qaCreateProgram;
+
+  /// No description provided for @qaReviewAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Review AI Video'**
+  String get qaReviewAi;
+
+  /// No description provided for @qaInvitePlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite Player'**
+  String get qaInvitePlayer;
+
+  /// No description provided for @qaNewAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'New Announcement'**
+  String get qaNewAnnouncement;
+
+  /// No description provided for @qaTeamRoster.
+  ///
+  /// In en, this message translates to:
+  /// **'Team Roster'**
+  String get qaTeamRoster;
+
+  /// No description provided for @featurePlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature Placeholder'**
+  String get featurePlaceholderTitle;
+
+  /// No description provided for @featurePlaceholderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The action \'{action}\' is coming in Phase 2B.'**
+  String featurePlaceholderDesc(Object action);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark All Read'**
+  String get markAllRead;
+
+  /// No description provided for @filterAllNotifs.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAllNotifs;
+
+  /// No description provided for @filterUnreadNotifs.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get filterUnreadNotifs;
+
+  /// No description provided for @filterUrgentNotifs.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get filterUrgentNotifs;
+
+  /// No description provided for @filterSubmissionsNotifs.
+  ///
+  /// In en, this message translates to:
+  /// **'Submissions'**
+  String get filterSubmissionsNotifs;
+
+  /// No description provided for @filterAiReviewsNotifs.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Reviews'**
+  String get filterAiReviewsNotifs;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications found'**
+  String get noNotifications;
+
+  /// No description provided for @dashboardMockHealthMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Marcus Rash reported hamstring tightness post-sprint.'**
+  String get dashboardMockHealthMsg;
+
+  /// No description provided for @dashboardMockAiReviewsMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'1 video submission awaiting coach feedback'**
+  String get dashboardMockAiReviewsMsg;
+
+  /// No description provided for @dashboardMockTask1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Field Pitch B: High Pressing Session'**
+  String get dashboardMockTask1Title;
+
+  /// No description provided for @dashboardMockTask1Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Metropolitan U17 Academy'**
+  String get dashboardMockTask1Subtitle;
+
+  /// No description provided for @dashboardMockTask2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Review AI Movement Analyses'**
+  String get dashboardMockTask2Title;
+
+  /// No description provided for @dashboardMockTask2Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1 Pending Video Attempt'**
+  String get dashboardMockTask2Subtitle;
+
+  /// No description provided for @dashboardMockTask3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tactical Video Briefing'**
+  String get dashboardMockTask3Title;
+
+  /// No description provided for @dashboardMockTask3Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All Staff & Group Leaders'**
+  String get dashboardMockTask3Subtitle;
+
+  /// No description provided for @dashboardMockUpcomingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow 09:00 AM • Pitch B'**
+  String get dashboardMockUpcomingTime;
+
+  /// No description provided for @dashboardMockUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ball Circulation & Defensive Transitions'**
+  String get dashboardMockUpcomingTitle;
+
+  /// No description provided for @validationPositiveNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a number greater than 0'**
+  String get validationPositiveNumber;
+
+  /// No description provided for @saveAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Continue'**
+  String get saveAndContinue;
+
+  /// No description provided for @coachProfileSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach Profile Setup'**
+  String get coachProfileSetupTitle;
+
+  /// No description provided for @profilePhotoPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Profile Photo'**
+  String get profilePhotoPlaceholder;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// No description provided for @phoneNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. +1 555-0192'**
+  String get phoneNumberHint;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneLabel;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. +1 555-0192'**
+  String get phoneHint;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailLabel;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. coach@example.com'**
+  String get emailHint;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get cityLabel;
+
+  /// No description provided for @cityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. London'**
+  String get cityHint;
+
+  /// No description provided for @preferredLanguageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Language'**
+  String get preferredLanguageLabel;
+
+  /// No description provided for @experienceYearsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of Experience'**
+  String get experienceYearsLabel;
+
+  /// No description provided for @experienceYearsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 5'**
+  String get experienceYearsHint;
+
+  /// No description provided for @licensesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Coaching Licenses'**
+  String get licensesLabel;
+
+  /// No description provided for @licensesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. UEFA A, USSF B'**
+  String get licensesHint;
+
+  /// No description provided for @specializationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialization'**
+  String get specializationLabel;
+
+  /// No description provided for @specializationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Tactical Development'**
+  String get specializationHint;
+
+  /// No description provided for @bioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional Bio'**
+  String get bioLabel;
+
+  /// No description provided for @bioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Brief description of your coaching philosophy'**
+  String get bioHint;
 }
 
 class _AppLocalizationsDelegate

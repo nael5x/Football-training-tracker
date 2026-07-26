@@ -1,9 +1,15 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/widgets/coach/coach_shell.dart';
 import '../../features/auth_and_roles/presentation/coach_type_selection_screen.dart';
 import '../../features/auth_and_roles/presentation/language_selection_screen.dart';
 import '../../features/auth_and_roles/presentation/organization_type_selection_screen.dart';
 import '../../features/auth_and_roles/presentation/role_selection_screen.dart';
 import '../../features/auth_and_roles/presentation/welcome_screen.dart';
+import '../../features/coach_dashboard/presentation/coach_notifications_screen.dart';
+import '../../features/coach_onboarding/presentation/coach_affiliation_setup_screen.dart';
+import '../../features/coach_onboarding/presentation/coach_profile_setup_screen.dart';
+import '../../features/coach_onboarding/presentation/coach_team_setup_screen.dart';
 import '../../features/player_dashboard/presentation/exercise_details_screen.dart';
 import '../../features/player_dashboard/presentation/player_dashboard_screen.dart';
 import '../../features/player_dashboard/presentation/player_exercises_screen.dart';
@@ -14,8 +20,12 @@ import '../../features/player_onboarding/presentation/onboarding_physical_screen
 import '../../features/player_onboarding/presentation/onboarding_privacy_screen.dart';
 import 'routes.dart';
 
-GoRouter createRouter({String initialLocation = AppRoutes.welcome}) {
+GoRouter createRouter({
+  String initialLocation = AppRoutes.welcome,
+  GlobalKey<NavigatorState>? navigatorKey,
+}) {
   return GoRouter(
+    navigatorKey: navigatorKey,
     initialLocation: initialLocation,
     routes: [
       GoRoute(
@@ -72,6 +82,28 @@ GoRouter createRouter({String initialLocation = AppRoutes.welcome}) {
           final id = state.uri.queryParameters['id'] ?? 'ex-01';
           return ExerciseDetailsScreen(exerciseId: id);
         },
+      ),
+
+      // Phase 2A Coach Routes
+      GoRoute(
+        path: AppRoutes.coachProfileSetup,
+        builder: (context, state) => const CoachProfileSetupScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.coachAffiliationSetup,
+        builder: (context, state) => const CoachAffiliationSetupScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.coachTeamSetup,
+        builder: (context, state) => const CoachTeamSetupScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.coachDashboard,
+        builder: (context, state) => const CoachShell(),
+      ),
+      GoRoute(
+        path: AppRoutes.coachNotifications,
+        builder: (context, state) => const CoachNotificationsScreen(),
       ),
     ],
   );

@@ -73,7 +73,7 @@ class CoachTypeSelectionScreen extends StatelessWidget {
                 ),
                 AppButton.primary(
                   label: l10n.continueButton,
-                  onPressed: () => context.push(AppRoutes.onboardingPersonal),
+                  onPressed: () => context.push(AppRoutes.coachProfileSetup),
                 ),
               ],
             ),
@@ -112,10 +112,14 @@ class _CoachTypeCard extends StatelessWidget {
                 : AppColors.onSurfaceVariant,
           ),
           const SizedBox(width: 16),
-          Text(
-            title,
-            style: AppTypography.headlineMd(
-              color: isSelected ? AppColors.voltGreen : AppColors.onSurface,
+          Expanded(
+            child: Text(
+              title,
+              style: AppTypography.headlineMd(
+                color: isSelected ? AppColors.voltGreen : AppColors.onSurface,
+              ),
+              overflow: TextOverflow.ellipsis,
+              maxLines: 2,
             ),
           ),
         ],
